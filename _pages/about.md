@@ -17,9 +17,10 @@ redirect_from:
 <span class='anchor' id='biography'></span>
 
 # 个人简介
-<p>我是周子翔，目前是华南农业大学2023级地理信息科学专业本科生，广东江门人，导师是陈永康教授</p>
+<p style="text-indent: 2em;">我是周子翔，华南农业大学2023级地理信息科学专业本科生，广东深圳人，导师是陈永康教授，感兴趣的研究领域包括三维地理信息重建；数字城市与智慧城市；点云数据处理与应用等。</p>
 <p><b>教育经历</b></p>
- - *2023.09 - 至今*, <a href="https://www.scau.edu.cn/"><img class="png" src="/images/SCAU_logo.png" width="20pt"></a> 华南农业大学 资源环境学院 地理信息科学
+ - *2023.09 - 2024.03*, <a href="https://www.scau.edu.cn/"><img class="png" src="/images/SCAU_logo.png" width="20pt"></a> 华南农业大学 工程学院 农业机械化及其自动化
+ - *2024.03 - 至今*, <a href="https://www.scau.edu.cn/"><img class="png" src="/images/SCAU_logo.png" width="20pt"></a> 华南农业大学 资源环境学院 地理信息科学
 
 <span class='anchor' id='-lwzl'></span>
 

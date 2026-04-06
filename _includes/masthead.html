@@ -5,14 +5,26 @@
         <button><div class="navicon"></div></button>
         <ul class="visible-links">
           <li class="masthead__menu-item masthead__menu-item--lg masthead__menu-home-item">
-            <a href="https://tangjyan.github.io/" target="_self">
-              <img class="svg" src="/images/en.svg" width="20pt"> 
-              English
-            </a>
+            {% if page.url == "/en/" %}
+              <a href="{{ '/' | relative_url }}" target="_self">
+                <img class="svg" src="/images/en.svg" width="20pt">
+                中文
+              </a>
+            {% else %}
+              <a href="{{ '/en/' | relative_url }}" target="_self">
+                <img class="svg" src="/images/en.svg" width="20pt">
+                English
+              </a>
+            {% endif %}
           </li>
-          {% for link in site.data.navigation.main %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
-          {% endfor %}
+          {% if page.url == "/en/" %}
+            <li class="masthead__menu-item"><a href="{{ '/en/#biography' | relative_url }}">Biography</a></li>
+            <li class="masthead__menu-item"><a href="{{ '/cv/' | relative_url }}">CV</a></li>
+          {% else %}
+            {% for link in site.data.navigation.main %}
+              <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
+            {% endfor %}
+          {% endif %}
         </ul>
         <ul class="hidden-links hidden"></ul>
       </nav>

@@ -22,7 +22,7 @@ baidu_site_verification  :  # get baidu_site_verification from https://ziyuan.ba
 # Site Author
 author:
   name             : "周子翔"
-  avatar           : "images/avatar1.png"
+  avatar           : "/images/avatar1.png"
   bio              :
   location         : "广东 广州"
   employer         : #"Hefei General Machinery Research Institute"

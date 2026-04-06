@@ -3,5 +3,5 @@ main:
   - title: "个人简介"
     url: "/#biography"
 
-  - title: "CV"
+  - title: "简历"
     url: "/cv/"
