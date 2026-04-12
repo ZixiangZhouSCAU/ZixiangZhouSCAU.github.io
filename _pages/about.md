@@ -16,23 +16,47 @@ redirect_from:
 {% assign url = gsDataBaseUrl | append: "google-scholar-stats/gs_data_shieldsio.json" %}
 <span class='anchor' id='biography'></span>
 
-# 个人简介
-<p style="text-indent: 2em;">我是周子翔，华南农业大学2023级地理信息科学专业本科生，广东深圳人，导师是陈永康教授，感兴趣的研究领域包括三维地理信息重建；数字城市与智慧城市；点云数据处理与应用等。</p>
-<p><b>教育经历</b></p>
- - *2023.09 - 2024.03*, <a href="https://www.scau.edu.cn/"><img class="png" src="/images/SCAU_logo.png" width="20pt"></a> 华南农业大学 工程学院 农业机械化及其自动化
- - *2024.03 - 至今*, <a href="https://www.scau.edu.cn/"><img class="png" src="/images/SCAU_logo.png" width="20pt"></a> 华南农业大学 资源环境学院 地理信息科学
+<h1 style="font-family: 'Microsoft YaHei', '微软雅黑', sans-serif; font-weight: 700; font-size: 1.5em;">个人简介</h1>
+<div style="font-family: 'Times New Roman', 'Microsoft YaHei', '微软雅黑', serif;">
+<p style="text-indent: 2em; font-size: 1.125em;">我是周子翔，华南农业大学 2023 级地理信息科学专业本科生，广东深圳人。我的研究兴趣聚焦于<strong>三维地理信息重建</strong>、<strong>数字城市与智慧城市构建</strong>、<strong>点云数据处理及应用</strong>等方向。2024 年 3 月，我以<strong>综合成绩专业第一名</strong>的成绩转入测绘与地理信息系，目前师从陈永康教授（博士毕业于中国科学院遥感应用研究所）。</p>
+
+<div style="font-size: 1.05em; line-height: 1.9; border: 1px solid #dcdcdc; background: #fafafa; padding: 10px 14px; margin: 8px 0 14px 0;">
+  <div><b>学习成绩：</b>GPA 4.34/5.00（专业排名 5/98）</div>
+  <div><b>英语水平：</b><strong>CET-6 486；</strong>CET-4 479</div>
+  <div><b>主修课程：</b>高等数学 AI（98）；WebGIS 开发（95）；数字地图制图（100）；GIS 应用（91）；空间分析（90.8）</div>
+</div>
+
+<p style="text-indent: 2em; font-size: 1.125em;">我具备<strong>良好的中英文文献检索、研读与写作能力</strong>，拥有<strong>国内外期刊投稿经验</strong>；具备<strong>优秀的信息搜集与整合能力</strong>，能熟练运用 Zotero 开展文献管理工作，且擅长文档排版与 MathType 公式编辑。在专业技能层面，我熟悉 GIS 三维重建领域的<strong>前沿技术方法</strong>，掌握 Git 版本管理工具操作；能<strong>熟练使用 ArcGIS、ENVI 等 GIS 专业软件</strong>及<strong>CloudCompare 等点云处理软件</strong>，可<strong>独立操作无人机、手持激光扫描仪</strong>完成外业数据采集；同时熟悉<strong>Cesium、GeoServer 等 WebGIS 技术</strong>，具备<strong>AI 技术编程应用能力</strong>。</p>
+<p><i class="fa fa-graduation-cap" aria-hidden="true"></i> <b>教育经历</b></p>
+<ul>
+  <li>*2023.09 - 2024.03*, <a href="https://www.scau.edu.cn/"><img class="png" src="/images/SCAU_logo.png" width="20pt"></a> 华南农业大学 工程学院 农业机械化及其自动化</li>
+  <li>*2024.03 - 至今*, <a href="https://www.scau.edu.cn/"><img class="png" src="/images/SCAU_logo.png" width="20pt"></a> 华南农业大学 资源环境学院 地理信息科学</li>
+</ul>
+</div>
+
+<p style="font-family: 'KaiTi', 'STKaiti', '楷体', serif;"><i class="fa fa-trophy" aria-hidden="true"></i> <b>个人荣誉</b></p>
+<ul style="font-family: 'KaiTi', 'STKaiti', '楷体', serif;">
+  <li>国家励志奖学金（2025）</li>
+  <li>华南农业大学二等奖学金（2025）</li>
+  <li>华南农业大学三等奖学金（2024）</li>
+  <li>华南农业大学“自强之星”提名奖（2025）</li>
+  <li>华南农业大学“优秀学生”（2025）</li>
+  <li>华南农业大学“优秀共青团员”（2026）</li>
+</ul>
 
 <span class='anchor' id='-lwzl'></span>
 
-# 科研经历
-
-### 论文
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">Sensors 2022</div><img src='images/sensors2022.svg' alt="sym" width="100%"></div></div>
+<h1 style="font-family: 'Microsoft YaHei', '微软雅黑', sans-serif; font-weight: 700; font-size: 1.5em;">科研经历</h1>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">RS 2026</div><img src='images/RSFlow.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
--	<span style="font-family: 'Times New Roman', Times, serif;"><b><u>Zixiang Zhou</u></b>, Yongkang Chen*, Yuzhen Deng, Xiaolan Zhong, Junlin Chen and Hongming Liang . High-Fidelity Digital Twinning of Forest Stands: A Semantic Constrained 3D Gaussian Splatting Framework Integrating LiDAR and UAV Data. <b><i><u>Remote Sensing</u></i></b>, 2026, 22(9): 3587. (Q2; IF: 4.1)</span>  
+- <span style="font-family: 'Times New Roman', Times, serif;">
+  <b>Zixiang Zhou</b>, Yongkang Chen*, Yuzhen Deng et al.<br>
+  <b>LiDAR-Guided Semantic 3D Gaussian Splatting for Forest Digital Twins</b>.<br> 
+  <i>Remote Sensing</i>, 2026, 22(9): 3587. (SCI, Q2)
+</span>
 [[网页]](https://dx.doi.org/10.3390/s22093587) [[预览]](https://github.com/tangjyan/tangjyan.github.io/blob/main/pdf/TangJ-2022-Mechanism%20of%20Magnetic%20Flux%20Leakage%20Detection%20Method%20Based%20on%20the%20Slotted.pdf) [[下载]](/pdf/TangJ-2022-Mechanism%20of%20Magnetic%20Flux%20Leakage%20Detection%20Method%20Based%20on%20the%20Slotted.pdf)
-
+<p><strong>Abstract:</strong>Forest digital twins play a crucial role in modern precision forestry by supporting biomass estimation and carbon cycle monitoring. However, existing 3D reconstruction methods struggle to simultaneously achieve metric-level structural accuracy and visual realism in complex understory environments. This study proposes a semantically constrained 3D Gaussian Splatting framework that fuses handheld LiDAR point clouds with unmanned aerial vehicle imagery. First, a multi-modal fusion mechanism is constructed to extract geometric anchors from registered LiDAR data for precise 3DGS spatial initialization, which mitigates rendering artifacts and geometric drift caused by poor initialization in purely visual methods. Second, a semantic regularization optimization strategy is proposed to realize differentiated modeling of tree trunks and canopies, effectively balancing the structural accuracy of rigid trunks and the photorealistic rendering of non-rigid canopies. Experiments demonstrate that the proposed approach outperforms standard Neural Radiance Fields and baseline 3D Gaussian Splatting across peak signal-to-noise ratio, structural similarity index and learned perceptual image patch similarity metrics, while enabling centimeter-level diameter at breast height estimation with comparable training efficiency to the baseline. This method resolves the conflict between structural accuracy and visual realism, providing a practical solution for high-fidelity forest digital twin construction.</p>
 </div>
 </div>
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">测绘通报 2026</div><img src='images/sensors2022.svg' alt="sym" width="100%"></div></div>
@@ -44,17 +68,31 @@ redirect_from:
 </div>
 </div>
 
-### 项目
+<h1 style="font-family: 'Microsoft YaHei', '微软雅黑', sans-serif; font-weight: 700; font-size: 1.5em;">实践项目</h1>
 
-<p>1.虚拟丹霞</p>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">Project 01</div><img src='images/tx.png' alt="虚拟丹霞项目示意图" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
 
-<p>2.基于 Arc Objects 的 GIS 分析平台软件开发</p>
+- <span style="font-family: 'Times New Roman', Times, serif;"><b>虚拟丹霞: 丹霞山 3D 地理实习平台</b></span>
 
-### 软件著作权
----
-- `周子翔`；虚拟丹霞——丹霞山3D地理实习平台
-- `周子翔`；粤林通——自然资源资产数据统计软件
+  面向地理实习教学场景，构建集数据浏览、三维场景交互与地学要素展示于一体的虚拟实践平台。项目重点围绕地形地貌可视化、教学路线复现与交互式认知提升，支撑线上线下融合教学。
 
+  <b>技术要点:</b> 三维场景构建、GIS 空间数据组织、Web 端交互可视化。
+
+</div>
+</div>
+
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">Project 02</div><img src='images/ESRI.jpg' alt="GIS分析平台界面示意图" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+- <span style="font-family: 'Times New Roman', Times, serif;"><b>基于 ArcObjects 的 GIS 分析平台软件开发</b></span>
+
+  围绕典型 GIS 空间分析业务流程进行桌面端平台开发，完成数据管理、基础制图与专题分析模块设计。通过组件化方式整合常用地理处理能力，提升分析任务的标准化与可复用性。
+
+  <b>技术要点:</b> ArcObjects 二次开发、空间分析流程封装、桌面 GIS 功能集成。
+
+</div>
+</div>
 
 <span class='anchor' id='-ryjx'></span>
 

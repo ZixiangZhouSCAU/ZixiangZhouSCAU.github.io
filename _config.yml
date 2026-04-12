@@ -7,7 +7,7 @@
 
 # Site Settings
 title                    : "周子翔"
-description              : "保持冷静，独立思考"
+description              : "华南农业大学 2023级GIS本科生"
 repository               : "ZixiangZhouSCAU/ZixiangZhouSCAU.github.io"
 google_scholar_stats_use_cdn : false
 
@@ -22,7 +22,7 @@ baidu_site_verification  :  # get baidu_site_verification from https://ziyuan.ba
 # Site Author
 author:
   name             : "周子翔"
-  avatar           : "/images/avatar1.png"
+  avatar           : "/images/tx.png"
   bio              :
   location         : "广东 广州"
   employer         : #"Hefei General Machinery Research Institute"
