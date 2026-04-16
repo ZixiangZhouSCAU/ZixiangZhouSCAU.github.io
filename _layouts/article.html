@@ -1,0 +1,100 @@
+---
+layout: compress
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    {% include head.html %}
+    {% include head/custom.html %}
+  </head>
+
+  <body>
+    {% include browser-upgrade.html %}
+    {% include masthead.html %}
+
+    {% assign sorted_articles = site.articles | sort: "date" | reverse %}
+    {% assign selected_article = nil %}
+    {% if page.collection == "articles" %}
+      {% assign selected_article = page %}
+    {% elsif page.articles_index and sorted_articles.size > 0 %}
+      {% assign selected_article = sorted_articles.first %}
+    {% endif %}
+
+    <div id="main" role="main">
+      <section class="articles-layout">
+        <aside class="articles-left" aria-label="博客列表">
+          <h2>博客列表</h2>
+          {% if sorted_articles and sorted_articles.size > 0 %}
+          <ul class="articles-menu">
+            {% for article in sorted_articles %}
+            <li class="{% if selected_article and article.url == selected_article.url %}is-active{% endif %}">
+              <a href="{{ article.url | relative_url }}" target="_self">{{ article.title }}</a>
+              <p>{{ article.date | date: "%Y-%m-%d" }}</p>
+            </li>
+            {% endfor %}
+          </ul>
+          {% else %}
+          <p class="articles-empty">暂无博客，请在 _articles 目录中新增 Markdown 文件。</p>
+          {% endif %}
+        </aside>
+
+        <article class="articles-center" itemscope itemtype="http://schema.org/CreativeWork">
+          {% if selected_article %}
+          <header class="articles-header">
+            <h1 itemprop="headline">{{ selected_article.title }}</h1>
+            <p class="articles-date">{{ selected_article.date | date: "%Y-%m-%d" }}</p>
+            {% if selected_article.excerpt %}
+            <p class="articles-excerpt">{{ selected_article.excerpt | strip_html | strip_newlines }}</p>
+            {% endif %}
+          </header>
+
+          <section class="articles-content" itemprop="text">
+            {% if page.collection == "articles" %}
+              {{ content }}
+            {% else %}
+              {{ selected_article.content | markdownify }}
+            {% endif %}
+          </section>
+          {% else %}
+          <header class="articles-header">
+            <h1>博客</h1>
+          </header>
+          <section class="articles-content" itemprop="text">
+            <p>当前没有可展示的文章内容。</p>
+          </section>
+          {% endif %}
+        </article>
+
+        <aside class="articles-right" aria-label="博客信息">
+          <div class="articles-info-card">
+            <h2>信息</h2>
+            <p><strong>作者：</strong>{{ site.author.name }}</p>
+            {% if site.author.email %}
+            <p><strong>Email：</strong><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>
+            {% endif %}
+            {% if selected_article %}
+            <p><strong>当前博客：</strong>{{ selected_article.title }}</p>
+            <p><strong>发布日期：</strong>{{ selected_article.date | date: "%Y-%m-%d" }}</p>
+            {% if selected_article.tags and selected_article.tags.size > 0 %}
+            <p><strong>关键词：</strong>{{ selected_article.tags | join: " · " }}</p>
+            {% endif %}
+            {% endif %}
+          </div>
+        </aside>
+      </section>
+    </div>
+
+    {% include scripts.html %}
+
+<div class="footer_site">
+<hr/>
+<div class="footer_copyright">
+  © 2026 华南农大 · 周子翔 &nbsp
+  <a class="page_a" href="https://github.com/RayeRen/acad-homepage.github.io">
+
+  </a>&nbsp
+</div>
+</div>
+  </body>
+</html>

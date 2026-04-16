@@ -18,11 +18,11 @@
             {% endif %}
           </li>
           {% if page.url == "/en/" %}
-            <li class="masthead__menu-item"><a href="{{ '/en/#biography' | relative_url }}">Biography</a></li>
-            <li class="masthead__menu-item"><a href="{{ '/cv/' | relative_url }}">CV</a></li>
+            <li class="masthead__menu-item"><a href="{{ '/en/#biography' | relative_url }}" target="_self">Biography</a></li>
+            <li class="masthead__menu-item"><a href="{{ '/cv/' | relative_url }}" target="_self">CV</a></li>
           {% else %}
             {% for link in site.data.navigation.main %}
-              <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
+              <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}" target="_self">{{ link.title }}</a></li>
             {% endfor %}
           {% endif %}
         </ul>

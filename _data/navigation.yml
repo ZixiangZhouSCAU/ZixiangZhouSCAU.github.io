@@ -3,5 +3,8 @@ main:
   - title: "个人简介"
     url: "/#biography"
 
+  - title: "博客"
+    url: "/articles/"
+
   - title: "简历"
     url: "/cv/"

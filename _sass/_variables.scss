@@ -50,9 +50,9 @@
       Colors
       ========================================================================== */
    
-   $gray                       : #7a8288;
-   $dark-gray                  : mix(#000, $gray, 40%);
-   $darker-gray                : mix(#000, $gray, 60%);
+   $gray                       : #68717a;
+   $dark-gray                  : mix(#000, $gray, 70%);
+   $darker-gray                : mix(#000, $gray, 85%);
    $light-gray                 : mix(#fff, $gray, 50%);
    $lighter-gray               : mix(#fff, $gray, 90%);
    
@@ -61,10 +61,10 @@
    $code-background-color      : #EDEDEB;
    $code-text-color           : #E65555;
    $code-background-color-dark : $light-gray;
-   $text-color                 : $dark-gray;
+   $text-color                 : #111;
    $border-color               : $lighter-gray;
    
-   $primary-color              : #7a8288;
+   $primary-color              : #4b5563;
    $success-color              : #62c462;
    $warning-color              : #f89406;
    $danger-color               : #ee5f5b;
@@ -98,8 +98,8 @@
    $link-color                 : $info-color;
    $link-color-hover           : mix(#000, $link-color, 25%);
    $link-color-visited         : mix(#fff, $link-color, 25%);
-   $masthead-link-color        : $primary-color;
-   $masthead-link-color-hover  : mix(#000, $primary-color, 25%);
+   $masthead-link-color        : $text-color;
+   $masthead-link-color-hover  : mix(#000, $masthead-link-color, 20%);
    
    
    /*

@@ -16,9 +16,9 @@ redirect_from:
 {% assign url = gsDataBaseUrl | append: "google-scholar-stats/gs_data_shieldsio.json" %}
 <span class='anchor' id='biography'></span>
 
-<h1 style="font-family: 'Microsoft YaHei', '微软雅黑', sans-serif; font-weight: 700; font-size: 1.5em;">个人简介</h1>
-<div style="font-family: 'Times New Roman', 'Microsoft YaHei', '微软雅黑', serif;">
-<p style="text-indent: 2em; font-size: 1.125em;">我是周子翔，华南农业大学 2023 级地理信息科学专业本科生，广东深圳人。我的研究兴趣聚焦于<strong>三维地理信息重建</strong>、<strong>数字城市与智慧城市构建</strong>、<strong>点云数据处理及应用</strong>等方向。2024 年 3 月，我以<strong>综合成绩专业第一名</strong>的成绩转入测绘与地理信息系，目前师从陈永康教授（博士毕业于中国科学院遥感应用研究所）。</p>
+<h1 style="font-family: 'Times New Roman', 'KaiTi', 'STKaiti', '楷体', 'Kaiti SC', serif; font-weight: 700; font-size: 1.5em;">个人简介</h1>
+<div style="font-family: 'Times New Roman', 'KaiTi', 'STKaiti', '楷体', 'Kaiti SC', serif;">
+<p style="text-indent: 2em; font-size: 1.125em;">我是周子翔，华南农业大学 2023 级地理信息科学专业本科生，广东深圳人。我的研究兴趣是<strong>三维地理信息重建</strong>、<strong>数字城市与智慧城市构建</strong>、<strong>点云数据处理及应用</strong>等方向。2024 年 3 月，我以<strong>综合成绩第一名</strong>的成绩转入测绘与地理信息系，目前师从陈永康教授（博士毕业于中国科学院遥感应用研究所）。</p>
 
 <div style="font-size: 1.05em; line-height: 1.9; border: 1px solid #dcdcdc; background: #fafafa; padding: 10px 14px; margin: 8px 0 14px 0;">
   <div><b>学习成绩：</b>GPA 4.34/5.00（专业排名 5/98）</div>
@@ -26,16 +26,16 @@ redirect_from:
   <div><b>主修课程：</b>高等数学 AI（98）；WebGIS 开发（95）；数字地图制图（100）；GIS 应用（91）；空间分析（90.8）</div>
 </div>
 
-<p style="text-indent: 2em; font-size: 1.125em;">我具备<strong>良好的中英文文献检索、研读与写作能力</strong>，拥有<strong>国内外期刊投稿经验</strong>；具备<strong>优秀的信息搜集与整合能力</strong>，能熟练运用 Zotero 开展文献管理工作，且擅长文档排版与 MathType 公式编辑。在专业技能层面，我熟悉 GIS 三维重建领域的<strong>前沿技术方法</strong>，掌握 Git 版本管理工具操作；能<strong>熟练使用 ArcGIS、ENVI 等 GIS 专业软件</strong>及<strong>CloudCompare 等点云处理软件</strong>，可<strong>独立操作无人机、手持激光扫描仪</strong>完成外业数据采集；同时熟悉<strong>Cesium、GeoServer 等 WebGIS 技术</strong>，具备<strong>AI 技术编程应用能力</strong>。</p>
-<p><i class="fa fa-graduation-cap" aria-hidden="true"></i> <b>教育经历</b></p>
+<p style="text-indent: 2em; font-size: 1.125em;">我具备<strong>良好的中英文文献检索、研读与写作能力</strong>，拥有<strong>国内外期刊投稿经验</strong>；具备<strong>优秀的信息搜集与整合能力</strong>，能熟练运用 Zotero 开展文献管理工作，且擅长文档排版与 MathType 公式编辑。<br>&emsp;&emsp;在专业技能层面，我熟悉 GIS 三维重建领域的<strong>前沿技术方法</strong>，掌握 Git 版本管理工具操作；能<strong>熟练使用 ArcGIS、ENVI 等 GIS 专业软件</strong>及<strong>CloudCompare 等点云处理软件</strong>，可<strong>独立操作无人机、手持激光扫描仪</strong>完成外业数据采集；同时熟悉<strong>Cesium、GeoServer 等 WebGIS 技术</strong>，具备<strong>AI 技术编程应用能力</strong>。</p>
+<p style="font-size: 1.5em;"><i class="fa fa-graduation-cap" aria-hidden="true"></i> <b>教育经历</b></p>
 <ul>
-  <li>*2023.09 - 2024.03*, <a href="https://www.scau.edu.cn/"><img class="png" src="/images/SCAU_logo.png" width="20pt"></a> 华南农业大学 工程学院 农业机械化及其自动化</li>
-  <li>*2024.03 - 至今*, <a href="https://www.scau.edu.cn/"><img class="png" src="/images/SCAU_logo.png" width="20pt"></a> 华南农业大学 资源环境学院 地理信息科学</li>
+  <li>2023.09 - 2024.03  <a href="https://www.scau.edu.cn/"><img class="png" src="/images/SCAU_logo.png" width="20pt"></a> 华南农业大学 工程学院 农业机械化及其自动化</li>
+  <li>2024.03 - 至今  <a href="https://www.scau.edu.cn/"><img class="png" src="/images/SCAU_logo.png" width="20pt"></a> 华南农业大学 资源环境学院 地理信息科学</li>
 </ul>
 </div>
 
-<p style="font-family: 'KaiTi', 'STKaiti', '楷体', serif;"><i class="fa fa-trophy" aria-hidden="true"></i> <b>个人荣誉</b></p>
-<ul style="font-family: 'KaiTi', 'STKaiti', '楷体', serif;">
+<p style="font-family: 'Times New Roman', 'KaiTi', 'STKaiti', '楷体', serif; font-size: 1.5em;"><i class="fa fa-trophy" aria-hidden="true"></i> <b>个人荣誉</b></p>
+<ul style="font-family: 'Times New Roman', 'KaiTi', 'STKaiti', '楷体', serif;">
   <li>国家励志奖学金（2025）</li>
   <li>华南农业大学二等奖学金（2025）</li>
   <li>华南农业大学三等奖学金（2024）</li>
@@ -46,7 +46,7 @@ redirect_from:
 
 <span class='anchor' id='-lwzl'></span>
 
-<h1 style="font-family: 'Microsoft YaHei', '微软雅黑', sans-serif; font-weight: 700; font-size: 1.5em;">科研经历</h1>
+<h1 style="font-family: '楷体', sans-serif; font-weight: 700; font-size: 1.5em;">科研经历</h1>
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">RS 2026</div><img src='images/RSFlow.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
@@ -68,7 +68,7 @@ redirect_from:
 </div>
 </div>
 
-<h1 style="font-family: 'Microsoft YaHei', '微软雅黑', sans-serif; font-weight: 700; font-size: 1.5em;">实践项目</h1>
+<h1 style="font-family: '楷体', sans-serif; font-weight: 700; font-size: 1.5em;">实践项目</h1>
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">Project 01</div><img src='images/tx.png' alt="虚拟丹霞项目示意图" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
@@ -96,51 +96,66 @@ redirect_from:
 
 <span class='anchor' id='-ryjx'></span>
 
-# 荣誉奖项
+# 学科竞赛
 
 <div class="awards-grid">
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2025.11</div><img src='images/BRICS.jpg' alt="sym" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
-
-<div class="award-center">
-  <p></p>
-  <p style="font-size: 1.125em;"><b>2025一带一路暨金砖国家技能发展与技术创新大赛</b></p>
-  <span style="color: #c00000; font-weight: 700;">银奖</span>    <b>第一负责人</b>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2025.11</div><img src='images/BRICS.jpg' alt="sym" width="100%"></div>
+<div class="award-image-meta">
+  <span class="award-level">二等奖</span> <b>第一负责人</b>
   <p><a href="https://zyhjxy.scau.edu.cn/2025/1209/c19378a424200/page.htm">[学院表彰]</a></p>
 </div>
-
 </div>
-</div>
-
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2025.1</div><img src='images/MCM2.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
-<div class="award-center">
+<div>
+  <p style="font-size: 1.125em;"><b>2025一带一路暨金砖国家技能发展与技术创新大赛</b></p>
+  <p>作为第一负责人完成项目设计与答辩，围绕数字化技能应用开展综合实践并获得赛事二等奖。</p>
+</div>
+
+</div>
+</div>
+
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2025.1</div><img src='images/MCM2.png' alt="sym" width="100%"></div>
+<div class="award-image-meta">
+  <span class="award-level">Honorable Mention</span> <b>第一负责人</b>
+</div>
+</div>
+<div class='paper-box-text' markdown="1">
+
+<div>
   <p style="font-size: 1.125em;"><b>2025年美国大学生数学建模竞赛</b></p>
-  <span style="color: #c00000; font-weight: 700;">Honorable Mention</span>    <b>第一负责人</b>
+  <p>主导建模框架搭建、论文撰写与结果可视化，形成完整的问题求解流程并获国际奖项认可。</p>
 </div>
 
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2025.10</div><img src='images/MCM.png' alt="sym" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2025.10</div><img src='images/MCM.png' alt="sym" width="100%"></div>
+<div class="award-image-meta">
+  <span class="award-level">二等奖</span> <b>核心成员</b>
+</div>
+</div>
 <div class='paper-box-text' markdown="1">
 
-<div class="award-center">
+<div>
   <p style="font-size: 1.125em;"><b>2025全国大学生数学建模竞赛（广东省赛区）</b></p>
-  <span style="color: #c00000; font-weight: 700;">二等奖</span>    <b>核心成员</b>
+  <p>负责关键算法实现与实验验证，参与模型优化和技术文档整理，支撑团队取得省赛二等奖。</p>
 </div>
 
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2024.9</div><img src='images/ESRI.jpg' alt="sym" width="50%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2024.9</div><img src='images/ESRI.jpg' alt="sym" width="50%"></div>
+<div class="award-image-meta">
+  <span class="award-level">一等奖</span> <b>第一负责人</b>
+</div>
+</div>
 <div class='paper-box-text' markdown="1">
 
-<div class="award-center">
+<div>
   <p style="font-size: 1.125em;"><b>2024易智瑞杯中国大学生GIS开发竞赛</b></p>
-  <span style="color: #c00000; font-weight: 700;">一等奖</span>    <b>第一负责人</b>
+  <p>围绕 GIS 应用开发组织方案设计与系统实现，统筹任务分工并完成成果展示，获得全国一等奖。</p>
 </div>
 
 </div>

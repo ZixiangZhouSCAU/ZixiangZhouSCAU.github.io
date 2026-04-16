@@ -88,21 +88,25 @@
 }
 
 .awards-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2em;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+    font-family: "Times New Roman", "Microsoft YaHei", "微软雅黑", serif;
 
     .paper-box {
-        flex-direction: column;
-        align-items: stretch;
-        border-bottom: 0;
-        padding: 0;
+        align-items: flex-start;
+        border-bottom: 1px #efefef solid;
+        padding: 1.2em 0;
     }
 
     .paper-box-image {
         order: 1;
-        justify-content: center;
+        justify-content: flex-start;
+        width: 100%;
         max-width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
 
         img {
             width: 100%;
@@ -116,11 +120,28 @@
         padding-left: 0;
     }
 
+    .award-image-meta {
+        margin-top: 0.8em;
+        text-align: center;
+        line-height: 1.6;
+    }
+
     @include breakpoint($medium) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        .paper-box {
+            flex-direction: row;
+            flex-wrap: nowrap;
+            align-items: flex-start;
+        }
 
         .paper-box-image {
-            min-width: 0;
+            min-width: 220px;
+            max-width: 32%;
+            align-items: center;
+        }
+
+        .paper-box-text {
+            max-width: 68%;
+            padding-left: 1.6em;
         }
     }
 }
@@ -183,8 +204,149 @@ h1:before, .anchor:before {
     text-align: center;
 }
 
+.award-level {
+    color: #c00000;
+    font-weight: 700;
+}
+
 @include breakpoint($medium) {
     .conference-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.articles-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25em;
+    margin: 1.2em 0 2.2em 0;
+    font-family: "Times New Roman", "Microsoft YaHei", "微软雅黑", serif;
+
+    .articles-left,
+    .articles-center,
+    .articles-right {
+        border: 1px solid #e7e7e7;
+        background: #fff;
+        padding: 1em;
+    }
+
+    .articles-left h2,
+    .articles-right h2 {
+        margin: 0 0 0.8em 0;
+        font-size: 1.1em;
+        font-weight: 700;
+    }
+
+    .articles-menu {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        li {
+            border-bottom: 1px solid #efefef;
+            padding: 0.7em 0;
+        }
+
+        li.is-active a {
+            color: #00369f;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            font-size: 0.98em;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        p {
+            margin: 0.25em 0 0 0;
+            color: #444;
+            font-size: 0.88em;
+        }
+    }
+
+    .articles-empty {
+        margin: 0;
+        color: #444;
+    }
+
+    .articles-header h1 {
+        margin: 0;
+        font-size: 1.7em;
+        line-height: 1.3;
+        font-weight: 700;
+    }
+
+    .articles-center,
+    .articles-center h1,
+    .articles-center h2,
+    .articles-center h3,
+    .articles-center h4,
+    .articles-center h5,
+    .articles-center h6,
+    .articles-center p,
+    .articles-center li,
+    .articles-center a,
+    .articles-center strong,
+    .articles-center em,
+    .articles-center blockquote {
+        font-family: "Times New Roman", "SimSun", serif;
+    }
+
+    .articles-date {
+        margin: 0.4em 0 0.55em 0;
+        color: #444;
+        font-size: 0.95em;
+    }
+
+    .articles-excerpt {
+        margin: 0 0 1em 0;
+        color: #444;
+        line-height: 1.75;
+        border-left: 3px solid #ececec;
+        padding-left: 0.8em;
+    }
+
+    .articles-content {
+        line-height: 1.8;
+        font-size: 1.02em;
+    }
+
+    .articles-content p {
+        margin-bottom: 1em;
+    }
+
+    .articles-info-card p {
+        margin: 0.45em 0;
+        line-height: 1.65;
+    }
+
+    .articles-info-card hr {
+        margin: 0.9em 0;
+        border: 0;
+        border-top: 1px solid #efefef;
+    }
+}
+
+@include breakpoint($medium) {
+    .articles-layout {
+        grid-template-columns: minmax(220px, 1fr) minmax(0, 2.2fr);
+
+        .articles-right {
+            grid-column: 1 / -1;
+        }
+    }
+}
+
+@include breakpoint($large) {
+    .articles-layout {
+        grid-template-columns: minmax(220px, 1fr) minmax(0, 2.2fr) minmax(220px, 1fr);
+
+        .articles-right {
+            grid-column: auto;
+        }
     }
 }

@@ -7,7 +7,7 @@
 
 # Site Settings
 title                    : "周子翔"
-description              : "华南农业大学 2023级GIS本科生"
+description              : "华南农业大学<br>GIS专业本科生"
 repository               : "ZixiangZhouSCAU/ZixiangZhouSCAU.github.io"
 google_scholar_stats_use_cdn : false
 
@@ -126,6 +126,20 @@ defaults:
     values:
       layout: default
       author_profile: true
+  # _articles
+  - scope:
+      path: ""
+      type: articles
+    values:
+      layout: article
+      author_profile: false
+
+
+# Collections
+collections:
+  articles:
+    output: true
+    permalink: /articles/:name/
 
 
 # Sass/SCSS
