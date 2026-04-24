@@ -91,7 +91,7 @@
     display: flex;
     flex-direction: column;
     gap: 1.5em;
-    font-family: "Times New Roman", "Microsoft YaHei", "微软雅黑", serif;
+    font-family: "Times New Roman", Times, serif;
 
     .paper-box {
         align-items: flex-start;
@@ -168,7 +168,7 @@ h1:before, .anchor:before {
 }
 
 .site-description {
-    font-family: "Times New Roman", "SimSun", "宋体", serif;
+    font-family: "Times New Roman", Times, serif;
     white-space: normal;
     margin-bottom: 1em;
     text-align: center;
@@ -220,7 +220,7 @@ h1:before, .anchor:before {
     grid-template-columns: 1fr;
     gap: 1.25em;
     margin: 1.2em 0 2.2em 0;
-    font-family: "Times New Roman", "Microsoft YaHei", "微软雅黑", serif;
+    font-family: "Times New Roman", Times, serif;
 
     .articles-left,
     .articles-center,
@@ -293,7 +293,7 @@ h1:before, .anchor:before {
     .articles-center strong,
     .articles-center em,
     .articles-center blockquote {
-        font-family: "Times New Roman", "SimSun", serif;
+        font-family: "Times New Roman", Times, serif;
     }
 
     .articles-date {
@@ -348,5 +348,26 @@ h1:before, .anchor:before {
         .articles-right {
             grid-column: auto;
         }
+    }
+}
+
+html.js .scroll-reveal {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+    will-change: opacity, transform;
+}
+
+html.js .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.js .scroll-reveal,
+    html.js .scroll-reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
     }
 }

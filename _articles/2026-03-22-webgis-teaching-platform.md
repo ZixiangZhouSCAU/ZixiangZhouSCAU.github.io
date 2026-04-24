@@ -1,13 +1,13 @@
 ---
-title: "虚拟丹霞教学平台开发小结"
+title: "Development Notes: Virtual Danxia Teaching Platform"
 date: 2026-03-22
-excerpt: "总结虚拟丹霞项目中的场景组织与交互设计经验，强调教学可用性与性能优化。"
+excerpt: "A summary of scene design and interaction decisions in the Virtual Danxia project, with a focus on teaching usability and performance optimization."
 ---
 
-本文总结了虚拟丹霞三维地理实习平台的开发经验，主要关注：
+This post summarizes what I learned while building the Virtual Danxia 3D geography practice platform. The main focus areas were:
 
-1. 教学路线与地学要素的可视化表达。
-2. Web 端交互体验与加载性能优化。
-3. 面向课程使用场景的功能取舍与迭代策略。
+1. How to present field routes and geomorphological elements in a clear instructional flow.
+2. How to improve web interaction quality while keeping loading latency low.
+3. How to prioritize features and iterations for real classroom usage.
 
-如果你对平台实现细节感兴趣，后续我会继续更新模块化开发笔记。
+If you are interested in implementation details, I will continue sharing modular development notes in future updates.

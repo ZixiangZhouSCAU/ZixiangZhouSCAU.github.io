@@ -31,7 +31,7 @@
 
   h2, h3, h4, h5, h6 {
     margin-bottom: 0;
-    font-family: "Times New Roman", "SimSun", "宋体", serif;
+    font-family: "Times New Roman", Times, serif;
   }
 
   h3, h4 {
@@ -39,7 +39,7 @@
   }
 
   p, li {
-    font-family: "Times New Roman", "SimSun", "宋体", serif;
+    font-family: "Times New Roman", Times, serif;
     font-size: $type-size-6;
     line-height: 1.5;
   }
@@ -133,7 +133,7 @@
 .author__name {
   margin: 0;
   text-align: center;
-  font-family: "Times New Roman", "SimSun", "宋体", serif;
+  font-family: "Times New Roman", Times, serif;
 
   @include breakpoint($large) {
     margin-top: 10px;
@@ -145,7 +145,7 @@
   @include breakpoint($medium) {
     font-size: $type-size-3;
   }
-  font-family: "Times New Roman", "SimSun", "宋体", serif;
+  font-family: "Times New Roman", Times, serif;
   font-size: $type-size-4;
   font-weight: bold;
 }
@@ -153,7 +153,7 @@
 .author__bio {
   margin: 0;
   text-align: center;
-  font-family: "Times New Roman", "SimSun", "宋体", serif;
+  font-family: "Times New Roman", Times, serif;
 
   @include breakpoint($large) {
     margin-top: 10px;
@@ -165,7 +165,7 @@
   position: relative;
   display: table-cell;
   vertical-align: middle;
-  font-family: "Times New Roman", "SimSun", "宋体", serif;
+  font-family: "Times New Roman", Times, serif;
   z-index: 10;
   position: relative;
   margin-left: auto;
