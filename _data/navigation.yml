@@ -1,10 +1,10 @@
 # main links links
 main:
-  - title: "Biography"
+  - title: "个人简介"
     url: "/#biography"
 
-  - title: "Blog"
+  - title: "博客"
     url: "/articles/"
 
-  - title: "CV"
+  - title: "简历"
     url: "/cv/"

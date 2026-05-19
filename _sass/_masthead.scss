@@ -64,4 +64,9 @@
   }
 }
 
+.masthead__menu-item.is-active > a {
+  font-weight: 700;
+  color: $masthead-link-color-hover;
+}
+
 

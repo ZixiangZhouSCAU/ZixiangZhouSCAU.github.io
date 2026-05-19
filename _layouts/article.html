@@ -3,7 +3,7 @@ layout: compress
 ---
 
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="zh-CN" class="no-js">
   <head>
     {% include head.html %}
     {% include head/custom.html %}
@@ -23,8 +23,8 @@ layout: compress
 
     <div id="main" role="main">
       <section class="articles-layout">
-        <aside class="articles-left" aria-label="Blog list">
-          <h2>Blog list</h2>
+        <aside class="articles-left" aria-label="博客列表">
+          <h2>博客列表</h2>
           {% if sorted_articles and sorted_articles.size > 0 %}
           <ul class="articles-menu">
             {% for article in sorted_articles %}
@@ -35,7 +35,7 @@ layout: compress
             {% endfor %}
           </ul>
           {% else %}
-          <p class="articles-empty">No posts yet. Add Markdown files to the _articles directory.</p>
+          <p class="articles-empty">暂无文章。请在 _articles 目录添加 Markdown 文件。</p>
           {% endif %}
         </aside>
 
@@ -58,26 +58,26 @@ layout: compress
           </section>
           {% else %}
           <header class="articles-header">
-            <h1>Blog</h1>
+            <h1>博客</h1>
           </header>
           <section class="articles-content" itemprop="text">
-            <p>No article content is available at the moment.</p>
+            <p>当前暂无文章内容。</p>
           </section>
           {% endif %}
         </article>
 
-        <aside class="articles-right" aria-label="Blog information">
+        <aside class="articles-right" aria-label="博客信息">
           <div class="articles-info-card">
-            <h2>Info</h2>
-            <p><strong>Author:</strong>{{ site.author.name }}</p>
+            <h2>信息</h2>
+            <p><strong>作者：</strong>{{ site.author.name }}</p>
             {% if site.author.email %}
-            <p><strong>Email:</strong><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>
+            <p><strong>邮箱：</strong><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>
             {% endif %}
             {% if selected_article %}
-            <p><strong>Current post:</strong>{{ selected_article.title }}</p>
-            <p><strong>Published:</strong>{{ selected_article.date | date: "%Y-%m-%d" }}</p>
+            <p><strong>当前文章：</strong>{{ selected_article.title }}</p>
+            <p><strong>发布时间：</strong>{{ selected_article.date | date: "%Y-%m-%d" }}</p>
             {% if selected_article.tags and selected_article.tags.size > 0 %}
-            <p><strong>Keywords:</strong>{{ selected_article.tags | join: " · " }}</p>
+            <p><strong>关键词：</strong>{{ selected_article.tags | join: " · " }}</p>
             {% endif %}
             {% endif %}
           </div>
@@ -90,7 +90,7 @@ layout: compress
 <div class="footer_site">
 <hr/>
 <div class="footer_copyright">
-  © 2026 South China Agricultural University · Zixiang Zhou &nbsp
+  © 2026 华南农业大学 · 周子翔（Jayce Zhou） &nbsp
   <a class="page_a" href="https://github.com/RayeRen/acad-homepage.github.io">
 
   </a>&nbsp

@@ -1,13 +1,13 @@
 ---
-title: "Experiment Notes: Handheld LiDAR and 3DGS Fusion Reconstruction"
+title: "实验记录：手持 LiDAR 与 3DGS 融合重建"
 date: 2026-04-10
-excerpt: "A record of a forest-scene 3D reconstruction workflow, including point-cloud preprocessing, initialization strategy, and rendering optimization."
+excerpt: "记录森林场景三维重建流程，包括点云预处理、初始化策略与渲染优化。"
 ---
 
-This article documents my multi-source fusion reconstruction experiment in a forestry scenario. It focuses on three key parts:
+本文记录了我在林业场景下开展的多源融合重建实验，重点包括三部分：
 
-1. Point-cloud denoising and registration.
-2. 3DGS initialization guided by semantic priors.
-3. Balancing structural accuracy and visual quality in rendering.
+1. 点云去噪与配准。
+2. 语义先验引导的 3DGS 初始化。
+3. 渲染中结构精度与视觉质量的平衡。
 
-I will continue adding parameter comparisons and ablation records in follow-up posts.
+我会在后续文章中持续补充参数对比与消融实验记录。

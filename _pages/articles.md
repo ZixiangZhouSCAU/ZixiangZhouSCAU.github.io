@@ -1,6 +1,6 @@
 ---
 permalink: /articles/
-title: "Blog"
+title: "博客"
 author_profile: false
 layout: article
 articles_index: true

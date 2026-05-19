@@ -17,143 +17,143 @@ redirect_from:
 
 <span class='anchor' id='biography'></span>
 
-# Biography
+# 个人简介
 
-I am **Zixiang Zhou**, an undergraduate student majoring in Geographic Information Science at South China Agricultural University. My research interests include **3D geospatial reconstruction**, **digital and smart city construction**, and **point-cloud processing and applications**. I transferred to the Department of Surveying and Geographic Information in March 2024 with top comprehensive performance and am currently supervised by Prof. Yongkang Chen.
+我是周子翔（Jayce Zhou），现为华南农业大学地理信息科学专业在读本科生。研究兴趣方向三维空间信息处理、激光雷达点云智能处理、GIS 应用开发及大语言模型驱动的三维场景生成。2024 年 3 月以综合成绩第一名转入测绘与地理信息系，师从陈永康副教授。已在中科院2区期刊 <i>Remote Sensing</i> 发表 SCI 期刊论文 1 篇，作为第一完成人，累计获批计算机软件著作权 3 项。
 
 <div class="profile-highlight-block" style="font-size: 1.05em; line-height: 1.9; border: 1px solid #dcdcdc; background: #fafafa; padding: 10px 14px; margin: 8px 0 14px 0;">
-  <div><b>Academic Performance:</b> GPA 4.34/5.00 (Rank 5/98)</div>
-  <div><b>English Proficiency:</b> CET-6 486; CET-4 479</div>
-  <div><b>Representative Courses:</b> Advanced Mathematics AI (98); WebGIS Development (95); Digital Cartography (100); GIS Applications (91); Spatial Analysis (90.8)</div>
+  <div><b>学业成绩：</b>GPA 4.30/5.00（5/98）</div>
+  <div><b>英语水平：</b>CET-6 486；CET-4 479</div>
+  <div><b>代表课程：</b>高等数学 AI（98）；WebGIS 开发（95）；数字制图（100）；GIS 应用（91）；空间分析（90.8）</div>
 </div>
 
-I have solid experience in Chinese and English literature retrieval, academic reading, and technical writing, with prior manuscript submission experience in domestic and international venues. I am proficient in Zotero-based reference management and document preparation workflows. On the technical side, I am familiar with modern methods in GIS-oriented 3D reconstruction, and I can effectively use ArcGIS, ENVI, CloudCompare, Cesium, and GeoServer for practical research and development tasks.
+我具备良好的中英文文献检索、学术阅读与技术写作能力，并有国内外期刊写作投稿经验。熟悉 Zotero 参考文献管理与文档排版流程。在技术层面，我掌握 GIS 方向的现代三维重建方法，熟悉Git与Github操作，可运用 ArcGIS、CloudCompare、Cesium 与 GeoServer 进行科研与工程开发。熟悉Vibe Coding方法。
 
-## Education
+## 教育经历
 
-- 2023.09 - 2024.03: South China Agricultural University, College of Engineering, Agricultural Mechanization and Automation
-- 2024.03 - Present: South China Agricultural University, College of Natural Resources and Environment, Geographic Information Science
+- 2023.09 - 2024.03：华南农业大学 工程学院 农业机械化及其自动化
+- 2024.03 - 至今：华南农业大学 资源与环境学院 地理信息科学
 
-## Honors and Awards
+## 荣誉与奖项
 
-- National Encouragement Scholarship (2025)
-- Second-Class Scholarship, South China Agricultural University (2025)
-- Third-Class Scholarship, South China Agricultural University (2024)
-- Nominee, "Self-Improvement Star", South China Agricultural University (2025)
-- Outstanding Student, South China Agricultural University (2025)
-- Outstanding Youth League Member, South China Agricultural University (2026)
+- 国家励志奖学金（2025）
+- 华南农业大学二等奖学金（2025）
+- 华南农业大学三等奖学金（2024）
+- 华南农业大学“自强之星”提名（2025）
+- 华南农业大学优秀学生（2025）
+- 华南农业大学优秀共青团员（2026）
 
 <span class='anchor' id='-lwzl'></span>
 
-# Research Experience
+# 科研经历
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">RS 2026</div><img src='images/RSFlow.png' alt="LiDAR-guided 3DGS workflow" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">RS 2026</div><img src='images/RSFlow.png' alt="LiDAR 引导的 3DGS 流程" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 - **Zixiang Zhou**, Yongkang Chen*, Yuzhen Deng et al.  
   **LiDAR-Guided Semantic 3D Gaussian Splatting for Forest Digital Twins**.  
   *Remote Sensing*, 2026, 22(9): 3587. (SCI, Q2)
 
-[[Web]](https://dx.doi.org/10.3390/s22093587) [[Preview]](https://github.com/tangjyan/tangjyan.github.io/blob/main/pdf/TangJ-2022-Mechanism%20of%20Magnetic%20Flux%20Leakage%20Detection%20Method%20Based%20on%20the%20Slotted.pdf) [[PDF]](/pdf/TangJ-2022-Mechanism%20of%20Magnetic%20Flux%20Leakage%20Detection%20Method%20Based%20on%20the%20Slotted.pdf)
+[[网页]](https://dx.doi.org/10.3390/s22093587) [[预览]](https://github.com/tangjyan/tangjyan.github.io/blob/main/pdf/TangJ-2022-Mechanism%20of%20Magnetic%20Flux%20Leakage%20Detection%20Method%20Based%20on%20the%20Slotted.pdf) [[PDF]](/pdf/TangJ-2022-Mechanism%20of%20Magnetic%20Flux%20Leakage%20Detection%20Method%20Based%20on%20the%20Slotted.pdf)
 
-<p><strong>Abstract:</strong> Forest digital twins play a crucial role in modern precision forestry by supporting biomass estimation and carbon cycle monitoring. Existing 3D reconstruction methods often struggle to maintain both metric structural accuracy and photorealistic quality in complex understory environments. This work proposes a semantically constrained 3D Gaussian Splatting framework that fuses handheld LiDAR point clouds with UAV imagery, improving initialization stability, geometric consistency, and rendering quality.</p>
+<p><strong>摘要：</strong>森林数字孪生在现代精准林业中具有重要价值，可支撑生物量估算与碳循环监测。现有三维重建方法在复杂林下环境中常难以兼顾结构精度与真实感渲染质量。本文提出语义约束的 3D Gaussian Splatting 框架，融合手持 LiDAR 点云与无人机影像，提升初始化稳定性、几何一致性与渲染质量。</p>
 
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">Bulletin of Surveying and Mapping 2026</div><img src='images/sensors2022.svg' alt="oblique-photography and 3DGS fusion" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">测绘通报 2026</div><img src='images/sensors2022.svg' alt="倾斜摄影与 3DGS 融合" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 - Lang Zhong, **Zixiang Zhou**, Zhenghan Xiong, Yongkang Chen*, Yuzhen Deng, Feiying Cai, Peixi Li, Zhefan Li.  
   **A Real-Scene 3D Reconstruction Method via Oblique Photography and 3D Gaussian Splatting Fusion**.  
-  *Bulletin of Surveying and Mapping*, 2026, 22(9): 3587. (Core Journal)
+  *Bulletin of Surveying and Mapping*, 2026, 22(9): 3587. (核心期刊)
 
-[[Web]](https://dx.doi.org/10.3390/s22093587) [[Preview]](https://github.com/tangjyan/tangjyan.github.io/blob/main/pdf/TangJ-2022-Mechanism%20of%20Magnetic%20Flux%20Leakage%20Detection%20Method%20Based%20on%20the%20Slotted.pdf) [[PDF]](/pdf/TangJ-2022-Mechanism%20of%20Magnetic%20Flux%20Leakage%20Detection%20Method%20Based%20on%20the%20Slotted.pdf)
+[[网页]](https://dx.doi.org/10.3390/s22093587) [[预览]](https://github.com/tangjyan/tangjyan.github.io/blob/main/pdf/TangJ-2022-Mechanism%20of%20Magnetic%20Flux%20Leakage%20Detection%20Method%20Based%20on%20the%20Slotted.pdf) [[PDF]](/pdf/TangJ-2022-Mechanism%20of%20Magnetic%20Flux%20Leakage%20Detection%20Method%20Based%20on%20the%20Slotted.pdf)
 
 </div>
 </div>
 
 <span class='anchor' id='-ryjx'></span>
 
-# Projects
+# 项目经历
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">Project 01</div><img src='images/tx.png' alt="Virtual Danxia project" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">项目 01</div><img src='images/tx.png' alt="虚拟丹霞项目" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
-- **Virtual Danxia: A 3D Geography Practice Platform for Danxia Mountain**
+- **虚拟丹霞：丹霞山三维地理实践平台**
 
-  Built a virtual practice platform integrating geospatial data browsing, 3D scene interaction, and geological feature presentation for teaching use. The project emphasizes terrain visualization, field-route reproduction, and interactive learning support for blended education.
+  构建集地理数据浏览、三维场景交互与地质特征展示于一体的虚拟实践平台，用于教学场景。项目重点在地形可视化、野外路线复现与混合式教学的交互支撑。
 
-  **Technical Highlights:** 3D scene construction, GIS spatial data organization, and web-based interactive visualization.
+  **技术要点：**三维场景构建、GIS 空间数据组织与 Web 端交互可视化。
 
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">Project 02</div><img src='images/ESRI.jpg' alt="GIS analysis platform" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">项目 02</div><img src='images/ESRI.jpg' alt="GIS 分析平台" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
-- **GIS Analysis Platform Development Based on ArcObjects**
+- **粤林通——基于 ArcObjects 的 GIS 分析平台**
 
-  Developed a desktop GIS platform for typical spatial-analysis workflows, including data management, cartographic functions, and thematic analysis modules. A component-based architecture was adopted to improve reusability and standardization.
+  开发面向典型空间分析流程的桌面 GIS 平台，包含数据管理、制图功能与专题分析模块。采用组件化架构以提升复用性与规范化。
 
-  **Technical Highlights:** ArcObjects secondary development, encapsulated spatial-analysis pipelines, and desktop GIS integration.
+  **技术要点：**ArcObjects 二次开发、空间分析流程封装与桌面 GIS 集成。
 
 </div>
 </div>
 
-# Competitions
+# 竞赛经历
 
 <div class="awards-grid">
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2025.11</div><img src='images/BRICS.jpg' alt="BRICS competition" width="100%"></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2025.11</div><img src='images/BRICS.jpg' alt="金砖竞赛" width="100%"></div>
 <div class="award-image-meta">
-  <span class="award-level">Second Prize</span> <b>Team Lead</b>
-  <p><a href="https://zyhjxy.scau.edu.cn/2025/1209/c19378a424200/page.htm">[School Announcement]</a></p>
+  <span class="award-level">二等奖</span> <b>队长</b>
+  <p><a href="https://zyhjxy.scau.edu.cn/2025/1209/c19378a424200/page.htm">[学校公告]</a></p>
 </div>
 </div>
 <div class='paper-box-text' markdown="1">
 
-<p style="font-size: 1.125em;"><b>2025 Belt and Road & BRICS Skills Development and Technology Innovation Competition</b></p>
-<p>Led project design and final defense, and completed an integrated practical solution centered on digital-skill applications.</p>
+<p style="font-size: 1.125em;"><b>2025 一带一路暨金砖国家技能发展与技术创新大赛</b></p>
+<p>负责项目方案设计与答辩，完成以数字技能应用为核心的一体化实践方案。</p>
 
 </div>
 </div>
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">2025.1</div><img src='images/MCM2.png' alt="MCM 2025" width="100%"></div>
 <div class="award-image-meta">
-  <span class="award-level">Honorable Mention</span> <b>Team Lead</b>
+  <span class="award-level">H 奖</span> <b>队长</b>
 </div>
 </div>
 <div class='paper-box-text' markdown="1">
 
-<p style="font-size: 1.125em;"><b>2025 Mathematical Contest in Modeling (MCM/ICM)</b></p>
-<p>Led modeling design, technical writing, and result visualization, delivering a complete and reproducible problem-solving pipeline.</p>
+<p style="font-size: 1.125em;"><b>2025 美国大学生数学建模竞赛（MCM/ICM）</b></p>
+<p>负责建模方案设计、技术写作与结果可视化，形成完整可复现的解题流程。</p>
 
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2025.10</div><img src='images/MCM.png' alt="China Undergraduate MCM" width="100%"></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2025.10</div><img src='images/MCM.png' alt="中国大学生数模" width="100%"></div>
 <div class="award-image-meta">
-  <span class="award-level">Second Prize</span> <b>Core Member</b>
+  <span class="award-level">二等奖</span> <b>核心成员</b>
 </div>
 </div>
 <div class='paper-box-text' markdown="1">
 
-<p style="font-size: 1.125em;"><b>2025 China Undergraduate Mathematical Contest in Modeling (Guangdong Division)</b></p>
-<p>Contributed to key algorithm implementation, experiment validation, and model optimization to support the team result.</p>
+<p style="font-size: 1.125em;"><b>2025 中国大学生数学建模竞赛（广东赛区）</b></p>
+<p>参与关键算法实现、实验验证与模型优化，支撑团队成果。</p>
 
 </div>
 </div>
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">2024.9</div><img src='images/ESRI.jpg' alt="Esri Cup" width="50%"></div>
 <div class="award-image-meta">
-  <span class="award-level">First Prize</span> <b>Team Lead</b>
+  <span class="award-level">一等奖</span> <b>队长</b>
 </div>
 </div>
 <div class='paper-box-text' markdown="1">
 
-<p style="font-size: 1.125em;"><b>2024 Esri Cup China GIS Development Competition</b></p>
-<p>Organized the full workflow from solution planning to system implementation and final demonstration, and won national first prize.</p>
+<p style="font-size: 1.125em;"><b>2024 Esri Cup 中国 GIS 开发大赛</b></p>
+<p>组织完成从方案设计到系统实现与最终展示的全流程，获得全国一等奖。</p>
 
 </div>
 </div>
@@ -162,27 +162,27 @@ I have solid experience in Chinese and English literature retrieval, academic re
 
 <span class='anchor' id='-xshy'></span>
 
-# Academic Conferences
+# 学术会议
 
 <div class="conference-grid">
   <figure class="conference-card">
-    <img src="images/ESRI2025.jpg" alt="2025 Geospatial Technology Innovation Conference">
-    <figcaption>2025 Geospatial Technology Innovation Conference · Beijing (far right)</figcaption>
+    <img src="images/ESRI2025.jpg" alt="2025 地理空间技术创新大会">
+    <figcaption>2025 地理空间技术创新大会 · 北京（最右）</figcaption>
   </figure>
   <figure class="conference-card">
-    <img src="images/CCIG2025.jpg" alt="2nd National Information Geography Conference">
-    <figcaption>2nd National Information Geography Conference · Chengdu, Sichuan</figcaption>
+    <img src="images/CCIG2025.jpg" alt="第二届全国信息地理学大会">
+    <figcaption>第二届全国信息地理学大会 · 四川成都</figcaption>
   </figure>
 </div>
 
 <span class='anchor' id='-gzsx'></span>
 
-# Internship
+# 实习经历
 
-<div class='paper-box'><div class='paper-box-image'><div><img src='images/ldy.png' alt="internship" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><img src='images/ldy.png' alt="实习" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
-- *2025.6 - 2025.8*, Guangdong Forestry Survey and Planning Institute, Technical Engineer, Guangzhou, China
+- *2025.6 - 2025.8*，广东省林业调查规划院，技术工程师，中国广州
 
 </div>
 </div>
