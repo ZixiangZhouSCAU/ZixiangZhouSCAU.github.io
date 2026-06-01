@@ -7,7 +7,7 @@
 
 # Site Settings
 title                    : "周子翔"
-description              : "华南农业大学<br>GIS 本科生"
+description              : "华南农业大学<br>地理信息科学 · 三维信息处理"
 repository               : "ZixiangZhouSCAU/ZixiangZhouSCAU.github.io"
 google_scholar_stats_use_cdn : false
 
@@ -21,9 +21,9 @@ baidu_site_verification  :  # get baidu_site_verification from https://ziyuan.ba
 
 # Site Author
 author:
-  name             : "周子翔（Jayce Zhou）"
+  name             : "周子翔"
   avatar           : "/images/tx.png"
-  bio              :
+  bio              : "三维信息处理 · LiDAR 点云 · GIS 开发"
   location         : "广东广州"
   employer         : #"Hefei General Machinery Research Institute"
   pubmed           : 

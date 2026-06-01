@@ -371,3 +371,191 @@ html.js .scroll-reveal.is-visible {
         transition: none;
     }
 }
+
+// About page: increase line-height for intro paragraphs
+#main .page__content > p,
+#main .page__content > ul,
+#main .page__content > ol {
+    line-height: 2;
+    letter-spacing: 0.015em;
+}
+
+// Only indent descriptive paragraphs (not list items)
+#main .page__content > p {
+    text-indent: 2em;
+}
+
+// Smooth scroll
+html {
+    scroll-behavior: smooth;
+}
+
+// Profile highlight block (GPA, CET-6, courses)
+.profile-highlight-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+    font-size: 1.02em;
+    line-height: 1.9;
+    border: 1px solid #e0e0e0;
+    border-left: 4px solid #00369f;
+    background: linear-gradient(135deg, #f8faff 0%, #f0f4fa 100%);
+    padding: 1em 1.4em;
+    margin: 0.8em 0 1.4em 0;
+    border-radius: 4px;
+}
+
+.profile-highlight-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+}
+
+.profile-highlight-label {
+    font-weight: 700;
+    color: #00369f;
+    white-space: nowrap;
+    min-width: 5.5em;
+}
+
+.profile-highlight-label::after {
+    content: "：";
+}
+
+.profile-highlight-value {
+    color: #333;
+}
+
+// Research interests grid
+.interests-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1em;
+    margin: 1.2em 0;
+}
+
+.interest-card {
+    border: 1px solid #e8e8e8;
+    border-radius: 6px;
+    padding: 1em 1.2em;
+    background: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 54, 159, 0.08);
+        border-color: #00369f;
+    }
+}
+
+.interest-icon {
+    font-size: 1.6em;
+    margin-bottom: 0.3em;
+}
+
+.interest-title {
+    font-weight: 700;
+    font-size: 1.02em;
+    color: #1a1a1a;
+    margin-bottom: 0.25em;
+}
+
+.interest-desc {
+    font-size: 0.9em;
+    color: #555;
+    line-height: 1.6;
+}
+
+@include breakpoint($medium) {
+    .interests-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@include breakpoint($large) {
+    .interests-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+// Skills grid
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1em;
+    margin: 1.2em 0;
+}
+
+.skill-card {
+    border: 1px solid #e8e8e8;
+    border-radius: 6px;
+    padding: 1em 1.2em;
+    background: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 54, 159, 0.08);
+    }
+
+    ul {
+        margin: 0;
+        padding-left: 1.2em;
+
+        li {
+            padding: 0.2em 0;
+            font-size: 0.95em;
+            color: #444;
+        }
+    }
+}
+
+.skill-card-title {
+    font-weight: 700;
+    font-size: 1.05em;
+    color: #00369f;
+    margin-bottom: 0.6em;
+    padding-bottom: 0.4em;
+    border-bottom: 2px solid #e8e8e8;
+}
+
+@include breakpoint($medium) {
+    .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+// Section headings with left accent bar
+#main .page__content > h1 {
+    position: relative;
+    padding-left: 0.8em;
+    margin-top: 2em;
+    margin-bottom: 0.8em;
+    border-left: 4px solid #00369f;
+
+    &:first-of-type {
+        margin-top: 0;
+    }
+}
+
+// Paper box image hover
+.paper-box-image img {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.paper-box:hover .paper-box-image img {
+    transform: scale(1.02);
+    box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+// Awards grid refinements
+.awards-grid {
+    .paper-box:hover {
+        background: #fafcff;
+    }
+
+    .paper-box {
+        transition: background 0.2s ease;
+        border-radius: 4px;
+    }
+}
