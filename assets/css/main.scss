@@ -46,7 +46,6 @@
     align-items: center;
     flex-direction: row;
     flex-wrap: wrap;
-    border-bottom: 1px #efefef solid;
     padding: 2em 0 2em 0;
     
 
@@ -95,7 +94,6 @@
 
     .paper-box {
         align-items: flex-start;
-        border-bottom: 1px #efefef solid;
         padding: 1.2em 0;
     }
 
@@ -516,7 +514,6 @@ html {
     color: #00369f;
     margin-bottom: 0.6em;
     padding-bottom: 0.4em;
-    border-bottom: 2px solid #e8e8e8;
 }
 
 @include breakpoint($medium) {
@@ -531,10 +528,22 @@ html {
     padding-left: 0.8em;
     margin-top: 2em;
     margin-bottom: 0.8em;
-    border-left: 4px solid #00369f;
 
     &:first-of-type {
         margin-top: 0;
+    }
+
+    // Use a pseudo-element so the bar height equals the text cap-height,
+    // not the entire box (which is inflated by the anchor-offset pseudo-element).
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 4px;
+        height: 1em;
+        background-color: #00369f;
     }
 }
 

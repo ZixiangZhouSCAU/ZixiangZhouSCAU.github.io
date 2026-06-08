@@ -53,11 +53,11 @@ redirect_from:
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">RS 2026 · Q2</div><img src='images/RSFlow.png' alt="LiDAR 引导的 3DGS" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
-- **LiDAR-Guided Semantic 3D Gaussian Splatting for Forest Digital Twins**（第一作者，2025.11 - 2026.04）
+- **LiDAR-Guided Semantic 3D Gaussian Splatting for Forest Digital Twins**
 
-  **Zixiang Zhou**, Yongkang Chen*, Yuzhen Deng, et al. *Remote Sens.*, 2026, 18(11), 1696. (SCI, Q2)
+  **Zixiang Zhou**, Yongkang Chen*, Yuzhen Deng, et al. Remote Sens., 2026, 18(11), 1696. (SCI, Q2)
 
-  [[Paper]](https://doi.org/10.3390/rs18111696) [[BibTeX]](https://github.com/ZixiangZhouSCAU/ZixiangZhouSCAU.github.io/blob/main/pdf/zhou2026lidar.bib)
+  [[Paper]](https://doi.org/10.3390/rs18111696)
 
   **研究简介：**现有 3DGS 方法依赖影像进行林分场景重建，但其高斯基元缺乏几何约束，难以精确重建几何结构，进而制约林业参数的提取精度。针对上述问题，本研究提出了一种 LiDAR 几何先验引导的 3DGS 训练框架。
 
@@ -69,7 +69,7 @@ redirect_from:
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2025.04 - 至今</div><img src='images/ESRI.jpg' alt="LinkTool" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2025.04 - 至今</div><img src='images/linktool.jpg' alt="LinkTool" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 - **LinkTool: Multi-Agent GIS Spatial Analysis Plugin Driven by LLM and MCP Protocol**（核心成员，国家级大学生创新训练项目，2025.04 - 至今）
@@ -84,7 +84,7 @@ redirect_from:
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2025.05 - 至今</div><img src='images/tx.png' alt="虚拟丹霞项目" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2025.05 - 至今</div><img src='images/yungis.png' alt="虚拟丹霞项目" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 - **基于云 GIS 的自然地理野外实习教学管理系统**（负责人，2025.05 - 至今）
@@ -125,8 +125,9 @@ redirect_from:
 </div>
 <div class='paper-box-text' markdown="1">
 
-<p style="font-size: 1.125em;"><b>2025 年一带一路暨金砖国家技能发展与技术创新大赛·时空智能应用创新赛项</b>（A 类竞赛，国家级二等奖）</p>
-<p>本赛项由教育部主办，采用 4 人组队线下参赛形式，要求队伍使用 GIS 软件限时完成一系列空间分析任务。作为团队技术核心，主导完成空间分析任务。带领团队在 2.5 小时的限定时间内，完成了遥感影像配准、无人机航线规划、网络分析等多项 GIS 分析任务，最终以全国前 30% 的成绩获得二等奖。</p>
+<p style="font-size: 1.125em;"><b>2025 年一带一路暨金砖国家技能发展与技术创新大赛·时空智能应用创新赛项</b></p>
+<p style="font-size: 1.125em;">A 类竞赛，国家级二等奖</p>
+<p style="text-indent: 2em;">本赛项由教育部主办，采用 4 人组队线下参赛形式，要求队伍使用 GIS 软件限时完成一系列空间分析任务。作为团队技术核心，主导完成空间分析任务。带领团队在 2.5 小时的限定时间内，完成了遥感影像配准、无人机航线规划、网络分析等多项 GIS 分析任务，最终以全国前 30% 的成绩获得二等奖。</p>
 
 </div>
 </div>
@@ -162,7 +163,8 @@ redirect_from:
 </div>
 <div class='paper-box-text' markdown="1">
 
-<p style="font-size: 1.125em;"><b>2024 年易智瑞杯中国大学生 GIS 软件开发竞赛·地图故事组</b>（中国测绘学会，国家级一等奖）</p>
+<p style="font-size: 1.125em;"><b>2024 年易智瑞杯中国大学生 GIS 软件开发竞赛·地图故事组</b></p>
+<p style="font-size: 1.125em;">中国测绘学会，国家级一等奖</p>
 
 </div>
 </div>
@@ -173,7 +175,7 @@ redirect_from:
 
 # 实践经历
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2025.06 - 2025.08</div><img src='images/ldy.png' alt="实习" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><img src='images/ldy.png' alt="实习" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 - *2025.06 - 2025.08*，广东省林业调查规划院（广东广州），**技术工程师（实习）**
@@ -183,7 +185,7 @@ redirect_from:
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2024.09 - 2025.09</div><img src='images/SCAU_logo.png' alt="计算机维护队" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><img src='images/weihu.png' alt="计算机维护队" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 - *2024.09 - 2025.09*，华南农业大学计算机维护队，**部门负责人**

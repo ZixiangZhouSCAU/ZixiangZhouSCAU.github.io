@@ -7,7 +7,7 @@
 
 # Site Settings
 title                    : "周子翔"
-description              : "华南农业大学<br>地理信息科学 · 三维信息处理"
+description              : "华南农业大学<br>地理信息科学"
 repository               : "ZixiangZhouSCAU/ZixiangZhouSCAU.github.io"
 google_scholar_stats_use_cdn : false
 
@@ -23,7 +23,7 @@ baidu_site_verification  :  # get baidu_site_verification from https://ziyuan.ba
 author:
   name             : "周子翔"
   avatar           : "/images/tx.png"
-  bio              : "三维信息处理 · LiDAR 点云 · GIS 开发"
+  bio              : # 留空以隐藏侧边栏副标题
   location         : "广东广州"
   employer         : #"Hefei General Machinery Research Institute"
   pubmed           : 
