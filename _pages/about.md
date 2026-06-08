@@ -144,18 +144,6 @@ redirect_from:
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2026.05 · 省部级</div><img src='images/tx.png' alt="计算机设计大赛" width="100%"></div>
-<div class="award-image-meta">
-  <span class="award-level">三等奖</span> <b>核心成员</b>
-</div>
-</div>
-<div class='paper-box-text' markdown="1">
-
-<p style="font-size: 1.125em;"><b>2026 年广东省大学生计算机设计大赛</b>（B 类竞赛，省部级三等奖）</p>
-
-</div>
-</div>
-
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">2024.09 · 国家级</div><img src='images/ESRI.jpg' alt="Esri Cup" width="50%"></div>
 <div class="award-image-meta">
   <span class="award-level">一等奖</span> <b>队长</b>
