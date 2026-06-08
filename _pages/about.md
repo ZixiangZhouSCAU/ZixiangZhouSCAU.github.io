@@ -99,7 +99,7 @@ redirect_from:
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2025.07 - 2026.03</div><img src='images/sensors2022.svg' alt="TREES-LLM" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2025.07 - 2026.03</div><img src='images/trees_llm.png' alt="TREES-LLM" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 - **TREES-LLM: Tree Reasoning and Enhanced Extraction System based on LLM**（负责人，2025.07 - 2026.03）
