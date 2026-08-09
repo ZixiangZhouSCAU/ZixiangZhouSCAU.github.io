@@ -2001,6 +2001,57 @@ html.js .scroll-reveal.is-visible {
   box-shadow: 0 4px 14px rgba(28, 31, 35, 0.10);
   max-width: min(360px, calc(100vw - 2.8rem));
 
+  /* Collapsed by default: shrink to just the round play button on the left */
+  &__body,
+  &__mute,
+  &__collapse {
+    transition: opacity .2s ease, width .2s ease, margin .2s ease, transform .2s ease;
+  }
+
+  &.is-collapsed {
+    gap: 0;
+    padding: .45rem;
+    border-radius: 50%;
+    max-width: none;
+
+    .music-player__body {
+      opacity: 0;
+      width: 0;
+      margin: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .music-player__mute,
+    .music-player__collapse {
+      width: 0;
+      margin: 0;
+      opacity: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+  }
+
+  &__collapse {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: $flat-muted;
+    font-size: .9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    i { pointer-events: none; }
+
+    &:hover { color: $flat-accent; }
+  }
+
   &__toggle {
     flex: 0 0 auto;
     width: 38px;
@@ -2124,6 +2175,11 @@ html.js .scroll-reveal.is-visible {
     }
 
     .music-player__mute {
+      cursor: default;
+      &:hover { color: $flat-muted; }
+    }
+
+    .music-player__collapse {
       cursor: default;
       &:hover { color: $flat-muted; }
     }

@@ -26,12 +26,42 @@
 
     var toggle = player.querySelector(".music-player__toggle");
     var muteBtn = player.querySelector(".music-player__mute");
+    var collapseBtn = player.querySelector(".music-player__collapse");
     var progress = player.querySelector(".music-player__progress");
     var timeEl = player.querySelector(".music-player__time");
     var icon = toggle.querySelector("i");
     var muteIcon = muteBtn.querySelector("i");
 
-    // No audio configured yet -> gray out and disable.
+    // Collapse / expand: the round button on the left toggles the full bar.
+    // Starts collapsed; while collapsed, the round button shows the "expand"
+    // affordance. The double-down button collapses back to the round button.
+    function setCollapsed(collapsed) {
+      player.classList.toggle("is-collapsed", collapsed);
+      var expandIcon = toggle.querySelector("i");
+      if (collapsed) {
+        expandIcon.className = "fas fa-angle-double-up";
+      } else {
+        var playing = audio && !audio.paused;
+        expandIcon.className = playing ? "fas fa-pause" : "fas fa-play";
+      }
+      if (collapseBtn.querySelector("i")) {
+        collapseBtn.querySelector("i").className = "fas fa-angle-double-down";
+      }
+    }
+
+    toggle.addEventListener("click", function () {
+      if (player.classList.contains("is-collapsed")) {
+        setCollapsed(false);
+        return;
+      }
+      if (audio && audio.paused) { play(); } else if (audio) { pause(); }
+    });
+
+    if (collapseBtn) {
+      collapseBtn.addEventListener("click", function () { setCollapsed(true); });
+    }
+
+    // No audio configured yet -> gray out and disable the audio controls.
     if (!src) {
       player.classList.add("is-disabled");
       toggle.disabled = true;
@@ -48,19 +78,19 @@
     function play() {
       audio.play().then(function () {
         toggle.classList.add("is-playing");
-        icon.className = "fas fa-pause";
+        icon.className = player.classList.contains("is-collapsed")
+          ? "fas fa-angle-double-up"
+          : "fas fa-pause";
       }).catch(function () {});
     }
 
     function pause() {
       audio.pause();
       toggle.classList.remove("is-playing");
-      icon.className = "fas fa-play";
+      icon.className = player.classList.contains("is-collapsed")
+        ? "fas fa-angle-double-up"
+        : "fas fa-play";
     }
-
-    toggle.addEventListener("click", function () {
-      if (audio.paused) { play(); } else { pause(); }
-    });
 
     muteBtn.addEventListener("click", function () {
       audio.muted = !audio.muted;
@@ -95,7 +125,9 @@
 
     audio.addEventListener("ended", function () {
       toggle.classList.remove("is-playing");
-      icon.className = "fas fa-play";
+      icon.className = player.classList.contains("is-collapsed")
+        ? "fas fa-angle-double-up"
+        : "fas fa-play";
       progress.value = 0;
       if (timeEl) timeEl.textContent = "0:00 / " + fmtTime(audio.duration);
     });
