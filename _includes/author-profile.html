@@ -52,4 +52,19 @@
   </div>
   {% endif %}
 
+  {% if author.github %}
+  <div class="profile-experience profile-experience--contribs">
+    <h3 class="profile-section-title">GitHub Contributions</h3>
+    <div class="contrib-heatmap" data-github-user="{{ author.github }}" data-year="2026" data-start="2026-04-01" data-end="2026-09-30">
+      <div class="contrib-heatmap__grid-wrap">
+        <div class="contrib-heatmap__status">Loading contributions…</div>
+      </div>
+      <div class="contrib-heatmap__meta">
+        <span class="contrib-heatmap__total">…</span>
+        <a href="https://github.com/{{ author.github }}" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
 </div>

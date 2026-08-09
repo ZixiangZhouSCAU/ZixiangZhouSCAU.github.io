@@ -30,4 +30,14 @@ author_profile: false
       </a>
     </div>
   </div>
+
+  <div class="activity-block">
+    <h3 class="activity-title">Belt &amp; Road &amp; BRICS Skills Development Competition (Spatial-Temporal Intelligence Track)</h3>
+    <p class="activity-meta">Shijiazhuang, Hebei, China · Shijiazhuang Railway Vocational and Technical College</p>
+    <div class="activity-gallery">
+      <a href="/images/brics-competition.jpg" class="image-popup" title="Belt &amp; Road &amp; BRICS Skills Development Competition (Spatial-Temporal Intelligence Track)">
+        <img src="/images/brics-competition.jpg" alt="BRICS competition photo" loading="lazy">
+      </a>
+    </div>
+  </div>
 </section>
