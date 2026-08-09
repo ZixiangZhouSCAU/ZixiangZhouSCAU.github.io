@@ -9,5 +9,8 @@ node_modules/
 # 构建产物
 site-deploy.zip
 
+# 图片原图备份（不发布）
+images-backup/
+
 # Bundler
 .bundle/

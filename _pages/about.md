@@ -39,7 +39,7 @@ redirect_from:
 
   <div class="pub-card">
     <div class="pub-card-media">
-      <img src="/images/RSFlow.png" alt="LiDAR-Guided Semantic 3D Gaussian Splatting" loading="lazy">
+      <img src="/images/RSFlow.webp" alt="LiDAR-Guided Semantic 3D Gaussian Splatting" loading="lazy">
     </div>
     <div class="pub-card-body">
       <h3 class="pub-card-title">
@@ -65,7 +65,7 @@ redirect_from:
   <div class="proj-list">
 
     <a class="proj-mini" href="/research/" target="_self">
-      <span class="proj-mini-thumb"><img src="/images/linktool.png" alt="LinkTool" loading="lazy"></span>
+      <span class="proj-mini-thumb"><img src="/images/linktool.webp" alt="LinkTool" loading="lazy"></span>
       <span class="proj-mini-body">
         <span class="proj-mini-title">LinkTool: Multi-Agent GIS Spatial Analysis Plugin Driven by LLM and MCP Protocol</span>
         <span class="proj-mini-tag">LLM4GIS · National Innovation Training Project</span>
@@ -73,7 +73,7 @@ redirect_from:
     </a>
 
     <a class="proj-mini" href="/research/" target="_self">
-      <span class="proj-mini-thumb"><img src="/images/cloud-gis.jpg" alt="Cloud GIS Field Practice System" loading="lazy"></span>
+      <span class="proj-mini-thumb"><img src="/images/cloud-gis.webp" alt="Cloud GIS Field Practice System" loading="lazy"></span>
       <span class="proj-mini-body">
         <span class="proj-mini-title">MountainVoyage: Cloud-GIS Field Practice Teaching System</span>
         <span class="proj-mini-tag">WebGIS · Vue3 + CesiumJS · In production</span>

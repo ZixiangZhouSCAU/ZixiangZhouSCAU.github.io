@@ -9,7 +9,7 @@ author_profile: false
 
   <div class="pub-card">
     <div class="pub-card-media">
-      <img src="/images/linktool.png" alt="LinkTool" loading="lazy">
+      <img src="/images/linktool.webp" alt="LinkTool" loading="lazy">
     </div>
     <div class="pub-card-body">
       <h3 class="pub-card-title">LinkTool: Multi-Agent GIS Spatial Analysis Plugin Driven by LLM and MCP Protocol</h3>
@@ -24,7 +24,7 @@ author_profile: false
 
   <div class="pub-card">
     <div class="pub-card-media">
-      <img src="/images/cloud-gis.jpg" alt="Cloud GIS Field Practice System" loading="lazy">
+      <img src="/images/cloud-gis.webp" alt="Cloud GIS Field Practice System" loading="lazy">
     </div>
     <div class="pub-card-body">
       <h3 class="pub-card-title">MountainVoyage: Cloud-GIS Field Practice Teaching System</h3>
@@ -39,7 +39,7 @@ author_profile: false
 
   <div class="pub-card">
     <div class="pub-card-media">
-      <img src="/images/RSFlow.png" alt="LiDAR-Guided 3DGS" loading="lazy">
+      <img src="/images/RSFlow.webp" alt="LiDAR-Guided 3DGS" loading="lazy">
     </div>
     <div class="pub-card-body">
       <h3 class="pub-card-title"><a href="https://doi.org/10.3390/rs18111696" target="_blank" rel="noopener">LiDAR-Guided Semantic 3D Gaussian Splatting for Forest Digital Twins</a></h3>
