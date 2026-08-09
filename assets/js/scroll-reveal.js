@@ -20,7 +20,9 @@
     }
 
     var blocks = Array.prototype.slice.call(
-      content.querySelectorAll(".paper-box, .conference-card, .profile-highlight-block")
+      content.querySelectorAll(
+        ".pub-card, .award-item, .exp-item, .flat-section, .home-hero, .contact-card"
+      )
     );
 
     return blocks;

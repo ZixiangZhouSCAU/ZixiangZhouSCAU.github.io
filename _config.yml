@@ -6,8 +6,8 @@
 # `jekyll serve`. If you change this file, please restart the server process.
 
 # Site Settings
-title                    : "周子翔"
-description              : "华南农业大学<br>地理信息科学"
+title                    : "Zixiang Zhou"
+description              : "Undergraduate Student<br>Geographic Information Science SCAU"
 repository               : "ZixiangZhouSCAU/ZixiangZhouSCAU.github.io"
 google_scholar_stats_use_cdn : false
 
@@ -21,10 +21,10 @@ baidu_site_verification  :  # get baidu_site_verification from https://ziyuan.ba
 
 # Site Author
 author:
-  name             : "周子翔"
-  avatar           : "/images/tx.png"
+  name             : "Zixiang Zhou"
+  avatar           : "/images/me.png"
   bio              : # 留空以隐藏侧边栏副标题
-  location         : "广东广州"
+  location         : "Guangzhou, Guangdong, China"
   employer         : #"Hefei General Machinery Research Institute"
   pubmed           : 
   googlescholar    : #"https://scholar.google.com/citations?user=WMkMTb4AAAAJ"
@@ -108,7 +108,7 @@ incremental: false
 
 # Markdown Processing
 kramdown:
-  input: GFM
+  input: markdown
   hard_wrap: false
   auto_ids: true
   footnote_nr: 1

@@ -1,4 +1,28 @@
 <script src="{{ "/assets/js/main.min.js" | relative_url }}"></script>
 
+<!-- Neutralize the theme's greedy-nav collapse: keep all nav links visible -->
+<script>
+  (function () {
+    function restoreNav() {
+      try {
+        var h = document.getElementById("site-nav") && document.querySelector("#site-nav .hidden-links");
+        var v = document.querySelector("#site-nav .visible-links");
+        if (h && v) {
+          while (h.firstChild) { v.appendChild(h.firstChild); }
+          h.classList.add("hidden");
+        }
+        var b = document.querySelector("#site-nav button");
+        if (b) { b.classList.add("hidden"); }
+      } catch (e) {}
+    }
+    window.updateNav = function () {}; // neutralize greedy-nav
+    restoreNav();
+    window.addEventListener("resize", restoreNav);
+    document.addEventListener("DOMContentLoaded", restoreNav);
+  })();
+</script>
+
+<script src="{{ "/assets/js/flat-ui.js" | relative_url }}"></script>
+
 {% include analytics.html %}
 {% include fetch_google_scholar_stats.html %}

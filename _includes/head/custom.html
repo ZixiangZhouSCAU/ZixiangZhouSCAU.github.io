@@ -14,10 +14,11 @@
 window.MathJax = {
   tex: {
     inlineMath: [['$', '$']],
-    displayMath: [['\\[', '\\]']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
     processEscapes: true
   },
   svg: { fontCache: 'global' },
+  options: { processHtmlClass: 'articles-content|article-content|page__content' },
   startup: {
     ready: function() {
       MathJax.startup.defaultReady();
@@ -28,6 +29,6 @@ window.MathJax = {
   }
 };
 </script>
-<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 
 <!-- end custom head snippets -->

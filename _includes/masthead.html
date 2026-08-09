@@ -1,26 +1,25 @@
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
+      <a class="site-title" href="{{ "/" | relative_url }}" target="_self">Zixiang Zhou</a>
       <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
         <ul class="visible-links">
-          {% assign is_home = page.url == "/" or page.url == "/about/" %}
           {% for link in site.data.navigation.main %}
             {% assign link_url = link.url %}
-            {% assign is_anchor = link_url contains "#" %}
             {% assign is_active = false %}
-            {% if is_anchor and is_home %}
+            {% if page.url == link_url %}
               {% assign is_active = true %}
-            {% elsif page.url == link_url %}
-              {% assign is_active = true %}
-            {% elsif page.url contains link_url %}
+            {% elsif link_url != "/" and page.url contains link_url %}
               {% assign is_active = true %}
             {% endif %}
-            <li class="masthead__menu-item{% if is_active %} is-active{% endif %}"><a href="{{ domain }}{{ link.url }}" target="_self">{{ link.title }}</a></li>
+            <li class="masthead__menu-item{% if is_active %} is-active{% endif %}">
+              <a href="{{ domain }}{{ link.url }}" target="_self"{% if link.title == "Blog" %} class="blog-link"{% endif %}>{% if link.title == "Home" %}<i class="fas fa-home nav-home-icon" aria-hidden="true"></i>{% endif %}{{ link.title }}</a>
+            </li>
           {% endfor %}
         </ul>
         <ul class="hidden-links hidden"></ul>
       </nav>
+
     </div>
   </div>
 </div>
