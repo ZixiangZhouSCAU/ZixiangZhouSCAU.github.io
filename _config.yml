@@ -19,12 +19,6 @@ google_site_verification :  fQZQD0EwLaSOrp3EbALt2rjxHEY9pUvWuh1fS96xgNk # get go
 bing_site_verification   : 56D1B3DBCF345410DA9431AFE01788E7 # get bing_site_verification from https://www.bing.com/webmasters/about
 baidu_site_verification  :  # get baidu_site_verification from https://ziyuan.baidu.com/login/index?u=/site/index
 
-# Music player (BGM) — 左下角常驻播放器
-# src 留空时按钮置灰不可点；放入音频文件并填写路径即可启用，例如 "/assets/audio/bgm.mp3"
-music:
-  src  : ""
-  title: "BGM"
-
 # Site Author
 author:
   name             : "Zixiang Zhou"
