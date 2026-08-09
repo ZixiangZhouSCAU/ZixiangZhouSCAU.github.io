@@ -6,5 +6,8 @@ push.sh
 .venv/
 node_modules/
 
+# 构建产物
+site-deploy.zip
+
 # Bundler
 .bundle/
