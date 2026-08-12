@@ -12,5 +12,8 @@ site-deploy.zip
 # 图片原图备份（不发布）
 images-backup/
 
+# 简历源文件（网站用 pdf/cv.pdf）
+/周子翔-华南农业大学-地理信息科学-个人简历.pdf
+
 # Bundler
 .bundle/
