@@ -43,7 +43,7 @@ author_profile: false
     </div>
     <div class="pub-card-body">
       <h3 class="pub-card-title"><a href="https://doi.org/10.3390/rs18111696" target="_blank" rel="noopener">LiDAR-Guided Semantic 3D Gaussian Splatting for Forest Digital Twins</a></h3>
-      <p class="pub-card-authors">First Author · Remote Sens., 2026, 18(11), 1696 (JCR Q1, IF=4.3)</p>
+      <p class="pub-card-authors">First Author · <em>Remote Sensing</em>, 2026, 18(11), 1696 (JCR Q1, IF=4.3)</p>
       <p class="pub-card-abs">Proposes a LiDAR geometry-prior-guided 3DGS training framework. A geometric anchor extraction algorithm (voxel downsampling + statistical filtering) converts LiDAR point clouds into 3DGS initialization priors via multi-modal registration, and a semantics-aware adaptive optimization with geometry regularization reduces trunk volume artifacts.</p>
       <ul class="pub-card-points">
         <li>DBH measurement reaches R² = 0.848, RMSE = 2.705 cm</li>

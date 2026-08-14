@@ -48,7 +48,7 @@ redirect_from:
       <p class="pub-card-authors"><strong>Zixiang Zhou</strong>, Yongkang Chen*, et al.</p>
       <div class="pub-card-meta">
         <span class="pub-card-badge">JCR Q1 · IF=4.3</span>
-        <span class="pub-card-venue">Remote Sens., 2026, 18(11), 1696</span>
+        <span class="pub-card-venue"><em>Remote Sensing</em>, 2026, 18(11), 1696</span>
       </div>
       <p class="pub-card-abs">We propose a LiDAR-geometry-prior-guided 3DGS training framework to reconstruct forest scenes with accurate geometry. A voxel downsampling + statistical filtering pipeline extracts geometric anchors as initialization priors, combined with a semantics-aware adaptive optimization and a geometry regularization term that suppresses trunk volume artifacts.</p>
       <a class="pub-card-link" href="https://doi.org/10.3390/rs18111696" target="_blank" rel="noopener">Paper ↗</a>
