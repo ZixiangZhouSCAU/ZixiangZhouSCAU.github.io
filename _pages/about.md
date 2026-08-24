@@ -19,7 +19,7 @@ redirect_from:
   <h1 class="home-greeting">Hello, I'm <span class="accent">Zixiang Zhou</span>.</h1>
 
   <div class="home-about">
-    <p>I am currently pursuing my B.S. in <strong>Geographic Information Science</strong> at <a href="https://www.scau.edu.cn" target="_blank" rel="noopener">South China Agricultural University</a>, under the supervision of <a href="https://zyhjxy.scau.edu.cn/2021/1013/c18803a400637/page.htm" target="_blank" rel="noopener">Prof. Yongkang Chen</a>, with a <strong>GPA of 4.32/5.00 (top 5% of the program)</strong> and a <strong>CET-6 score of 486</strong>. My research interests focus on <strong>3D information processing and applications</strong>, <strong>intelligent point cloud processing</strong>, <strong>GIS development</strong>, and <strong>LLM4GIS</strong>. I transferred to the School of Resources and Environment in March 2024 and am expected to receive postgraduate recommendation admission.</p>
+    <p>I am currently pursuing my B.S. in <strong>Geographic Information Science</strong> at <a href="https://www.scau.edu.cn" target="_blank" rel="noopener">South China Agricultural University</a>, under the supervision of <a href="https://zyhjxy.scau.edu.cn/2021/1013/c18803a400637/page.htm" target="_blank" rel="noopener">Prof. Yongkang Chen</a>, with a <strong>GPA of 4.32/5.00 (top 5% of the program)</strong> and a <strong>CET-6 score of 517</strong>. My research interests focus on <strong>3D information processing and applications</strong>, <strong>intelligent point cloud processing</strong>, <strong>GIS development</strong>, and <strong>LLM4GIS</strong>. I transferred to the School of Resources and Environment in March 2024 and am expected to receive postgraduate recommendation admission.</p>
   </div>
 </div>
 
