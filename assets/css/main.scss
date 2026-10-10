@@ -749,6 +749,25 @@ body {
       -webkit-text-fill-color: transparent;
     }
   }
+
+  /* Language toggle (EN / 中文) */
+  .lang-toggle {
+    font-weight: 700;
+    border: 1.5px solid $flat-accent;
+    border-radius: 999px;
+    padding: .18rem .75rem !important;
+    margin: 0 .6rem;
+    color: $flat-accent;
+    line-height: 1.4;
+
+    &::after { display: none; }
+
+    &:hover {
+      background: $flat-accent;
+      color: #fff;
+      opacity: 1;
+    }
+  }
 }
 
 /* ---------- Two-column layout ---------- */
@@ -928,31 +947,46 @@ body {
     background: $flat-accent;
   }
 
-  .timeline-mini-body {
-    display: flex;
-    flex-direction: column;
-    gap: .08rem;
-  }
-
   .timeline-mini-period {
+    display: block;
     font-size: .78rem;
     font-weight: 600;
     color: $flat-muted;
   }
 
-  .timeline-mini-degree {
+  /* Org (logo + university): bold heading line, college on its own line */
+  .timeline-mini-org {
+    display: block;
     font-size: .95rem;
     font-weight: 700;
     color: $flat-text;
     line-height: 1.4;
+    white-space: nowrap;
   }
 
-  .timeline-mini-org {
+  .timeline-mini-college {
+    display: block;
+    font-size: .8rem;
+    font-weight: 400;
+    color: $flat-body;
+  }
+
+  /* English org lines are longer; shrink a bit to keep one line */
+  @at-root html[lang="en"] .timeline-mini .timeline-mini-org {
+    font-size: .88rem;
+  }
+  @at-root html[lang="en"] .timeline-mini .timeline-mini-college {
+    font-size: .72rem;
+  }
+
+  .timeline-mini-degree {
+    display: block;
     font-size: .85rem;
     color: $flat-body;
   }
 
   .timeline-mini-detail {
+    display: block;
     font-size: .8rem;
     color: $flat-muted;
     line-height: 1.5;
@@ -1114,6 +1148,13 @@ body {
   margin-right: .18em;
   border-radius: 0;
   box-shadow: none;
+}
+
+/* Inline university logos: 2x the base badge size */
+.scau-logo.cqu-logo,
+.scau-logo.scau-logo--big {
+  height: 2.1em !important;
+  vertical-align: -0.6em;
 }
 
 .home-about {

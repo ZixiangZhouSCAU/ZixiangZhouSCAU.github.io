@@ -3,7 +3,7 @@ layout: compress
 ---
 
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="{% if page.lang == 'zh' %}zh-CN{% else %}en{% endif %}" class="no-js">
   <head>
     {% include head.html %}
     {% include head/custom.html %}
@@ -18,7 +18,12 @@ layout: compress
     {% if page.collection == "articles" %}
       {% assign selected_article = page %}
     {% elsif page.articles_index and sorted_articles.size > 0 %}
-      {% assign selected_article = sorted_articles.first %}
+      {% if page.lang == "zh" %}
+        {% assign zh_match = sorted_articles | where: "lang", "zh" | first %}
+        {% assign selected_article = zh_match | default: sorted_articles.first %}
+      {% else %}
+        {% assign selected_article = sorted_articles.first %}
+      {% endif %}
     {% endif %}
 
     <div id="main" role="main">
@@ -28,6 +33,7 @@ layout: compress
           {% if sorted_articles and sorted_articles.size > 0 %}
           <ul class="articles-menu">
             {% for article in sorted_articles %}
+            {% if page.lang == "zh" and article.lang != "zh" %}{% continue %}{% endif %}
             <li class="{% if selected_article and article.url == selected_article.url %}is-active{% endif %}">
               <a href="{{ article.url | relative_url }}" target="_self">{{ article.title }}</a>
               <p>{{ article.date | date: "%Y-%m-%d" }}</p>

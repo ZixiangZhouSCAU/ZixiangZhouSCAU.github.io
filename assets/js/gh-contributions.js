@@ -30,7 +30,8 @@
     return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
   }
 
-  function countText(n) {
+  function countText(n, isZh) {
+    if (isZh) return n ? (n + " 次贡献") : "暂无贡献";
     if (!n) return "No contributions";
     return n + (n === 1 ? " contribution" : " contributions");
   }
@@ -41,9 +42,11 @@
     var d = parseDate(date);
     var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
+    var isZh = document.documentElement.lang === "zh-CN";
+
     tip.innerHTML =
       '<strong>' + months[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear() + "</strong>" +
-      '<span>' + countText(count) + "</span>";
+      '<span>' + countText(count, isZh) + "</span>";
     tip.classList.add("is-visible");
 
     var boxRect = box.getBoundingClientRect();
@@ -173,7 +176,7 @@
     });
 
     wrap.replaceChild(grid, status);
-    if (totalEl) totalEl.textContent = total + " contributions";
+    if (totalEl) totalEl.textContent = isZh ? ("共 " + total + " 次贡献") : (total + " contributions");
   }
 
   function init(box) {
@@ -194,7 +197,8 @@
       .catch(function () {
         var status = box.querySelector(".contrib-heatmap__status");
         var totalEl = box.querySelector(".contrib-heatmap__total");
-        if (status) status.textContent = "Couldn't load contributions";
+        var zh = document.documentElement.lang === "zh-CN";
+        if (status) status.textContent = zh ? "贡献数据加载失败" : "Couldn't load contributions";
         if (totalEl) totalEl.textContent = "";
       });
   }

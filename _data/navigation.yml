@@ -1,19 +1,25 @@
 # main links links
 main:
   - title: "Home"
+    title_zh: "首页"
     url: "/"
 
   - title: "Research"
+    title_zh: "科研"
     url: "/research/"
 
   - title: "Activities"
+    title_zh: "活动"
     url: "/activities/"
 
   - title: "Experience"
+    title_zh: "经历"
     url: "/experience/"
 
   - title: "Contact"
+    title_zh: "联系"
     url: "/contact/"
 
   - title: "Blog"
+    title_zh: "博客"
     url: "/articles/"

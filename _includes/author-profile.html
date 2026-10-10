@@ -1,16 +1,26 @@
 {% assign author = site.author %}
+{% assign is_zh = false %}
+{% if page.lang == "zh" %}{% assign is_zh = true %}{% endif %}
+{% assign edu_data = site.data.experience %}
+{% if is_zh %}{% assign edu_data = site.data.experience_zh %}{% endif %}
 
 <div class="profile-box" itemscope itemtype="http://schema.org/Person">
 
-  {% if page.url == "/" or page.url == "/about/" %}
+  {% assign avatar_home = "/" %}
+  {% if is_zh %}{% assign avatar_home = "/zh/" %}{% endif %}
+  {% if page.url == avatar_home or page.url == "/about/" or page.url == "/zh/about/" %}
   <div class="profile-avatar">
     <img src="{{ author.avatar | relative_url }}" alt="{{ author.name }}" itemprop="image">
   </div>
   {% endif %}
 
   <div class="profile-name" itemprop="name">{{ author.name }}</div>
+  {% if is_zh %}
+  <!-- ponytail: role line intentionally hidden on zh per user request -->
+  {% else %}
   <div class="profile-role">{{ site.description }}</div>
-  <div class="profile-motto">Seek truth from facts.</div>
+  {% endif %}
+  <div class="profile-motto">{% if is_zh %}实事求是{% else %}Seek truth from facts.{% endif %}</div>
 
   <div class="profile-social">
     {% if author.email %}
@@ -33,17 +43,18 @@
     </a>
   </div>
 
-  {% if site.data.experience.education %}
+  {% if edu_data.education %}
   <div class="profile-experience">
-    <h3 class="profile-section-title">Education</h3>
+    <h3 class="profile-section-title">{% if is_zh %}教育经历{% else %}Education{% endif %}</h3>
     <div class="timeline-mini">
-      {% for edu in site.data.experience.education %}
+      {% for edu in edu_data.education %}
       <div class="timeline-mini-item">
         <span class="timeline-mini-dot" aria-hidden="true"></span>
         <div class="timeline-mini-body">
           <span class="timeline-mini-period">{{ edu.period }}</span>
+          <span class="timeline-mini-org"><img class="scau-logo{% if edu.logo %} cqu-logo{% else %} scau-logo--big{% endif %}" src="{{ edu.logo | default: '/images/scau-logo.webp' }}" alt="{{ edu.org }}" loading="lazy"> {{ edu.org }}</span>
+          {% if edu.college %}<span class="timeline-mini-college">{{ edu.college }}</span>{% endif %}
           <span class="timeline-mini-degree">{{ edu.degree }}</span>
-          <span class="timeline-mini-org"><img class="scau-logo" src="/images/scau-logo.webp" alt="SCAU" loading="lazy"> {{ edu.org }}</span>
           {% if edu.detail %}<span class="timeline-mini-detail">{{ edu.detail }}</span>{% endif %}
         </div>
       </div>
@@ -54,7 +65,7 @@
 
   {% if author.github %}
   <div class="profile-experience profile-experience--contribs">
-    <h3 class="profile-section-title">GitHub Contributions</h3>
+    <h3 class="profile-section-title">{% if is_zh %}GitHub 贡献{% else %}GitHub Contributions{% endif %}</h3>
     <div class="contrib-heatmap" data-github-user="{{ author.github }}" data-year="2026" data-start="2026-04-01" data-end="2026-09-30">
       <div class="contrib-heatmap__grid-wrap">
         <div class="contrib-heatmap__status">Loading contributions…</div>

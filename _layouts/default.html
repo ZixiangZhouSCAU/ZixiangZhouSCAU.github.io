@@ -3,7 +3,7 @@ layout: compress
 ---
 
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="{% if page.lang == 'zh' %}zh-CN{% else %}en{% endif %}" class="no-js">
   <head>
     {% include head.html %}
     {% include head/custom.html %}
@@ -35,7 +35,11 @@ layout: compress
 <div class="footer_site">
 <hr/>
 <div class="footer_copyright">
+  {% if page.lang == 'zh' %}
+  © 2026 周子翔 · 华南农业大学
+  {% else %}
   © 2026 Zixiang Zhou · South China Agricultural University
+  {% endif %}
 </div>
 </div>
   </body>
