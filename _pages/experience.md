@@ -1,7 +1,9 @@
 ---
-permalink: /experience/
+permalink: /en/experience/
 title: "Experience"
 author_profile: false
+redirect_from:
+  - /experience/
 ---
 
 <section class="flat-section">

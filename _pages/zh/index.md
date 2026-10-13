@@ -1,10 +1,11 @@
 ---
-permalink: /zh/
+permalink: /
 title: ""
 excerpt: ""
 lang: zh
 author_profile: true
 redirect_from:
+  - /zh/
   - /zh/about/
   - /zh/about.html
 ---
@@ -20,17 +21,22 @@ redirect_from:
   <h1 class="home-greeting">你好，我是<span class="accent">周子翔</span>。</h1>
 
   <div class="home-about">
-    <p>我就读于<a href="https://www.scau.edu.cn" target="_blank" rel="noopener">华南农业大学</a><strong>地理信息科学</strong>专业，导师为<a href="https://zyhjxy.scau.edu.cn/2021/1013/c18803a400637/page.htm" target="_blank" rel="noopener">陈永康教授</a>，<strong>GPA 4.32/5.00（专业前 5%）</strong>，<strong>六级 517 分</strong>。我已保研至<strong>重庆大学自动化学院电子信息专业</strong>（2027.09 – 2030.06）。我的研究兴趣包括<strong>三维信息处理与应用</strong>、<strong>智能点云处理</strong>、<strong>GIS 开发</strong>与 <strong>LLM4GIS</strong>。我于 2024 年 3 月转入资源环境学院，并已获得研究生推免资格。</p>
+    <p>我本科就读于<a href="https://www.scau.edu.cn" target="_blank" rel="noopener">华南农业大学</a><strong>地理信息科学</strong>专业，师从<a href="https://zyhjxy.scau.edu.cn/2021/1013/c18803a400637/page.htm" target="_blank" rel="noopener">陈永康教授</a>，<strong>GPA 4.32/5.00（专业前 5%）</strong>，<strong>六级 517 分</strong>，我于 2024 年 3 月转入资源环境学院，目前，我已保研至<strong>重庆大学自动化学院085400电子信息专硕（嘉陵江实验室）</strong>。</p>
+    <p>我的研究聚焦<strong>激光雷达感知</strong>、<strong>三维场景重建</strong>、<strong>无人机数字孪生</strong>与<strong>低空具身智能</strong>，致力于打通遥感感知、地理空间建模与机器人控制的交叉应用。以第一作者在 <em>Remote Sensing</em>（SCI Q1）发表森林三维重建相关论文，拥有多个实景三维建模项目经历，在学科竞赛方面，曾获得数学建模竞赛、金砖国家技能大赛、易智瑞杯等多项竞赛奖项。</p>
+    <p>熟练使用 Python、C++，掌握 ArcGIS Pro、Cesium、SfM-MVS、点云处理等工具链。业余爱好羽毛球、航拍与阅读。</p>
   </div>
 </div>
 
-<!-- ============ Research Interests ============ -->
+<!-- ============ Recent News ============ -->
 
 <section class="flat-section">
-  <h1>研究兴趣</h1>
-  <p class="flat-lead research-interests">
-    我的研究兴趣聚焦于<strong>地理空间人工智能</strong>，将<strong>三维计算机视觉</strong>与<strong>大语言模型</strong>方法融入<strong>空间计算</strong>，核心方向是<strong>智能点云处理</strong>与<strong>三维遥感重建</strong>。我希望构建高效、可泛化的智能框架，从<strong>激光雷达点云</strong>、<strong>无人机影像</strong>与时空数据等多源地理空间数据中精确刻画城市形态、建成环境与空间场景。我的工作强调地理空间认知与数据驱动智能的协同，通过<strong>LLM 编排的多智能体系统</strong>、<strong>三维高斯泼溅（3D Gaussian Splatting）</strong>与以人为本的地理信息服务，赋能实际 GIS 应用。我对<strong>多模态基础模型</strong>与<strong>具身智能</strong>如何深化三维地理空间理解尤为关注，希望推动<strong>数字孪生</strong>与<strong>低空经济</strong>场景的创新。
-  </p>
+  <h1>近期新闻</h1>
+  <ul class="news-list">
+    <li><span class="news-date">2026-09</span> 成功保研至重庆大学自动化学院电子信息专业（嘉陵江实验室）</li>
+    <li><span class="news-date">2026-05</span> 论文 <a href="https://doi.org/10.3390/rs18111696" target="_blank" rel="noopener">LiDAR-Guided Semantic 3D Gaussian Splatting for Forest Digital Twins</a> 被 <em>Remote Sensing</em> 接收（JCR Q1，IF=4.3）</li>
+    <li><span class="news-date">2025-09</span> 获易智瑞杯中国大学生 GIS 软件开发竞赛（地图故事组）<strong>国家级一等奖（排名 1）</strong></li>
+    <li><span class="news-date">2025-12</span> 获一带一路暨金砖国家技能发展与技术创新大赛（时空智能应用创新赛项）<strong>国家级二等奖（排名 1）</strong></li>
+  </ul>
 </section>
 
 <!-- ============ Selected Publications ============ -->

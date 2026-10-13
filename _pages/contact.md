@@ -1,7 +1,9 @@
 ---
-permalink: /contact/
+permalink: /en/contact/
 title: "Contact"
 author_profile: false
+redirect_from:
+  - /contact/
 ---
 
 <section class="flat-section">

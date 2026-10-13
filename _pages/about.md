@@ -1,5 +1,5 @@
 ---
-permalink: /
+permalink: /en/
 title: ""
 excerpt: ""
 author_profile: true
@@ -19,17 +19,22 @@ redirect_from:
   <h1 class="home-greeting">Hello, I'm <span class="accent">Zixiang Zhou</span>.</h1>
 
   <div class="home-about">
-    <p>I am currently pursuing my B.S. in <strong>Geographic Information Science</strong> at <a href="https://www.scau.edu.cn" target="_blank" rel="noopener">South China Agricultural University</a>, under the supervision of <a href="https://zyhjxy.scau.edu.cn/2021/1013/c18803a400637/page.htm" target="_blank" rel="noopener">Prof. Yongkang Chen</a>, with a <strong>GPA of 4.32/5.00 (top 5% of the program)</strong> and a <strong>CET-6 score of 517</strong>. I have been admitted to the <strong>College of Automation, Chongqing University</strong> as an <strong>M.S. student in Electronic Information</strong> (2027.09 – 2030.06). My research interests focus on <strong>3D information processing and applications</strong>, <strong>intelligent point cloud processing</strong>, <strong>GIS development</strong>, and <strong>LLM4GIS</strong>. I transferred to the School of Resources and Environment in March 2024 and received postgraduate recommendation admission.</p>
+    <p>I am an undergraduate student at <a href="https://www.scau.edu.cn" target="_blank" rel="noopener">South China Agricultural University</a>, majoring in <strong>Geographic Information Science</strong>, under the supervision of <a href="https://zyhjxy.scau.edu.cn/2021/1013/c18803a400637/page.htm" target="_blank" rel="noopener">Prof. Yongkang Chen</a>, with a <strong>GPA of 4.32/5.00 (top 5%)</strong> and a <strong>CET-6 score of 517</strong>. I transferred to the School of Resources and Environment in March 2024. Currently, I have been admitted to the M.S. program in <strong>Electronic Information (085400)</strong> at the <strong>College of Automation, Chongqing University (Jialing River Laboratory)</strong>.</p>
+    <p>My research focuses on <strong>LiDAR perception</strong>, <strong>3D scene reconstruction</strong>, <strong>UAV digital twins</strong>, and <strong>low-altitude embodied intelligence</strong>, dedicated to bridging remote sensing perception, geospatial modeling, and robot control. I published a first-author paper on forest 3D reconstruction in <em>Remote Sensing</em> (SCI Q1), with multiple real-scene 3D modeling project experiences. In academic competitions, I have won multiple awards including mathematical modeling contests, BRICS Skills Competition, and Esri Cup.</p>
+    <p>Proficient in Python and C++, with hands-on experience in ArcGIS Pro, Cesium, SfM-MVS, and point cloud processing. Hobbies: badminton, aerial photography, and reading.</p>
   </div>
 </div>
 
-<!-- ============ Research Interests ============ -->
+<!-- ============ Recent News ============ -->
 
 <section class="flat-section">
-  <h1>Research Interests</h1>
-  <p class="flat-lead research-interests">
-    My research interests focus on advancing <strong>geospatial artificial intelligence</strong> by integrating <strong>3D computer vision</strong> and <strong>large language model</strong> methodologies into <strong>spatial computing</strong>, with a central focus on <strong>intelligent point cloud processing</strong> and <strong>3D remote sensing reconstruction</strong>. I aim to develop efficient, generalizable intelligent frameworks that can accurately characterize urban morphology, built environments, and spatial scenes from multi-source geospatial data including <strong>LiDAR point clouds</strong>, <strong>UAV imagery</strong>, and spatiotemporal datasets. My work emphasizes the synergy of geospatial cognition and data-driven intelligence, empowering practical GIS applications through <strong>LLM-orchestrated multi-agent systems</strong>, <strong>3D Gaussian Splatting</strong>, and human-centered geoinformation services. I am particularly interested in how <strong>multimodal foundation models</strong> and <strong>embodied intelligence</strong> can deepen 3D geospatial understanding and drive innovation in <strong>digital twins</strong> and <strong>low-altitude economy</strong> scenarios.
-  </p>
+  <h1>Recent News</h1>
+  <ul class="news-list">
+    <li><span class="news-date">2026-09</span> Admitted to the M.S. program in Electronic Information at the College of Automation, Chongqing University (Jialing River Laboratory) via postgraduate recommendation</li>
+    <li><span class="news-date">2026-05</span> Paper <a href="https://doi.org/10.3390/rs18111696" target="_blank" rel="noopener">LiDAR-Guided Semantic 3D Gaussian Splatting for Forest Digital Twins</a> accepted by <em>Remote Sensing</em> (JCR Q1, IF=4.3)</li>
+    <li><span class="news-date">2025-09</span> Won <strong>National First Prize (Rank 1)</strong> at Esri Cup China University GIS Software Development Competition (Map Story Track)</li>
+    <li><span class="news-date">2025-12</span> Won <strong>National Second Prize (Rank 1)</strong> at Belt &amp; Road &amp; BRICS Skills Development Competition (Spatial-Temporal Intelligence Track)</li>
+  </ul>
 </section>
 
 <!-- ============ Selected Publications ============ -->
@@ -64,7 +69,7 @@ redirect_from:
 
   <div class="proj-list">
 
-    <a class="proj-mini" href="/research/" target="_self">
+    <a class="proj-mini" href="/en/research/" target="_self">
       <span class="proj-mini-thumb"><img src="/images/linktool.webp" alt="LinkTool" loading="lazy"></span>
       <span class="proj-mini-body">
         <span class="proj-mini-title">LinkTool: Multi-Agent GIS Spatial Analysis Plugin Driven by LLM and MCP Protocol</span>
@@ -72,7 +77,7 @@ redirect_from:
       </span>
     </a>
 
-    <a class="proj-mini" href="/research/" target="_self">
+    <a class="proj-mini" href="/en/research/" target="_self">
       <span class="proj-mini-thumb"><img src="/images/cloud-gis.webp" alt="Cloud GIS Field Practice System" loading="lazy"></span>
       <span class="proj-mini-body">
         <span class="proj-mini-title">MountainVoyage: Cloud-GIS Field Practice Teaching System</span>

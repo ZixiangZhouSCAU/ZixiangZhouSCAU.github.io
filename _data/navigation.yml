@@ -1,4 +1,4 @@
-# main links links
+# main links links (base paths without /zh/ or /en/ prefix)
 main:
   - title: "Home"
     title_zh: "首页"

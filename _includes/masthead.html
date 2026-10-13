@@ -2,22 +2,31 @@
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
       <a class="site-title" href="{{ "/" | relative_url }}" target="_self">
-        <img class="site-logo" src="{{ "/images/site-logo.webp" | relative_url }}" alt="Zixiang Zhou" width="1740" height="1671">
-        Zixiang Zhou · JLJ LAB
+        <img class="site-logo" src="{{ "/images/site-logo-nav.png" | relative_url }}" alt="Zixiang Zhou" width="200" height="200">
+        Zixiang Zhou
       </a>
       {% assign is_zh = false %}
       {% if page.lang == "zh" %}{% assign is_zh = true %}{% endif %}
-      {% assign page_path = page.url | replace: "/zh/", "/" | replace: ".html", "" %}
-      {% if page_path == "" or page_path == "/" %}{% assign page_path = "/" %}{% endif %}
+      {% comment %}Strip language prefix only (not root /) to get base path for nav matching{% endcomment %}
+      {% assign page_lang_prefix = "/" %}
+      {% if page.url contains "/zh/" %}{% assign page_lang_prefix = "/zh/" %}{% endif %}
+      {% if page.url contains "/en/" %}{% assign page_lang_prefix = "/en/" %}{% endif %}
+      {% assign page_base = page.url | replace: page_lang_prefix, "/" %}
+      {% if page_base == "" %}{% assign page_base = "/" %}{% endif %}
+      {% comment %}Language toggle: swap /zh/ ↔ /en/ on current base path{% endcomment %}
       {% if is_zh %}
-        {% assign toggle_url = page_path %}
+        {% assign toggle_url = "/en" | append: page_base %}
         {% assign toggle_label = "EN" %}
       {% else %}
-        {% assign toggle_url = page_path | replace_first: "/", "/zh/" %}
+        {% assign toggle_url = "/zh" | append: page_base %}
         {% assign toggle_label = "中文" %}
       {% endif %}
+      {% comment %}Special pages need explicit toggle targets{% endcomment %}
       {% if page.collection == "articles" %}
-        {% if is_zh %}{% assign toggle_url = "/articles/" %}{% else %}{% assign toggle_url = "/zh/articles/" %}{% endif %}
+        {% if is_zh %}{% assign toggle_url = "/en/articles/" %}{% else %}{% assign toggle_url = "/zh/articles/" %}{% endif %}
+      {% endif %}
+      {% if page.url contains "/cv" %}
+        {% if is_zh %}{% assign toggle_url = "/en/cv/" %}{% else %}{% assign toggle_url = "/zh/cv/" %}{% endif %}
       {% endif %}
       <nav id="site-nav" class="greedy-nav">
         <button type="button" class="hidden" aria-hidden="true"></button>
@@ -25,19 +34,23 @@
           {% for link in site.data.navigation.main %}
             {% assign link_url = link.url %}
             {% assign is_active = false %}
-            {% if page_path == link_url %}
+            {% if page_base == link_url %}
               {% assign is_active = true %}
-            {% elsif link_url != "/" and page_path contains link_url %}
+            {% elsif link_url != "/" and page_base contains link_url %}
               {% assign is_active = true %}
             {% endif %}
             {% assign display_title = link.title %}
             {% if is_zh and link.title_zh %}{% assign display_title = link.title_zh %}{% endif %}
             {% assign nav_href = link.url %}
             {% if is_zh %}
-              {% if link.url == "/" %}
-                {% assign nav_href = "/zh/" %}
+              {% assign nav_href = "/zh" | append: link.url %}
+            {% else %}
+              {% if link.title == "Blog" %}
+                {% assign nav_href = "/zh/articles/" %}
+              {% elsif link.url == "/" %}
+                {% assign nav_href = "/en/" %}
               {% else %}
-                {% assign nav_href = link.url | replace_first: "/", "/zh/" %}
+                {% assign nav_href = "/en" | append: link.url %}
               {% endif %}
             {% endif %}
             <li class="masthead__menu-item{% if is_active %} is-active{% endif %}">

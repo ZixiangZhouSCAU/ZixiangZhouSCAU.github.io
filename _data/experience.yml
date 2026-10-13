@@ -1,19 +1,26 @@
 # Education timeline shown in the sidebar (Experience)
 education:
-  - period: "2027.09 — 2030.06"
-    degree: "Electronic Information · M.S.Eng"
+  - period: "2027.09 — 2030.06 (Expected)"
+    degree: "Electronic Information · M.S. (in progress)"
     org: "Chongqing University"
-    college: "College of Automation"
+    college: "College of Automation · Jialing River Laboratory"
     logo: "/images/cqu-logo.webp"
+    badges:
+      - "985"
+      - "211"
   - period: "2024.03 — Present"
     degree: "Geographic Information Science · B.S."
     org: "South China Agricultural University"
     college: "College of Natural Resources and Environment"
     detail: "GPA 4.32/5.00 · Top 5%"
     logo: "/images/scau-logo.webp"
+    badges:
+      - "Double First-Class"
   - period: "2023.09 — 2024.03"
     degree: "Agricultural Mechanization and Automation"
     org: "South China Agricultural University"
     college: "College of Engineering"
     detail: "Transferred to GIS in Mar 2024"
     logo: "/images/scau-logo.webp"
+    badges:
+      - "Double First-Class"

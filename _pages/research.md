@@ -1,7 +1,9 @@
 ---
-permalink: /research/
+permalink: /en/research/
 title: "Research"
 author_profile: false
+redirect_from:
+  - /research/
 ---
 
 <section class="flat-section">

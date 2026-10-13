@@ -1,7 +1,9 @@
 ---
-permalink: /activities/
+permalink: /en/activities/
 title: "Activities"
 author_profile: false
+redirect_from:
+  - /activities/
 ---
 
 <section class="flat-section">
