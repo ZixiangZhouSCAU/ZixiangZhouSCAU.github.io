@@ -34,8 +34,9 @@ redirect_from:
   <ul class="news-list">
     <li><span class="news-date">2026-09</span> 成功保研至重庆大学自动化学院电子信息专业（嘉陵江实验室）</li>
     <li><span class="news-date">2026-05</span> 论文 <a href="https://doi.org/10.3390/rs18111696" target="_blank" rel="noopener">LiDAR-Guided Semantic 3D Gaussian Splatting for Forest Digital Twins</a> 被 <em>Remote Sensing</em> 接收（JCR Q1，IF=4.3）</li>
-    <li><span class="news-date">2025-09</span> 获易智瑞杯中国大学生 GIS 软件开发竞赛（地图故事组）<strong>国家级一等奖（排名 1）</strong></li>
+    <li><span class="news-date">2025-12</span> 获国家励志奖学金</li>
     <li><span class="news-date">2025-12</span> 获一带一路暨金砖国家技能发展与技术创新大赛（时空智能应用创新赛项）<strong>国家级二等奖（排名 1）</strong></li>
+    <li><span class="news-date">2024-09</span> 获易智瑞杯中国大学生 GIS 软件开发竞赛（地图故事组）<strong>国家级一等奖（排名 1）</strong></li>
   </ul>
 </section>
 

@@ -1,13 +1,14 @@
 # Education timeline shown in the sidebar (Experience)
 education:
   - period: "2027.09 — 2030.06（预计）"
-    degree: "电子信息 · 硕士研究生（在读）"
+    degree: "电子信息 · 硕士研究生（保研）"
     org: "重庆大学"
     college: "自动化学院 · 嘉陵江实验室"
     logo: "/images/cqu-logo.webp"
     badges:
       - "985"
       - "211"
+      - "双一流"
   - period: "2024.03 — Present"
     degree: "地理信息科学 · 理学学士"
     org: "华南农业大学"

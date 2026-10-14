@@ -32,8 +32,9 @@ redirect_from:
   <ul class="news-list">
     <li><span class="news-date">2026-09</span> Admitted to the M.S. program in Electronic Information at the College of Automation, Chongqing University (Jialing River Laboratory) via postgraduate recommendation</li>
     <li><span class="news-date">2026-05</span> Paper <a href="https://doi.org/10.3390/rs18111696" target="_blank" rel="noopener">LiDAR-Guided Semantic 3D Gaussian Splatting for Forest Digital Twins</a> accepted by <em>Remote Sensing</em> (JCR Q1, IF=4.3)</li>
-    <li><span class="news-date">2025-09</span> Won <strong>National First Prize (Rank 1)</strong> at Esri Cup China University GIS Software Development Competition (Map Story Track)</li>
+    <li><span class="news-date">2025-12</span> Awarded the National Encouragement Scholarship</li>
     <li><span class="news-date">2025-12</span> Won <strong>National Second Prize (Rank 1)</strong> at Belt &amp; Road &amp; BRICS Skills Development Competition (Spatial-Temporal Intelligence Track)</li>
+    <li><span class="news-date">2024-09</span> Won <strong>National First Prize (Rank 1)</strong> at Esri Cup China University GIS Software Development Competition (Map Story Track)</li>
   </ul>
 </section>
 
