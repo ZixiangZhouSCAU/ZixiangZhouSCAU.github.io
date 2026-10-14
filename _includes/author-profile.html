@@ -43,8 +43,10 @@
       <i class="ai ai-orcid" aria-hidden="true"></i><span>ORCID</span>
     </a>
     {% endif %}
-    <a href="{{ "/cv/" | relative_url }}" aria-label="CV">
-      <i class="fas fa-file-alt" aria-hidden="true"></i><span>CV</span>
+{% assign cv_href = "/en/cv/" %}
+{% if is_zh %}{% assign cv_href = "/zh/cv/" %}{% endif %}
+    <a href="{{ cv_href | relative_url }}" aria-label="{% if is_zh %}简历{% else %}CV{% endif %}">
+      <i class="fas fa-file-alt" aria-hidden="true"></i><span>{% if is_zh %}简历{% else %}CV{% endif %}</span>
     </a>
   </div>
 
