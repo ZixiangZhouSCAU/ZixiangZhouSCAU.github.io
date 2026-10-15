@@ -1,7 +1,7 @@
 # Education timeline shown in the sidebar (Experience)
 education:
   - period: "2027.09 — 2030.06（预计）"
-    degree: "电子信息 · 硕士研究生（保研）"
+    degree: "电子信息（085400）· 硕士研究生（保研）"
     org: "重庆大学"
     college: "自动化学院 · 嘉陵江实验室"
     logo: "/images/cqu-logo.webp"
@@ -10,7 +10,7 @@ education:
       - "211"
       - "双一流"
   - period: "2024.03 — Present"
-    degree: "地理信息科学 · 理学学士"
+    degree: "地理信息科学（070504）· 理学学士"
     org: "华南农业大学"
     college: "资源环境学院"
     detail: "GPA 4.32/5.00 · 专业前5%"
@@ -18,7 +18,7 @@ education:
     badges:
       - "双一流"
   - period: "2023.09 — 2024.03"
-    degree: "农业机械化及其自动化"
+    degree: "农业机械化及其自动化（082302）"
     org: "华南农业大学"
     college: "工程学院"
     detail: "2024年3月转入地理信息科学专业"

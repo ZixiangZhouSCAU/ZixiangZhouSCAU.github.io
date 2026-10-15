@@ -21,9 +21,10 @@ redirect_from:
   <h1 class="home-greeting">你好，我是<span class="accent">周子翔</span>。</h1>
 
   <div class="home-about">
-    <p>我本科就读于<a href="https://www.scau.edu.cn" target="_blank" rel="noopener">华南农业大学</a><strong>地理信息科学</strong>专业，师从<a href="https://zyhjxy.scau.edu.cn/2021/1013/c18803a400637/page.htm" target="_blank" rel="noopener">陈永康教授</a>，<strong>GPA 4.32/5.00（专业前 5%）</strong>，<strong>六级 517 分</strong>，我于 2024 年 3 月转入资源环境学院，目前，我已保研至<strong>重庆大学自动化学院085400电子信息专硕（嘉陵江实验室）</strong>。</p>
-    <p>我的研究聚焦<strong>激光雷达感知</strong>、<strong>三维场景重建</strong>、<strong>无人机数字孪生</strong>与<strong>低空具身智能</strong>，致力于打通遥感感知、地理空间建模与机器人控制的交叉应用。以第一作者在 <em>Remote Sensing</em>（SCI Q1）发表森林三维重建相关论文，拥有多个实景三维建模项目经历，在学科竞赛方面，曾获得数学建模竞赛、金砖国家技能大赛、易智瑞杯等多项竞赛奖项。</p>
-    <p>熟练使用 Python、C++，掌握 ArcGIS Pro、Cesium、SfM-MVS、点云处理等工具链。业余爱好羽毛球、航拍与阅读。</p>
+    <p>我本科就读于<a href="https://www.scau.edu.cn" target="_blank" rel="noopener">华南农业大学</a><strong>地理信息科学（070504）</strong>专业，师从<a href="https://zyhjxy.scau.edu.cn/2021/1013/c18803a400637/page.htm" target="_blank" rel="noopener">陈永康副教授</a>，<strong>GPA 4.32/5.00（专业前 5%）</strong>，大学英语六级 <strong>517</strong> 分；2024 年 3 月由工程学院（农业机械化及其自动化，082302）转入资源环境学院，现已成功保研至<a href="https://www.cqu.edu.cn" target="_blank" rel="noopener">重庆大学</a><strong>自动化学院 085400 电子信息专硕（嘉陵江实验室）</strong>。</p>
+    <p>目前，我比较感兴趣的研究方向有：<strong>激光雷达环境感知</strong>、<strong>点云处理</strong>、<strong>三维场景重建</strong>、<strong>无人机数字孪生</strong>与<strong>低空具身智能</strong>。以第一作者在 <em>Remote Sensing</em>（SCI Q1）发表森林三维重建相关论文，拥有实景三维建模、无人机航测外业采集、传感器数据数字化重建项目经历。学科竞赛方面，曾获数学建模竞赛、金砖国家技能大赛、易智瑞杯等多项国家级赛事奖项。</p>
+    <p>熟练使用 Python、Java、C++ 编程语言；掌握 SfM-MVS、3DGS、NeRF 等三维重建算法；熟悉 PCL、Open3D、OpenCV、NumPy、PyTorch 等计算机视觉与点云处理开源库；掌握 LiDAR 原始数据解析、点云配准、去噪、分割、特征提取；具备 SLAM 基础理论与工程实践经验，能够完成无人机航线规划、位姿解算；熟悉 ArcGIS Pro、Cesium 引擎，掌握 WebGIS 前端开发，可完成三维场景渲染、数字孪生可视化搭建；了解点云深度学习基础、目标检测、场景语义分割，能够独立完成从传感器原始数据预处理、几何重建、特征分析到三维场景可视化展示的完整工程链路开发。</p>
+    <p>业余爱好羽毛球、硬笔书法与阅读。</p>
   </div>
 </div>
 
@@ -32,7 +33,7 @@ redirect_from:
 <section class="flat-section">
   <h1>近期新闻</h1>
   <ul class="news-list">
-    <li><span class="news-date">2026-09</span> 成功保研至重庆大学自动化学院电子信息专业（嘉陵江实验室）</li>
+    <li><span class="news-date">2026-09</span> 成功保研至重庆大学自动化学院电子信息专业（嘉陵江实验室），祝贺！🎉</li>
     <li><span class="news-date">2026-05</span> 论文 <a href="https://doi.org/10.3390/rs18111696" target="_blank" rel="noopener">LiDAR-Guided Semantic 3D Gaussian Splatting for Forest Digital Twins</a> 被 <em>Remote Sensing</em> 接收（JCR Q1，IF=4.3）</li>
     <li><span class="news-date">2025-12</span> 获国家励志奖学金</li>
     <li><span class="news-date">2025-12</span> 获一带一路暨金砖国家技能发展与技术创新大赛（时空智能应用创新赛项）<strong>国家级二等奖（排名 1）</strong></li>
