@@ -1264,8 +1264,8 @@ body {
     li {
       font-family: Georgia, "Times New Roman", Times, serif;
       font-size: .93rem;
-      line-height: 1.6;
-      padding: .3rem 0 .3rem 1.2rem;
+      line-height: 1.45;
+      padding: .15rem 0 .15rem 1.2rem;
       position: relative;
 
       &::before {
@@ -1274,7 +1274,7 @@ body {
         left: 0;
         color: $flat-accent;
         font-size: 1rem;
-        top: .25rem;
+        top: .1rem;
       }
 
       .news-date {
@@ -2006,6 +2006,49 @@ html.js .scroll-reveal.is-visible {
   to   { opacity: 1; transform: translateY(0); }
 }
 
+/* ---------- Greeting typewriter ---------- */
+
+.type-char {
+  opacity: 1;
+  transition: opacity .12s ease;
+
+  &--hidden {
+    opacity: 0;
+  }
+
+  &--fading {
+    transition: opacity 1.2s ease;
+    opacity: 0;
+  }
+
+  /* Whole-element unit (e.g. the gradient name span): hide via
+     visibility so background-clip:text glyphs vanish reliably. */
+  &--unit {
+    &.type-char--hidden {
+      visibility: hidden;
+    }
+    &.type-char--fading {
+      visibility: visible;
+    }
+  }
+}
+
+.type-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: $flat-accent;
+  animation: caretBlink 1s steps(1) infinite;
+  transition: opacity .4s ease;
+}
+
+@keyframes caretBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
 /* Animated gradient flow for the name accent */
 @keyframes gradientFlow {
   0%   { background-position: 0% 50%; }
@@ -2121,6 +2164,16 @@ html.js .scroll-reveal.is-visible {
 
   .accent {
     animation: none;
+  }
+
+  .type-char,
+  .type-caret {
+    transition: none;
+    animation: none;
+  }
+
+  .type-char--unit.type-char--hidden {
+    visibility: visible;
   }
 
   .pub-card-body, .award-body, .proj-mini-body, .exp-item, .award-mini, .contact-card,
