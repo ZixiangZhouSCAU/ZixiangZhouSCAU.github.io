@@ -803,11 +803,13 @@ body.home-dash {
     }
 
     .hx-banner {
-      height: 200px;
+      height: 250px;
+      padding-top: 62px;
     }
 
     .hx-banner__name {
-      font-size: 38px;
+      font-size: 24px;
+      padding: 0 16px;
     }
 
     .hx-post,
@@ -906,5 +908,114 @@ body.home-dash {
 
   &:hover &__cap {
     opacity: 1;
+  }
+}
+
+/* ============================================================
+   Home only: transparent masthead floating over the banner
+   ============================================================ */
+.home-dash .masthead {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  box-shadow: none;
+  transition: background-color .28s ease, border-color .28s ease, box-shadow .28s ease;
+
+  /* 顶部压暗，保证白字压在亮天空上也读得清 */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(12, 14, 20, .5), rgba(12, 14, 20, 0));
+    transition: opacity .28s ease;
+  }
+
+  /* 白色背景的 logo 在深色照片上会变成白块，透明状态下直接隐藏，转实底后再出现 */
+  .site-logo {
+    display: none;
+  }
+
+  .site-title {
+    color: #fff;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, .35);
+
+    &:hover {
+      color: #fff;
+      opacity: .85;
+    }
+  }
+
+  .greedy-nav a {
+    color: rgba(255, 255, 255, .84);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, .32);
+
+    &:hover {
+      color: #fff;
+    }
+  }
+
+  .masthead__menu-item.is-active > a {
+    color: #fff;
+  }
+
+  .lang-toggle {
+    color: rgba(255, 255, 255, .86);
+    border-color: rgba(255, 255, 255, .5);
+    background: transparent;
+
+    &:hover {
+      color: #fff;
+      border-color: #fff;
+    }
+  }
+
+  /* 滚过横幅后转成实底，深色字 */
+  &.is-solid {
+    background: rgba(251, 248, 243, .95);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom-color: #ede7dc;
+
+    &::before {
+      opacity: 0;
+    }
+
+    .site-logo {
+      display: inline-block;
+    }
+
+    .site-title {
+      color: #1a1c21;
+      text-shadow: none;
+    }
+
+    .greedy-nav a {
+      color: #4b5158;
+      text-shadow: none;
+
+      &:hover {
+        color: #1a1c21;
+      }
+    }
+
+    .masthead__menu-item.is-active > a {
+      color: #1a1c21;
+    }
+
+    .lang-toggle {
+      color: #4b5158;
+      border-color: #ede7dc;
+
+      &:hover {
+        color: #1a1c21;
+        border-color: #ded5c4;
+      }
+    }
   }
 }
