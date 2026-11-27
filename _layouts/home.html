@@ -14,7 +14,7 @@ layout: compress
     {% include masthead.html %}
 
     <section class="hx-banner">
-      <h1 class="hx-banner__name">{{ site.author.name }}</h1>
+      <h1 class="hx-banner__name">{{ site.hero_quote | default: site.author.name }}</h1>
     </section>
 
     {% assign posts = site.articles | sort: 'date' | reverse %}
