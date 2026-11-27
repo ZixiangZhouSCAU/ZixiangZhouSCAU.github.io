@@ -9,6 +9,12 @@ node_modules/
 # 构建产物
 site-deploy.zip
 
+# 个人规划文档（含私人信息：财务、导师联系策略等，禁止提交到公开仓库）
+_plan/
+
+# 本地杂物（重复 PDF、日志、临时图片）
+_local/
+
 # 图片原图备份（不发布）
 images-backup/
 

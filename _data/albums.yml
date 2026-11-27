@@ -1,0 +1,38 @@
+# 相册数据源。新增相册：复制一个块，改 id / 标题 / 封面 / 照片即可。
+# 图片建议放在 images/ 下，路径写 /images/xxx.jpg。
+# 每张照片的 caption 会显示在灯箱标题和鼠标悬停的角标上。
+
+- id: ccig-2025
+  title: 中国地理信息科学大会
+  title_en: 2nd National Conference on Geographic Information Science
+  date: 2025.08
+  description: 成都 · 成都理工大学
+  description_en: Chengdu · Chengdu University of Technology
+  cover: /images/CCIG2025.jpg
+  photos:
+    - image: /images/CCIG2025.jpg
+      caption: 主会场
+    - image: /images/ccig2025-2.jpg
+      caption: 展台
+
+- id: esri-2025
+  title: 地理信息技术创新大会
+  title_en: 2025 Geographic Information Technology Innovation Conference
+  date: 2025.09
+  description: 北京 · 国家会议中心
+  description_en: Beijing · China National Convention Center
+  cover: /images/ESRI2025.jpg
+  photos:
+    - image: /images/ESRI2025.jpg
+      caption: 会场
+
+- id: brics-2025
+  title: 金砖国家技能发展与技术创新大赛
+  title_en: Belt & Road & BRICS Skills Development Competition
+  date: 2025.12
+  description: 石家庄 · 时空智能应用创新赛项
+  description_en: Shijiazhuang · Spatial-Temporal Intelligence Track
+  cover: /images/brics-competition.jpg
+  photos:
+    - image: /images/brics-competition.jpg
+      caption: 决赛现场

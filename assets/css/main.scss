@@ -1199,6 +1199,22 @@ body {
   }
 }
 
+/* One-line positioning statement under the greeting */
+.home-lead {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.75;
+  color: $flat-text;
+  margin: 0 0 1.15rem !important;
+  padding: 0 !important;
+
+  strong {
+    color: $flat-accent;
+    font-weight: 600;
+  }
+}
+
 /* ---------- Flat sections ---------- */
 
 .flat-section {
@@ -2217,3 +2233,4 @@ html.js .scroll-reveal.is-visible {
     color: $flat-muted;
   }
 }
+@import "home";

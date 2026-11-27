@@ -1,0 +1,177 @@
+---
+layout: compress
+---
+
+<!doctype html>
+<html lang="{% if page.lang == 'zh' %}zh-CN{% else %}en{% endif %}" class="no-js">
+  <head>
+    {% include head.html %}
+    {% include head/custom.html %}
+  </head>
+
+  <body class="home-dash">
+    {% include browser-upgrade.html %}
+    {% include masthead.html %}
+
+    <section class="hx-banner">
+      <h1 class="hx-banner__name">{{ site.author.name }}</h1>
+    </section>
+
+    {% assign posts = site.articles | sort: 'date' | reverse %}
+    {% assign photo_total = 0 %}
+    {% for alb in site.data.albums %}
+      {% assign photo_total = photo_total | plus: alb.photos.size %}
+    {% endfor %}
+    {% assign album_count = site.data.albums | size %}
+
+    <div class="hx-page">
+      <div class="hx-grid">
+
+        <!-- ================= left ================= -->
+        <aside class="hx-col">
+          <section class="hx-card hx-me">
+            <img class="hx-ava" src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }}">
+            <p class="hx-name">{{ site.author.name }}</p>
+            <div class="hx-edu">
+              <div class="hx-edu__row">
+                <img src="{{ '/images/scau-logo.webp' | relative_url }}" alt="South China Agricultural University" loading="lazy">
+                <span>
+                  <b>{% if page.lang == 'zh' %}华南农业大学{% else %}South China Agric. Univ.{% endif %}</b>
+                  <em>{% if page.lang == 'zh' %}地理信息科学 · 学士{% else %}B.Eng. in GIS{% endif %}</em>
+                </span>
+              </div>
+              <div class="hx-edu__row">
+                <img src="{{ '/images/cqu-logo.webp' | relative_url }}" alt="Chongqing University" loading="lazy">
+                <span>
+                  <b>{% if page.lang == 'zh' %}重庆大学{% else %}Chongqing University{% endif %}</b>
+                  <em>{% if page.lang == 'zh' %}电子信息（085400）· 硕士{% else %}M.S. Electronic Information{% endif %}</em>
+                </span>
+              </div>
+            </div>
+            <p class="hx-links">
+              <a href="{% if page.lang == 'zh' %}{{ '/zh/about/' | relative_url }}{% else %}{{ '/en/about/' | relative_url }}{% endif %}">{% if page.lang == 'zh' %}关于我 →{% else %}About →{% endif %}</a>
+            </p>
+            <div class="hx-icons">
+              <a href="https://github.com/ZixiangZhouSCAU" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+              <a href="https://orcid.org/0009-0003-0132-260X" target="_blank" rel="noopener" title="ORCID" aria-label="ORCID"><i class="ai ai-orcid" aria-hidden="true"></i></a>
+              <a href="{{ site.author.xiaohongshu }}" target="_blank" rel="noopener" title="小红书" aria-label="小红书"><i class="fas fa-book" aria-hidden="true"></i></a>
+              <a href="mailto:{{ site.author.email }}" title="Email" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+            </div>
+            <div class="hx-counts">
+              <div><div class="n">{{ posts | size }}</div><div class="k">{% if page.lang == 'zh' %}文章{% else %}Posts{% endif %}</div></div>
+              <div><div class="n warm">{{ photo_total }}</div><div class="k">{% if page.lang == 'zh' %}照片{% else %}Photos{% endif %}</div></div>
+              <div><div class="n">{{ album_count }}</div><div class="k">{% if page.lang == 'zh' %}相册{% else %}Albums{% endif %}</div></div>
+            </div>
+          </section>
+
+          <section class="hx-card hx-clock">
+            <div class="t" data-hx-clock><b>0</b><b>0</b><i>:</i><b>0</b><b>0</b><i>:</i><b>0</b><b>0</b></div>
+            <div class="d">{% if page.lang == 'zh' %}北京时间{% else %}Beijing time{% endif %}</div>
+          </section>
+
+          <section class="hx-card hx-stats">
+            <h4>{% if page.lang == 'zh' %}站点统计{% else %}Site{% endif %}</h4>
+            <div class="row"><span>{% if page.lang == 'zh' %}文章{% else %}Posts{% endif %}</span><b>{{ posts | size }}</b></div>
+            <div class="row"><span>{% if page.lang == 'zh' %}照片{% else %}Photos{% endif %}</span><b>{{ photo_total }}</b></div>
+            <div class="row"><span>{% if page.lang == 'zh' %}相册{% else %}Albums{% endif %}</span><b>{{ album_count }}</b></div>
+            <div class="row"><span>{% if page.lang == 'zh' %}最后更新{% else %}Updated{% endif %}</span><b>{{ site.time | date: "%Y.%m.%d" }}</b></div>
+          </section>
+        </aside>
+
+        <!-- ================= middle ================= -->
+        <main class="hx-col">
+          <div class="hx-feed">
+            {% for post in posts %}
+            <article class="hx-post {% cycle '', 'flip' %}">
+              <div class="hx-post__body">
+                <h3 class="hx-post__title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+                {% assign desc = post.excerpt | strip_html | strip_newlines %}
+                {% if desc != '' %}
+                <p class="hx-post__desc">{{ desc | truncate: 72 }}</p>
+                {% endif %}
+                <div class="hx-post__foot">
+                  <span>{{ post.date | date: "%Y.%m.%d" }}</span>
+                  {% if post.tags.size > 0 %}
+                  <span class="dot">·</span><span>{{ post.tags | first }}</span>
+                  <span class="hx-tag">{{ post.tags | first | upcase }}</span>
+                  {% endif %}
+                </div>
+              </div>
+              {% if post.image %}
+              <div class="hx-thumb"><img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy"></div>
+              {% else %}
+              <div class="hx-thumb ph" data-label="{% if page.lang == 'zh' %}暂无配图{% else %}No cover{% endif %}"></div>
+              {% endif %}
+            </article>
+            {% endfor %}
+
+            {% if posts.size == 0 %}
+            <div class="hx-card hx-empty">
+              {% if page.lang == 'zh' %}还没有文章。{% else %}No posts yet.{% endif %}
+            </div>
+            {% endif %}
+          </div>
+
+          <div class="hx-pager">
+            <a href="{% if page.lang == 'zh' %}{{ '/zh/articles/' | relative_url }}{% else %}{{ '/en/articles/' | relative_url }}{% endif %}">{% if page.lang == 'zh' %}全部文章 →{% else %}All posts →{% endif %}</a>
+          </div>
+        </main>
+
+        <!-- ================= right ================= -->
+        <aside class="hx-col">
+
+          {% assign m = site.data.music %}
+          <section class="hx-card hx-music">
+            <div class="m-top">
+              <div class="disc" aria-hidden="true"></div>
+              <div class="m-info">
+                <div class="k">CLOUD MUSIC</div>
+                <div class="song">{{ m.title }}</div>
+                <div class="by">{{ m.artist }}</div>
+              </div>
+            </div>
+            <div class="bar"><i style="width: {{ m.progress }}%"></i></div>
+            <div class="times"><span>{{ m.elapsed }}</span><span>{{ m.duration }}</span></div>
+            <div class="ctrl">
+              <i class="fas fa-random" aria-hidden="true"></i>
+              <i class="fas fa-step-backward" aria-hidden="true"></i>
+              <a class="play" href="{{ m.url }}"{% if m.url and m.url != '' %} target="_blank" rel="noopener"{% endif %} aria-label="Play"><i class="fas fa-play" aria-hidden="true"></i></a>
+              <i class="fas fa-step-forward" aria-hidden="true"></i>
+              <i class="fas fa-volume-up" aria-hidden="true"></i>
+            </div>
+          </section>
+
+          <section class="hx-card hx-weather" data-hx-weather data-lat="23.1291" data-lon="113.2644">
+            <div class="w-top">
+              <div>
+                <div class="city"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>{% if page.lang == 'zh' %}广州{% else %}Guangzhou{% endif %}</span></div>
+                <div class="temp"><span data-w-temp>--</span><sup>°</sup></div>
+                <div class="desc" data-w-desc>{% if page.lang == 'zh' %}正在获取…{% else %}Loading…{% endif %}</div>
+                <div class="range" data-w-range></div>
+              </div>
+              <div class="sun" aria-hidden="true"></div>
+            </div>
+            <div class="hours" data-w-hours></div>
+            <div class="w-foot">
+              <span>{% if page.lang == 'zh' %}体感{% else %}Feels{% endif %} <b data-w-feels>--</b></span>
+              <span>{% if page.lang == 'zh' %}湿度{% else %}Humidity{% endif %} <b data-w-hum>--</b></span>
+              <span>{% if page.lang == 'zh' %}风速{% else %}Wind{% endif %} <b data-w-wind>--</b></span>
+            </div>
+          </section>
+
+          <section class="hx-card hx-cal" data-hx-cal>
+            <div class="head"><b data-hx-cal-title>—</b><span data-hx-cal-sub></span></div>
+            <table><tbody data-hx-cal-grid></tbody></table>
+          </section>
+
+        </aside>
+
+      </div>
+    </div>
+
+    {% include scripts.html %}
+    <script src="{{ '/assets/js/home.js' | relative_url }}" defer></script>
+
+    {% include footer-site.html %}
+  </body>
+</html>
