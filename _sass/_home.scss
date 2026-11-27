@@ -67,22 +67,22 @@ body.home-dash {
 
   /* ---------- layout ---------- */
   .hx-page {
-    max-width: 1340px;
+    max-width: 1400px;
     margin: 0 auto;
-    padding: 30px 40px 64px;
+    padding: 32px 44px 68px;
   }
 
   .hx-grid {
     display: grid;
-    grid-template-columns: 264px minmax(0, 1fr) 322px;
-    gap: 22px;
+    grid-template-columns: 286px minmax(0, 1fr) 344px;
+    gap: 24px;
     align-items: start;
   }
 
   .hx-col {
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 24px;
     min-width: 0;
   }
 
@@ -96,11 +96,11 @@ body.home-dash {
   /* ---------- left: profile ---------- */
   .hx-me {
     text-align: center;
-    padding: 30px 24px 26px;
+    padding: 32px 26px 28px;
 
     .hx-ava {
-      width: 112px;
-      height: 112px;
+      width: 124px;
+      height: 124px;
       border-radius: $hx-r;
       object-fit: cover;
       margin: 0 auto 16px;
@@ -109,7 +109,7 @@ body.home-dash {
     }
 
     .hx-name {
-      font-size: 14.5px;
+      font-size: 15.5px;
       font-weight: 600;
       letter-spacing: .12em;
       text-transform: uppercase;
@@ -118,7 +118,7 @@ body.home-dash {
     }
 
     .hx-role {
-      font-size: 14px;
+      font-size: 14.5px;
       line-height: 1.7;
       color: #5c6268;
       margin: 0;
@@ -131,7 +131,7 @@ body.home-dash {
 
     .hx-motto {
       font-style: italic;
-      font-size: 13px;
+      font-size: 14px;
       line-height: 1.8;
       color: #958d80;
       margin: 11px 0 0;
@@ -141,7 +141,7 @@ body.home-dash {
 
     .hx-links {
       margin: 12px 0 0;
-      font-size: 13px;
+      font-size: 14px;
 
       a {
         color: $hx-navy;
@@ -171,15 +171,15 @@ body.home-dash {
       }
 
       img {
-        width: 28px;
-        height: 28px;
+        width: 30px;
+        height: 30px;
         object-fit: contain;
         flex: none;
         border-radius: 3px;
       }
 
       span {
-        font-size: 13px;
+        font-size: 14px;
         line-height: 1.45;
         color: #5c6268;
         min-width: 0;
@@ -189,7 +189,7 @@ body.home-dash {
         display: block;
         font-weight: 600;
         color: $hx-ink;
-        font-size: 14px;
+        font-size: 15px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -198,7 +198,7 @@ body.home-dash {
       em {
         font-style: normal;
         color: #8b9298;
-        font-size: 12.5px;
+        font-size: 13.5px;
       }
     }
   }
@@ -210,8 +210,8 @@ body.home-dash {
     margin-top: 16px;
 
     a {
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -230,16 +230,16 @@ body.home-dash {
 
     i,
     svg {
-      font-size: 16px;
-      width: 15px;
-      height: 15px;
+      font-size: 17px;
+      width: 16px;
+      height: 16px;
     }
   }
 
   .hx-counts {
     display: flex;
     justify-content: center;
-    gap: 26px;
+    gap: 28px;
     margin-top: 18px;
     padding-top: 16px;
     border-top: 1px solid #f4efe5;
@@ -249,7 +249,7 @@ body.home-dash {
     }
 
     .n {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 600;
       line-height: 1.2;
       color: $hx-ink;
@@ -260,7 +260,7 @@ body.home-dash {
     }
 
     .k {
-      font-size: 13px;
+      font-size: 14px;
       color: $hx-faint;
       letter-spacing: .06em;
     }
@@ -272,7 +272,7 @@ body.home-dash {
     text-align: center;
 
     .t {
-      font-size: 40px;
+      font-size: 44px;
       font-weight: 500;
       line-height: 1.2;
       letter-spacing: .02em;
@@ -288,13 +288,13 @@ body.home-dash {
       i {
         font-style: normal;
         color: #9c9384;
-        font-size: 27px;
+        font-size: 30px;
         padding: 0 .08em;
       }
     }
 
     .d {
-      font-size: 12.5px;
+      font-size: 13.5px;
       color: $hx-faint;
       letter-spacing: .1em;
       margin-top: 5px;
@@ -307,7 +307,7 @@ body.home-dash {
     padding: 16px 18px;
 
     h4 {
-      font-size: 12.5px;
+      font-size: 13.5px;
       letter-spacing: .14em;
       color: $hx-faint;
       font-weight: 600;
@@ -329,7 +329,7 @@ body.home-dash {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      font-size: 14.5px;
+      font-size: 15.5px;
       color: $hx-body;
       padding: 6px 0;
 
@@ -348,12 +348,12 @@ body.home-dash {
   .hx-feed {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 18px;
   }
 
   .hx-post {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 228px;
+    grid-template-columns: minmax(0, 1fr) 248px;
     background: #fff;
     border: 1px solid $hx-line;
     border-radius: $hx-r;
@@ -367,7 +367,7 @@ body.home-dash {
     }
 
     &.flip {
-      grid-template-columns: 228px minmax(0, 1fr);
+      grid-template-columns: 248px minmax(0, 1fr);
 
       .hx-thumb {
         order: -1;
@@ -376,14 +376,14 @@ body.home-dash {
   }
 
   .hx-post__body {
-    padding: 24px 26px;
+    padding: 26px 28px;
     display: flex;
     flex-direction: column;
     min-width: 0;
   }
 
   .hx-post__title {
-    font-size: 21.5px;
+    font-size: 23.5px;
     font-weight: 600;
     line-height: 1.45;
     margin: 0;
@@ -401,7 +401,7 @@ body.home-dash {
   }
 
   .hx-post__desc {
-    font-size: 15px;
+    font-size: 16px;
     color: $hx-muted;
     margin: 6px 0 0;
     line-height: 1.6;
@@ -413,7 +413,7 @@ body.home-dash {
     display: flex;
     align-items: center;
     gap: 9px;
-    font-size: 13px;
+    font-size: 14px;
     color: $hx-faint;
 
     .dot {
@@ -423,7 +423,7 @@ body.home-dash {
 
   .hx-tag {
     margin-left: auto;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: .06em;
     color: $hx-warm;
@@ -437,7 +437,7 @@ body.home-dash {
     position: relative;
     overflow: hidden;
     background: #f2ede4;
-    min-height: 150px;
+    min-height: 165px;
 
     img {
       width: 100%;
@@ -457,7 +457,7 @@ body.home-dash {
 
       &::after {
         content: attr(data-label);
-        font-size: 11.5px;
+        font-size: 12.5px;
         letter-spacing: .16em;
         text-transform: uppercase;
         color: rgba(60, 50, 38, .45);
@@ -473,7 +473,7 @@ body.home-dash {
     padding: 40px 24px;
     text-align: center;
     color: $hx-muted;
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .hx-pager {
@@ -482,7 +482,7 @@ body.home-dash {
     align-items: center;
     gap: 10px;
     margin-top: 22px;
-    font-size: 13.5px;
+    font-size: 14.5px;
     color: $hx-muted;
 
     a {
@@ -491,7 +491,7 @@ body.home-dash {
       border: 1px solid $hx-line;
       background: #fff;
       color: $hx-muted;
-      text-decoration: none;
+      text-decoration: none !important;
 
       &:hover {
         border-color: #ded5c4;
@@ -502,19 +502,19 @@ body.home-dash {
 
   /* ---------- right: music ---------- */
   .hx-music {
-    padding: 20px;
+    padding: 22px;
     background: linear-gradient(180deg, #fffdf9, #fff9f0);
     border-color: #f0e6d5;
 
     .m-top {
       display: flex;
-      gap: 15px;
+      gap: 17px;
       align-items: center;
     }
 
     .disc {
-      width: 64px;
-      height: 64px;
+      width: 70px;
+      height: 70px;
       border-radius: 50%;
       flex: none;
       position: relative;
@@ -534,14 +534,14 @@ body.home-dash {
       min-width: 0;
 
       .k {
-        font-size: 11.5px;
+        font-size: 12.5px;
         letter-spacing: .16em;
         color: $hx-warm;
         font-weight: 600;
       }
 
       .song {
-        font-size: 18px;
+        font-size: 20px;
         font-weight: 600;
         margin-top: 2px;
         white-space: nowrap;
@@ -550,7 +550,7 @@ body.home-dash {
       }
 
       .by {
-        font-size: 13px;
+        font-size: 14px;
         color: $hx-muted;
       }
     }
@@ -588,7 +588,7 @@ body.home-dash {
     .times {
       display: flex;
       justify-content: space-between;
-      font-size: 11.5px;
+      font-size: 12.5px;
       color: $hx-faint;
     }
 
@@ -613,7 +613,7 @@ body.home-dash {
 
         i {
           color: #fff;
-          font-size: 14px;
+          font-size: 15px;
           margin-left: 2px;
         }
       }
@@ -622,7 +622,7 @@ body.home-dash {
 
   /* ---------- right: weather ---------- */
   .hx-weather {
-    padding: 20px;
+    padding: 22px;
 
     .w-top {
       display: flex;
@@ -631,7 +631,7 @@ body.home-dash {
     }
 
     .city {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 600;
       display: flex;
       align-items: center;
@@ -639,39 +639,39 @@ body.home-dash {
 
       i {
         color: $hx-warm;
-        font-size: 13px;
+        font-size: 14px;
       }
     }
 
     .temp {
-      font-size: 46px;
+      font-size: 52px;
       font-weight: 600;
       line-height: 1;
       margin-top: 10px;
       color: $hx-ink;
 
       sup {
-        font-size: 19px;
+        font-size: 21px;
         vertical-align: super;
         margin-left: 1px;
       }
     }
 
     .desc {
-      font-size: 13.5px;
+      font-size: 14.5px;
       color: $hx-muted;
       margin-top: 4px;
     }
 
     .range {
-      font-size: 12.5px;
+      font-size: 13.5px;
       color: $hx-faint;
       margin-top: 2px;
     }
 
     .sun {
-      width: 62px;
-      height: 62px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
       flex: none;
       background: radial-gradient(circle at 38% 34%, #ffe3ae, #f7c467 62%, #efaf4b);
@@ -698,12 +698,12 @@ body.home-dash {
       text-align: center;
 
       .h {
-        font-size: 12px;
+        font-size: 13px;
         color: $hx-faint;
       }
 
       .v {
-        font-size: 14px;
+        font-size: 15px;
         font-weight: 600;
       }
     }
@@ -714,7 +714,7 @@ body.home-dash {
       margin-top: 14px;
       padding-top: 12px;
       border-top: 1px solid #f4efe5;
-      font-size: 12.5px;
+      font-size: 13.5px;
       color: $hx-muted;
 
       b {
@@ -726,7 +726,7 @@ body.home-dash {
 
   /* ---------- right: calendar ---------- */
   .hx-cal {
-    padding: 18px 20px 20px;
+    padding: 20px 22px 22px;
 
     .head {
       display: flex;
@@ -735,12 +735,12 @@ body.home-dash {
       margin-bottom: 12px;
 
       b {
-        font-size: 17px;
+        font-size: 19px;
         font-weight: 600;
       }
 
       span {
-        font-size: 12px;
+        font-size: 13px;
         color: $hx-faint;
       }
     }
@@ -753,7 +753,7 @@ body.home-dash {
     }
 
     th {
-      font-size: 12px;
+      font-size: 13px;
       color: $hx-faint;
       font-weight: 500;
       padding-bottom: 6px;
@@ -763,7 +763,7 @@ body.home-dash {
 
     td {
       text-align: center;
-      font-size: 13px;
+      font-size: 14.5px;
       color: $hx-body;
       padding: 3px 0;
       border: 0;
@@ -776,9 +776,9 @@ body.home-dash {
 
     td.today span {
       display: inline-block;
-      width: 26px;
-      height: 26px;
-      line-height: 26px;
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
       border-radius: 50%;
       background: $hx-warm;
       color: #fff;
@@ -798,7 +798,7 @@ body.home-dash {
     }
 
     .hx-banner__name {
-      font-size: 34px;
+      font-size: 38px;
     }
 
     .hx-post,
