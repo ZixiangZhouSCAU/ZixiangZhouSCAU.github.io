@@ -75,7 +75,7 @@ body.home-dash {
   .hx-grid {
     display: grid;
     grid-template-columns: 286px minmax(0, 1fr) 344px;
-    gap: 24px;
+    gap: 12px;
     align-items: start;
   }
 
@@ -353,7 +353,7 @@ body.home-dash {
 
   .hx-post {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 248px;
+    grid-template-columns: minmax(0, 1fr) 200px;
     background: #fff;
     border: 1px solid $hx-line;
     border-radius: $hx-r;
@@ -367,7 +367,7 @@ body.home-dash {
     }
 
     &.flip {
-      grid-template-columns: 248px minmax(0, 1fr);
+      grid-template-columns: 200px minmax(0, 1fr);
 
       .hx-thumb {
         order: -1;
