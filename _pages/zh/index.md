@@ -22,7 +22,7 @@ redirect_from:
 
   <div class="home-about">
     <p>我本科就读于<a href="https://www.scau.edu.cn" target="_blank" rel="noopener">华南农业大学</a><strong>地理信息科学（070504）</strong>专业，师从<a href="https://zyhjxy.scau.edu.cn/2021/1013/c18803a400637/page.htm" target="_blank" rel="noopener">陈永康副教授</a>，<strong>GPA 4.32/5.00（专业前 5%）</strong>，大学英语六级 <strong>517</strong> 分；2024 年 3 月由工程学院（农业机械化及其自动化，082302）转入资源环境学院，现已成功保研至<a href="https://www.cqu.edu.cn" target="_blank" rel="noopener">重庆大学</a><strong>自动化学院 085400 电子信息专硕</strong>。</p>
-    <p>目前，我比较感兴趣的研究方向有：<strong>激光雷达环境感知</strong>、<strong>点云处理</strong>、<strong>三维场景重建</strong>、<strong>无人机数字孪生</strong>与<strong>低空具身智能</strong>。以第一作者在 <em>Remote Sensing</em>（SCI Q1）发表森林三维重建相关论文，拥有实景三维建模、无人机航测外业采集、传感器数据数字化重建项目经历。学科竞赛方面，曾获数学建模竞赛、金砖国家技能大赛、易智瑞杯等多项国家级赛事奖项。</p>
+    <p>目前，我比较感兴趣的研究方向有：<strong>三维重建</strong>、<strong>机器人</strong>与<strong>低空具身智能</strong>。以第一作者在 <em>Remote Sensing</em>（SCI Q1）发表森林三维重建相关论文，拥有实景三维建模、无人机航测外业采集、传感器数据数字化重建项目经历。学科竞赛方面，曾获数学建模竞赛、金砖国家技能大赛、易智瑞杯等多项国家级赛事奖项。</p>
     <p>熟练使用 Python、Java、C++ 编程语言；掌握 SfM-MVS、3DGS、NeRF 等三维重建算法；熟悉 PCL、Open3D、OpenCV、NumPy、PyTorch 等计算机视觉与点云处理开源库；掌握 LiDAR 原始数据解析、点云配准、去噪、分割、特征提取；具备 SLAM 基础理论与工程实践经验，能够完成无人机航线规划、位姿解算；熟悉 ArcGIS Pro、Cesium 引擎，掌握 WebGIS 前端开发，可完成三维场景渲染、数字孪生可视化搭建；了解点云深度学习基础、目标检测、场景语义分割，能够独立完成从传感器原始数据预处理、几何重建、特征分析到三维场景可视化展示的完整工程链路开发。</p>
     <p>业余爱好羽毛球、硬笔书法与阅读。</p>
   </div>
