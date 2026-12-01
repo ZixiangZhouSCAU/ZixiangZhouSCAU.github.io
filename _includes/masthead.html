@@ -47,9 +47,7 @@
             {% elsif is_zh %}
               {% assign nav_href = "/zh" | append: link.url %}
             {% else %}
-              {% if link.title == "Blog" %}
-                {% assign nav_href = "/zh/articles/" %}
-              {% elsif link.url == "/" %}
+              {% if link.url == "/" %}
                 {% assign nav_href = "/en/" %}
               {% else %}
                 {% assign nav_href = "/en" | append: link.url %}

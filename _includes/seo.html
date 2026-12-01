@@ -8,7 +8,13 @@
   {% assign canonical_url = page.url | replace: "index.html", "" | prepend: site.url %}
 {% endif %}
 
+{% if page.title and page.title != "" %}
+<title>{{ page.title }} · {{ site.title }}</title>
+{% elsif page.lang == "zh" %}
 <title>{{ site.title }}的主页</title>
+{% else %}
+<title>{{ site.title }}</title>
+{% endif %}
 
 {% assign seo_description = page.description | default: page.excerpt | default: site.description %}
 {% if seo_description %}

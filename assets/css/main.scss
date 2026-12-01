@@ -593,13 +593,13 @@ html {
    Flat · no shadows · no gradients · monochrome + one accent
    ============================================================ */
 
-$flat-bg: #ffffff;
-$flat-card: #f5f7fa;
-$flat-text: #1c1f23;
-$flat-body: #3a3f45;
-$flat-muted: #6b7280;
-$flat-line: #eef1f4;
-$flat-accent: #2b4c7e;
+$flat-bg: #f7f8f6;
+$flat-card: #ffffff;
+$flat-text: #161b22;
+$flat-body: #363e49;
+$flat-muted: #636e7b;
+$flat-line: #e4e8e3;
+$flat-accent: #1f4e5f;
 $flat-nav: #33373d;
 
 /* ---------- Base ---------- */
@@ -734,20 +734,9 @@ body {
     a { margin-left: 0; }
   }
 
-  /* Blog link: blue-purple gradient, bold */
+  /* Blog link: unified editorial typography (no rainbow gradient) */
   .blog-link {
-    font-weight: 700;
-    background: linear-gradient(100deg, #2563eb 0%, #7c3aed 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: #2563eb; /* fallback */
-
-    &:hover {
-      color: #7c3aed;
-      opacity: 1;
-      -webkit-text-fill-color: transparent;
-    }
+    font-weight: 500;
   }
 
   /* Language toggle (EN / 中文) */
@@ -822,12 +811,14 @@ body {
   img {
     display: block;
     width: 100%;
-    height: auto;
-    max-width: 230px;
+    max-width: 240px;
+    aspect-ratio: 4 / 4.8;
+    object-fit: cover;
+    object-position: center 20%;
     margin: 0 auto;
-    border-radius: 0;
-    border: none;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    border-radius: 10px;
+    border: 1px solid $flat-line;
+    box-shadow: none;
   }
 }
 
@@ -2234,3 +2225,4 @@ html.js .scroll-reveal.is-visible {
   }
 }
 @import "home";
+@import "editorial";

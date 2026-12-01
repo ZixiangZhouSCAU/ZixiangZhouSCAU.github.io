@@ -1,0 +1,28 @@
+{% assign is_zh = false %}
+{% if page.lang == "zh" %}{% assign is_zh = true %}{% endif %}
+{% assign edu_data = site.data.experience %}
+{% if is_zh %}{% assign edu_data = site.data.experience_zh %}{% endif %}
+
+{% if edu_data.education %}
+<div class="ed-edu">
+  <h3 class="ed-edu__title">{% if is_zh %}教育经历{% else %}Education{% endif %}</h3>
+  <div class="ed-timeline">
+    {% for edu in edu_data.education %}
+    <div class="ed-timeline__item">
+      <span class="ed-timeline__dot" aria-hidden="true"></span>
+      <div class="ed-timeline__body">
+        <span class="ed-timeline__period">{{ edu.period }}</span>
+        <span class="ed-timeline__org">
+          <img class="ed-timeline__logo" src="{{ edu.logo | default: '/images/scau-logo.webp' | relative_url }}" alt="{{ edu.org }}" loading="lazy">
+          <span class="ed-timeline__org-name">{{ edu.org }}</span>
+          {% if edu.badges %}{% for badge in edu.badges %}<span class="ed-badge">{{ badge }}</span>{% endfor %}{% endif %}
+        </span>
+        {% if edu.college %}<span class="ed-timeline__college">{{ edu.college }}</span>{% endif %}
+        <span class="ed-timeline__degree">{{ edu.degree }}</span>
+        {% if edu.detail %}<span class="ed-timeline__detail">{{ edu.detail }}</span>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}

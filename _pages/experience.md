@@ -10,6 +10,14 @@ redirect_from:
   <h1>Experience</h1>
 
   <div class="pub-card">
+    <div class="pub-card-body">
+      <h3 class="pub-card-title">Zhongdi Group · Research Intern</h3>
+      <p class="pub-card-meta"><span class="pub-card-venue">Guangzhou, Guangdong · 2026.11 – Present</span></p>
+      <p class="pub-card-abs">Assisting research projects on natural resources and territorial spatial planning, conducting GIS and remote sensing data processing, cartography, and literature reviews; contributing to research reports, project proposals, field surveys, data quality control, and technical deliverables.</p>
+    </div>
+  </div>
+
+  <div class="pub-card">
     <div class="pub-card-media pub-card-media--wide">
       <img src="/images/ldy.png" alt="Guangdong Forestry Survey and Planning Institute" loading="lazy">
     </div>

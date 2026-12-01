@@ -1,10 +1,13 @@
-# 相册数据源。新增相册：复制一个块，改 id / 标题 / 封面 / 照片即可。
-# 图片建议放在 images/ 下，路径写 /images/xxx.jpg。
-# 每张照片的 caption 会显示在灯箱标题和鼠标悬停的角标上。
+# 相册数据源。新增相册：复制一个块，填写 province（与标准中国省级行政区名称一致，如 四川省、北京市、广东省、重庆市）、city、coords 即可。
+# 地图会自动统计每个省份的照片总数：0 张为白色，照片越多蓝色越深，点击省份自动跳转到该地区专属相册页。
 
 - id: ccig-2025
-  title: 中国地理信息科学大会
-  title_en: 2nd National Conference on Geographic Information Science
+  title: 第二届全国信息地理学大会
+  title_en: 2nd National Conference on Information Geography
+  province: 四川省
+  province_en: Sichuan
+  city: 成都
+  coords: [104.0668, 30.5728]
   date: 2025.08
   description: 成都 · 成都理工大学
   description_en: Chengdu · Chengdu University of Technology
@@ -18,6 +21,10 @@
 - id: esri-2025
   title: 地理信息技术创新大会
   title_en: 2025 Geographic Information Technology Innovation Conference
+  province: 北京市
+  province_en: Beijing
+  city: 北京
+  coords: [116.4074, 39.9042]
   date: 2025.09
   description: 北京 · 国家会议中心
   description_en: Beijing · China National Convention Center
@@ -29,6 +36,10 @@
 - id: brics-2025
   title: 金砖国家技能发展与技术创新大赛
   title_en: Belt & Road & BRICS Skills Development Competition
+  province: 河北省
+  province_en: Hebei
+  city: 石家庄
+  coords: [114.5149, 38.0428]
   date: 2025.12
   description: 石家庄 · 时空智能应用创新赛项
   description_en: Shijiazhuang · Spatial-Temporal Intelligence Track

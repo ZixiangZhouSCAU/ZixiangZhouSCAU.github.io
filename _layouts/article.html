@@ -9,16 +9,18 @@ layout: compress
     {% include head/custom.html %}
   </head>
 
-  <body>
+  <body class="ed-blog-page">
     {% include browser-upgrade.html %}
     {% include masthead.html %}
 
+    {% assign is_zh = false %}
+    {% if page.lang == "zh" %}{% assign is_zh = true %}{% endif %}
     {% assign sorted_articles = site.articles | sort: "date" | reverse %}
     {% assign selected_article = nil %}
     {% if page.collection == "articles" %}
       {% assign selected_article = page %}
     {% elsif page.articles_index and sorted_articles.size > 0 %}
-      {% if page.lang == "zh" %}
+      {% if is_zh %}
         {% assign zh_match = sorted_articles | where: "lang", "zh" | first %}
         {% assign selected_article = zh_match | default: sorted_articles.first %}
       {% else %}
@@ -26,36 +28,30 @@ layout: compress
       {% endif %}
     {% endif %}
 
-    <div id="main" role="main">
-      <section class="articles-layout">
-        <aside class="articles-left" aria-label="博客列表">
-          <h2>博客列表</h2>
-          {% if sorted_articles and sorted_articles.size > 0 %}
-          <ul class="articles-menu">
-            {% for article in sorted_articles %}
-            {% if page.lang == "zh" and article.lang != "zh" %}{% continue %}{% endif %}
-            <li class="{% if selected_article and article.url == selected_article.url %}is-active{% endif %}">
-              <a href="{{ article.url | relative_url }}" target="_self">{{ article.title }}</a>
-              <p>{{ article.date | date: "%Y-%m-%d" }}</p>
-            </li>
-            {% endfor %}
-          </ul>
-          {% else %}
-          <p class="articles-empty">暂无文章。请在 _articles 目录添加 Markdown 文件。</p>
-          {% endif %}
-        </aside>
+    <div id="main" role="main" class="ed-blog-wrap">
+      <div class="ed-blog-grid">
 
-        <article class="articles-center" itemscope itemtype="http://schema.org/CreativeWork">
+        <!-- Main Reading Sheet -->
+        <article class="ed-article-sheet" itemscope itemtype="http://schema.org/CreativeWork">
           {% if selected_article %}
-          <header class="articles-header">
+          <header class="ed-article-header">
+            <div class="ed-meta-row">
+              <time class="ed-article-date" datetime="{{ selected_article.date | date_to_xmlschema }}">
+                {{ selected_article.date | date: "%Y.%m.%d" }}
+              </time>
+              {% if selected_article.tags and selected_article.tags.size > 0 %}
+                {% for tag in selected_article.tags %}
+                <span class="ed-pill">{{ tag }}</span>
+                {% endfor %}
+              {% endif %}
+            </div>
             <h1 itemprop="headline">{{ selected_article.title }}</h1>
-            <p class="articles-date">{{ selected_article.date | date: "%Y-%m-%d" }}</p>
             {% if selected_article.excerpt %}
-            <p class="articles-excerpt">{{ selected_article.excerpt | strip_html | strip_newlines }}</p>
+            <p class="ed-article-excerpt">{{ selected_article.excerpt | strip_html | strip_newlines }}</p>
             {% endif %}
           </header>
 
-          <section class="articles-content" itemprop="text">
+          <section class="ed-article-body" itemprop="text">
             {% if page.collection == "articles" %}
               {{ content }}
             {% else %}
@@ -63,51 +59,66 @@ layout: compress
             {% endif %}
           </section>
           {% else %}
-          <header class="articles-header">
-            <h1>博客</h1>
+          <header class="ed-article-header">
+            <h1>{% if is_zh %}博客{% else %}Blog{% endif %}</h1>
           </header>
-          <section class="articles-content" itemprop="text">
-            <p>当前暂无文章内容。</p>
+          <section class="ed-article-body">
+            <p>{% if is_zh %}当前暂无公开发布的文章。{% else %}No articles published yet.{% endif %}</p>
           </section>
           {% endif %}
         </article>
 
-        <aside class="articles-right" aria-label="博客信息">
-          <div class="articles-info-card">
-            <h2>信息</h2>
-            <p><strong>作者：</strong>{{ site.author.name }}</p>
-            {% if site.author.email %}
-            <p><strong>邮箱：</strong><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>
+        <!-- Right Sticky Navigation & Meta Rail -->
+        <aside class="ed-blog-rail">
+          <section class="ed-rail-card" aria-label="{% if is_zh %}文章目录{% else %}Articles{% endif %}">
+            <h2>{% if is_zh %}全部文章{% else %}All Articles{% endif %}</h2>
+            {% if sorted_articles and sorted_articles.size > 0 %}
+            <ul class="ed-article-list">
+              {% for article in sorted_articles %}
+              {% if is_zh and article.lang != "zh" %}{% continue %}{% endif %}
+              <li class="{% if selected_article and article.url == selected_article.url %}is-active{% endif %}">
+                <a href="{{ article.url | relative_url }}" target="_self">
+                  <span class="ed-article-list__title">{{ article.title }}</span>
+                  <time>{{ article.date | date: "%Y.%m.%d" }}</time>
+                </a>
+              </li>
+              {% endfor %}
+            </ul>
+            {% else %}
+            <p class="ed-rail-empty">{% if is_zh %}暂无文章。{% else %}No posts yet.{% endif %}</p>
             {% endif %}
-            {% if selected_article %}
-            <p><strong>当前文章：</strong>{{ selected_article.title }}</p>
-            <p><strong>发布时间：</strong>{{ selected_article.date | date: "%Y-%m-%d" }}</p>
-            {% if selected_article.tags and selected_article.tags.size > 0 %}
-            <p><strong>关键词：</strong>{{ selected_article.tags | join: " · " }}</p>
-            {% endif %}
-            {% endif %}
-          </div>
+          </section>
+
+          <section class="ed-rail-card" aria-label="{% if is_zh %}文章信息{% else %}Article Info{% endif %}">
+            <h2>{% if is_zh %}关于本文{% else %}Article Info{% endif %}</h2>
+            <dl class="ed-meta-dl">
+              <div>
+                <dt>{% if is_zh %}作者{% else %}Author{% endif %}</dt>
+                <dd>{% if is_zh %}周子翔{% else %}{{ site.author.name }}{% endif %}</dd>
+              </div>
+              {% if selected_article %}
+              <div>
+                <dt>{% if is_zh %}发布日期{% else %}Published{% endif %}</dt>
+                <dd class="ed-tabular">{{ selected_article.date | date: "%Y.%m.%d" }}</dd>
+              </div>
+              {% endif %}
+              {% if site.author.email %}
+              <div>
+                <dt>{% if is_zh %}联系交流{% else %}Contact{% endif %}</dt>
+                <dd><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></dd>
+              </div>
+              {% endif %}
+            </dl>
+          </section>
         </aside>
-      </section>
+
+      </div>
     </div>
 
     <div class="reading-progress" aria-hidden="true"></div>
     <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top">&#8593;</button>
 
     {% include scripts.html %}
-
-<div class="footer_site">
-<hr/>
-<div class="footer_copyright">
-  © 2026 Zixiang Zhou · South China Agricultural University
-</div>
-<div class="footer_copyright footer_stats">
-  {% if page.lang == 'zh' %}
-  <span>本站总访问量 <span id="busuanzi_value_site_pv"></span> 次 · 访客数 <span id="busuanzi_value_site_uv"></span> 人</span>
-  {% else %}
-  <span>Total visits <span id="busuanzi_value_site_pv"></span> · Visitors <span id="busuanzi_value_site_uv"></span></span>
-  {% endif %}
-</div>
-</div>
+    {% include footer-site.html %}
   </body>
 </html>

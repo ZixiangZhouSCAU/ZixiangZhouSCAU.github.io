@@ -9,6 +9,14 @@ author_profile: false
   <h1>实习经历</h1>
 
   <div class="pub-card">
+    <div class="pub-card-body">
+      <h3 class="pub-card-title">中地集团 · 科研实习生</h3>
+      <p class="pub-card-meta"><span class="pub-card-venue">广东广州 · 2026.11 – 至今</span></p>
+      <p class="pub-card-abs">协助自然资源、国土空间相关课题研究，开展 GIS 与遥感空间数据处理、图件制作、文献调研；参与科研报告、项目申报及成果材料撰写整理，配合开展项目调研、数据质控与成果汇报，做好科研资料归档，支撑课题落地与技术成果转化。</p>
+    </div>
+  </div>
+
+  <div class="pub-card">
     <div class="pub-card-media pub-card-media--wide">
       <img src="/images/ldy.png" alt="广东省林业调查规划院" loading="lazy">
     </div>
