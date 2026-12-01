@@ -655,8 +655,9 @@ body.ed-blog-page {
   margin-bottom: 14px;
 
   img {
-    width: 100%;
-    max-width: 100%;
+    width: 80%;
+    max-width: 80%;
+    margin: 0 auto;
     aspect-ratio: 5 / 6;
     object-fit: cover;
     object-position: center bottom;
@@ -664,6 +665,16 @@ body.ed-blog-page {
     border: 1px solid $ed-line;
     box-shadow: none;
   }
+}
+
+/* Remove Minimal Mistakes legacy yellow focus outline on click */
+.masthead a:focus,
+.masthead a:active,
+.masthead button:focus,
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 #main .page__content .home-hero,
