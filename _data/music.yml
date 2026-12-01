@@ -1,0 +1,11 @@
+# 首页右栏「音乐」卡的数据源
+# 改这里就能换歌，不需要动模板。title / artist 为必填，
+# url 填网易云（或任意）分享链接，播放按钮会打开它。
+# progress 是进度条百分比（0-100），elapsed / duration 是两端时间文字。
+
+title: "晴天"
+artist: "周杰伦 · 叶惠美"
+url: "https://music.163.com/"
+progress: 34
+elapsed: "01:12"
+duration: "04:29"

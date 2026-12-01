@@ -32,22 +32,6 @@ layout: compress
 
     {% include scripts.html %}
 
-<div class="footer_site">
-<hr/>
-<div class="footer_copyright">
-  {% if page.lang == 'zh' %}
-  © 2026 周子翔 · 华南农业大学
-  {% else %}
-  © 2026 Zixiang Zhou · South China Agricultural University
-  {% endif %}
-</div>
-<div class="footer_copyright footer_stats">
-  {% if page.lang == 'zh' %}
-  <span>本站总访问量 <span id="busuanzi_value_site_pv"></span> 次 · 访客数 <span id="busuanzi_value_site_uv"></span> 人</span>
-  {% else %}
-  <span>Total visits <span id="busuanzi_value_site_pv"></span> · Visitors <span id="busuanzi_value_site_uv"></span></span>
-  {% endif %}
-</div>
-</div>
+    {% include footer-site.html %}
   </body>
 </html>

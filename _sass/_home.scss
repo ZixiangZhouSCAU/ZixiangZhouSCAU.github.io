@@ -1,0 +1,1050 @@
+@font-face {
+  font-family: "Great Vibes";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/great-vibes.woff2") format("woff2");
+}
+
+/* ============================================================
+   Direction C: Magazine Two-Column Editorial Blog
+   Palette: Cool Mineral Paper + Deep Alpine Teal
+   Prefix: hx-   Scoped to body.home-dash
+   ============================================================ */
+
+$ed-bg:          #f7f8f6;
+$ed-surface:     #ffffff;
+$ed-ink:         #161b22;
+$ed-body:        #363e49;
+$ed-muted:       #636e7b;
+$ed-faint:       #8b949e;
+$ed-line:        #e4e8e3;
+$ed-accent:      #1f4e5f;
+$ed-accent-hover:#163a47;
+$ed-accent-soft: #eaf1f2;
+$ed-radius:      10px;
+$ed-radius-sm:   6px;
+
+body.home-dash {
+  background: $ed-bg;
+  color: $ed-ink;
+}
+
+.home-dash {
+
+  /* ---------- Hero Banner ---------- */
+  .hx-banner {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #182328 url("/images/banner.jpg") center 42% / cover no-repeat;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(14, 21, 26, .58) 0%,
+        rgba(14, 21, 26, .22) 48%,
+        rgba(14, 21, 26, .42) 100%
+      );
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 112px;
+      background: linear-gradient(to bottom, rgba(247, 248, 246, 0), $ed-bg);
+    }
+  }
+
+  .hx-banner__inner {
+    position: relative;
+    z-index: 2;
+    max-width: 960px;
+    padding: 18px 28px 0;
+    text-align: center;
+  }
+
+  .hx-banner__name {
+    margin: 0;
+    font-family: "Great Vibes", "Pinyon Script", Georgia, cursive;
+    font-size: clamp(2.6rem, 5.2vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.12;
+    color: #fbfcfa;
+    text-shadow: 0 2px 28px rgba(0, 0, 0, .42);
+  }
+
+  /* ---------- Two-Column Editorial Container ---------- */
+  .hx-page {
+    max-width: 1200px;
+    margin: -22px auto 0;
+    padding: 0 28px 72px;
+    position: relative;
+    z-index: 5;
+  }
+
+  .hx-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 336px;
+    gap: 36px;
+    align-items: start;
+  }
+
+  .hx-main {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+    min-width: 0;
+  }
+
+  .hx-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+    position: sticky;
+    top: 82px;
+  }
+
+  /* ---------- Shared Section Header ---------- */
+  .hx-sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid $ed-line;
+
+    h2 {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -.015em;
+      color: $ed-ink;
+    }
+  }
+
+  .hx-more {
+    font-size: .86rem;
+    font-weight: 500;
+    color: $ed-accent;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .18s ease;
+
+    &:hover {
+      color: $ed-accent-hover;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $ed-accent;
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+  }
+
+  /* ---------- Shared Card Base ---------- */
+  .hx-card {
+    background: $ed-surface;
+    border: 1px solid $ed-line;
+    border-radius: $ed-radius;
+  }
+
+  /* ---------- 1. Lead Publication Card ---------- */
+  .hx-lead-pub {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 24px;
+    background: $ed-surface;
+    border: 1px solid $ed-line;
+    border-radius: $ed-radius;
+    padding: 20px;
+    margin-bottom: 18px;
+    transition: border-color .2s ease;
+
+    &:hover {
+      border-color: #cbd5cf;
+    }
+  }
+
+  .hx-lead-pub__media {
+    display: block;
+    overflow: hidden;
+    border-radius: $ed-radius-sm;
+    background: #ffffff;
+    border: 1px solid $ed-line;
+    padding: 8px;
+    align-self: center;
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 3px;
+    }
+  }
+
+  .hx-lead-pub__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .hx-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .hx-pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: $ed-accent-soft;
+    color: $ed-accent;
+    font-size: .76rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hx-venue {
+    font-size: .82rem;
+    color: $ed-muted;
+  }
+
+  .hx-lead-pub__title {
+    margin: 0 0 6px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.42;
+
+    a {
+      color: $ed-ink;
+      text-decoration: none;
+
+      &:hover {
+        color: $ed-accent;
+      }
+    }
+  }
+
+  .hx-lead-pub__authors {
+    margin: 0 0 8px;
+    font-size: .84rem;
+    color: $ed-muted;
+
+    strong {
+      color: $ed-ink;
+      font-weight: 600;
+    }
+  }
+
+  .hx-lead-pub__desc {
+    margin: 0 0 12px;
+    font-size: .88rem;
+    line-height: 1.65;
+    color: $ed-body;
+  }
+
+  .hx-inline-link {
+    font-size: .84rem;
+    font-weight: 600;
+    color: $ed-accent;
+    text-decoration: none;
+
+    &:hover {
+      color: $ed-accent-hover;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  /* ---------- 2-up Engineering Projects ---------- */
+  .hx-proj-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .hx-proj-card {
+    display: flex;
+    flex-direction: column;
+    background: $ed-surface;
+    border: 1px solid $ed-line;
+    border-radius: $ed-radius;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color .2s ease;
+
+    &:hover {
+      border-color: #cbd5cf;
+
+      h3 {
+        color: $ed-accent;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid $ed-accent;
+      outline-offset: 2px;
+    }
+  }
+
+  .hx-proj-card__thumb {
+    aspect-ratio: 16 / 10;
+    background: #ffffff;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 1px solid $ed-line;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+  }
+
+  .hx-proj-card__body {
+    padding: 16px 18px 18px;
+
+    h3 {
+      margin: 6px 0 6px;
+      font-size: .98rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: $ed-ink;
+      transition: color .18s ease;
+    }
+
+    p {
+      margin: 0;
+      font-size: .85rem;
+      line-height: 1.6;
+      color: $ed-body;
+    }
+  }
+
+  .hx-proj-card__tag {
+    display: inline-block;
+    font-size: .76rem;
+    font-weight: 600;
+    color: $ed-accent;
+  }
+
+  /* ---------- 2. Latest Writing (Blog Feed) ---------- */
+  .hx-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .hx-post {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 210px;
+    gap: 20px;
+    align-items: center;
+    background: $ed-surface;
+    border: 1px solid $ed-line;
+    border-radius: $ed-radius;
+    padding: 20px 22px;
+    transition: border-color .2s ease;
+
+    &:hover {
+      border-color: #cbd5cf;
+    }
+
+    &.hx-post--text-only {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .hx-post__meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+
+    time {
+      font-size: .8rem;
+      color: $ed-muted;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .hx-tag {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 4px;
+    background: $ed-accent-soft;
+    color: $ed-accent;
+    font-size: .74rem;
+    font-weight: 600;
+  }
+
+  .hx-post__title {
+    margin: 0 0 8px;
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.4;
+
+    a {
+      color: $ed-ink;
+      text-decoration: none;
+
+      &:hover {
+        color: $ed-accent;
+      }
+    }
+  }
+
+  .hx-post__desc {
+    margin: 0;
+    font-size: .88rem;
+    line-height: 1.68;
+    color: $ed-body;
+  }
+
+  .hx-post__thumb {
+    display: block;
+    overflow: hidden;
+    border-radius: $ed-radius-sm;
+    aspect-ratio: 16 / 10;
+    background: #eef2f0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  .hx-empty {
+    padding: 32px;
+    text-align: center;
+    color: $ed-muted;
+    background: $ed-surface;
+    border: 1px solid $ed-line;
+    border-radius: $ed-radius;
+    font-size: .92rem;
+  }
+
+  /* ---------- 3. Moments Preview Strip ---------- */
+  .hx-moments-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .hx-moment-card {
+    display: flex;
+    flex-direction: column;
+    background: $ed-surface;
+    border: 1px solid $ed-line;
+    border-radius: $ed-radius;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color .2s ease;
+
+    &:hover {
+      border-color: #cbd5cf;
+
+      h3 {
+        color: $ed-accent;
+      }
+    }
+  }
+
+  .hx-moment-card__img {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #eef2f0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  .hx-moment-card__meta {
+    padding: 12px 14px 14px;
+
+    h3 {
+      margin: 3px 0 3px;
+      font-size: .9rem;
+      font-weight: 700;
+      line-height: 1.38;
+      color: $ed-ink;
+      transition: color .18s ease;
+    }
+
+    p {
+      margin: 0;
+      font-size: .78rem;
+      color: $ed-muted;
+    }
+  }
+
+  .hx-moment-card__date {
+    display: block;
+    font-size: .74rem;
+    color: $ed-faint;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- Right Rail: Author Portrait Card ---------- */
+  .hx-author {
+    overflow: hidden;
+  }
+
+  .hx-portrait {
+    padding: 18px 18px 0;
+    background: $ed-surface;
+
+    img {
+      width: 100%;
+      aspect-ratio: 5 / 6;
+      object-fit: cover;
+      object-position: center bottom;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid $ed-line;
+    }
+  }
+
+  .hx-author__body {
+    padding: 20px 22px 22px;
+  }
+
+  .hx-author__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 3px;
+    margin-bottom: 12px;
+  }
+
+  .hx-author__name {
+    margin: 0;
+    font-size: 1.24rem;
+    font-weight: 700;
+    color: $ed-ink;
+    letter-spacing: -.01em;
+  }
+
+  .hx-author__sub {
+    font-size: .8rem;
+    color: $ed-muted;
+  }
+
+  .hx-author__bio {
+    margin: 0 0 16px;
+    font-size: .87rem;
+    line-height: 1.65;
+    color: $ed-body;
+
+    strong {
+      color: $ed-ink;
+      font-weight: 600;
+    }
+  }
+
+  .hx-edu {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding: 14px 0;
+    margin-bottom: 16px;
+    border-top: 1px solid $ed-line;
+    border-bottom: 1px solid $ed-line;
+  }
+
+  .hx-edu__row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    b {
+      display: block;
+      font-size: .85rem;
+      font-weight: 600;
+      color: $ed-ink;
+      line-height: 1.3;
+    }
+
+    span {
+      display: block;
+      font-size: .77rem;
+      color: $ed-muted;
+      line-height: 1.35;
+      margin-top: 1px;
+    }
+  }
+
+  .hx-author__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .hx-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    border-radius: $ed-radius-sm;
+    font-size: .84rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+
+    &:focus-visible {
+      outline: 2px solid $ed-accent;
+      outline-offset: 2px;
+    }
+  }
+
+  .hx-btn--primary {
+    background: $ed-accent;
+    color: #fff;
+    border: 1px solid $ed-accent;
+
+    &:hover {
+      background: $ed-accent-hover;
+      border-color: $ed-accent-hover;
+      color: #fff;
+    }
+  }
+
+  .hx-btn--ghost {
+    background: transparent;
+    color: $ed-ink;
+    border: 1px solid $ed-line;
+
+    &:hover {
+      border-color: $ed-accent;
+      color: $ed-accent;
+    }
+  }
+
+  .hx-socials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    a {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: $ed-muted;
+      background: $ed-bg;
+      border: 1px solid $ed-line;
+      text-decoration: none;
+      font-size: .92rem;
+      transition: color .18s ease, border-color .18s ease, background-color .18s ease;
+
+      &:hover {
+        color: $ed-accent;
+        border-color: $ed-accent;
+        background: $ed-accent-soft;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $ed-accent;
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  /* ---------- Right Rail: Recent Updates ---------- */
+  .hx-updates,
+  .hx-contrib {
+    padding: 18px 22px 20px;
+  }
+
+  .hx-updates__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 12px;
+
+    h3 {
+      margin: 0;
+      font-size: .96rem;
+      font-weight: 700;
+      color: $ed-ink;
+    }
+
+    a {
+      font-size: .8rem;
+      color: $ed-accent;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    }
+  }
+
+  .hx-updates__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+
+    li {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+      font-size: .83rem;
+      line-height: 1.5;
+      color: $ed-body;
+    }
+
+    time {
+      font-size: .77rem;
+      color: $ed-faint;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1024px) {
+    .hx-grid {
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 24px;
+    }
+
+    .hx-lead-pub {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .hx-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .hx-rail {
+      order: -1;
+      position: static;
+    }
+
+    .hx-portrait {
+      padding: 18px 18px 0;
+
+      img {
+        max-width: 300px;
+        margin: 0 auto;
+      }
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hx-banner {
+      height: 256px;
+      padding-top: 84px;
+    }
+
+    .hx-banner__name {
+      font-size: 2.15rem;
+    }
+
+    .hx-page {
+      margin-top: -10px;
+      padding: 0 16px 52px;
+    }
+
+    .hx-proj-grid,
+    .hx-moments-strip {
+      grid-template-columns: 1fr;
+    }
+
+    .hx-post {
+      grid-template-columns: 1fr;
+      padding: 16px;
+    }
+  }
+}
+
+/* ============================================================
+   Album / Moments page
+   ============================================================ */
+.hx-album {
+  margin: 0 0 3.2rem;
+
+  &__head {
+    position: relative;
+    border-left: 3px solid $ed-accent;
+    padding-left: 14px;
+    margin-bottom: 18px;
+
+    h2 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+      margin: 0 0 2px;
+    }
+  }
+
+  &__date {
+    font-size: .8rem;
+    color: $ed-faint;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__desc {
+    font-size: .9rem;
+    color: $ed-muted;
+    margin: 4px 0 0;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+
+    @include breakpoint($medium) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+.hx-photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #eef2f0;
+  border: 1px solid $ed-line;
+
+  img {
+    width: 100%;
+    height: 232px;
+    object-fit: cover;
+    display: block;
+    transition: transform .45s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.03);
+  }
+
+  &__cap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 18px 12px 9px;
+    font-size: 12px;
+    color: #fff;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, .58));
+    opacity: 0;
+    transition: opacity .25s ease;
+  }
+
+  &:hover &__cap {
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   Home only: transparent masthead floating over the banner
+   ============================================================ */
+.home-dash .masthead {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  box-shadow: none;
+  transition: background-color .25s ease, border-color .25s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(12, 18, 22, .52), rgba(12, 18, 22, 0));
+    transition: opacity .25s ease;
+  }
+
+  .site-logo {
+    display: none;
+  }
+
+  .site-title {
+    color: #fff;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, .35);
+
+    &:hover {
+      color: #fff;
+      opacity: .88;
+    }
+  }
+
+  .greedy-nav a {
+    color: rgba(255, 255, 255, .88);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, .32);
+
+    &:hover {
+      color: #fff;
+    }
+  }
+
+  .masthead__menu-item.is-active > a {
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .lang-toggle {
+    color: rgba(255, 255, 255, .9);
+    border-color: rgba(255, 255, 255, .52);
+    background: transparent;
+
+    &:hover {
+      color: #fff;
+      border-color: #fff;
+      background: rgba(255, 255, 255, .12);
+    }
+  }
+
+  &.is-solid {
+    background: rgba(247, 248, 246, .94);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom-color: $ed-line;
+
+    &::before {
+      opacity: 0;
+    }
+
+    .site-logo {
+      display: inline-block;
+    }
+
+    .site-title {
+      color: $ed-ink;
+      text-shadow: none;
+    }
+
+    .greedy-nav a {
+      color: $ed-body;
+      text-shadow: none;
+
+      &:hover {
+        color: $ed-accent;
+      }
+    }
+
+    .masthead__menu-item.is-active > a {
+      color: $ed-accent;
+    }
+
+    .lang-toggle {
+      color: $ed-accent;
+      border-color: $ed-accent;
+
+      &:hover {
+        color: #fff;
+        background: $ed-accent;
+      }
+    }
+  }
+
+  @media (max-width: 640px) {
+    .masthead__inner-wrap {
+      padding: 0 14px;
+    }
+
+    .masthead__menu {
+      gap: 0 .4rem;
+    }
+
+    .site-title {
+      font-size: .96rem;
+      padding: .38rem 0 .12rem;
+    }
+
+    .greedy-nav .visible-links {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 0;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    .greedy-nav a {
+      font-size: .82rem;
+      margin: 0 .38rem;
+      padding: .28rem 0 .42rem;
+      white-space: nowrap;
+    }
+
+    .lang-toggle {
+      font-size: .76rem;
+      padding: .1rem .52rem !important;
+      margin: 0 0 0 .35rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-dash .hx-lead-pub,
+  .home-dash .hx-proj-card,
+  .home-dash .hx-post,
+  .home-dash .hx-moment-card,
+  .hx-photo img,
+  .hx-photo__cap,
+  .home-dash .masthead {
+    transition: none;
+  }
+}

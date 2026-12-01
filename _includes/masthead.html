@@ -42,19 +42,19 @@
             {% assign display_title = link.title %}
             {% if is_zh and link.title_zh %}{% assign display_title = link.title_zh %}{% endif %}
             {% assign nav_href = link.url %}
-            {% if is_zh %}
+            {% if link.external %}
+              {% assign nav_href = link.url %}
+            {% elsif is_zh %}
               {% assign nav_href = "/zh" | append: link.url %}
             {% else %}
-              {% if link.title == "Blog" %}
-                {% assign nav_href = "/zh/articles/" %}
-              {% elsif link.url == "/" %}
+              {% if link.url == "/" %}
                 {% assign nav_href = "/en/" %}
               {% else %}
                 {% assign nav_href = "/en" | append: link.url %}
               {% endif %}
             {% endif %}
             <li class="masthead__menu-item{% if is_active %} is-active{% endif %}">
-              <a href="{{ nav_href | relative_url }}" target="_self"{% if link.title == "Blog" %} class="blog-link"{% endif %}>{% if link.title == "Home" %}<i class="fas fa-home nav-home-icon" aria-hidden="true"></i>{% endif %}{{ display_title }}</a>
+              <a href="{% if link.external %}{{ nav_href }}{% else %}{{ nav_href | relative_url }}{% endif %}" target="{% if link.external %}_blank{% else %}_self{% endif %}"{% if link.external %} rel="noopener"{% endif %}{% if link.title == "Blog" %} class="blog-link"{% endif %}>{% if link.title == "Home" %}<i class="fas fa-home nav-home-icon" aria-hidden="true"></i>{% endif %}{{ display_title }}</a>
             </li>
           {% endfor %}
           <li class="masthead__menu-item"><a class="lang-toggle" href="{{ toggle_url | relative_url }}" target="_self">{{ toggle_label }}</a></li>
