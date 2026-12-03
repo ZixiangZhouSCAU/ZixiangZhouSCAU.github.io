@@ -671,12 +671,14 @@ body {
     }
   }
 
-  /* Site logo next to the masthead title (same height as the text) */
+  /* Site logo next to the masthead title (auto-inherits color on light backgrounds) */
   .site-logo {
     display: inline-block;
-    height: 2.5em;
+    height: 1.55em;
     width: auto;
-    margin-right: .5rem;
+    margin-right: .45rem;
+    color: $flat-accent;
+    flex-shrink: 0;
     border-radius: 0;
     box-shadow: none;
   }

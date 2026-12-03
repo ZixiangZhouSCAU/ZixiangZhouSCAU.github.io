@@ -11,8 +11,6 @@ redirect_from:
 <div class="home-hero">
   <h1 class="home-greeting">Hello, I'm <span class="accent">Zixiang Zhou</span>.</h1>
 
-  <p class="home-lead">I work on the <strong>electronics and sensing side of intelligent systems</strong> — from sensors and embedded processing to edge inference, communication and host software.</p>
-
   <div class="home-about">
     <p>I am an undergraduate student at <a href="https://www.scau.edu.cn" target="_blank" rel="noopener">South China Agricultural University</a>, majoring in <strong>Geographic Information Science</strong>, under the supervision of <a href="https://zyhjxy.scau.edu.cn/2021/1013/c18803a400637/page.htm" target="_blank" rel="noopener">Prof. Yongkang Chen</a>, with a <strong>GPA of 4.32/5.00 (top 5%)</strong> and a <strong>CET-6 score of 517</strong>. I transferred to the School of Resources and Environment in March 2024. Currently, I have been admitted to the M.S. program in <strong>Electronic Information (085400)</strong> at the <strong>College of Automation, Chongqing University (Jialing River Laboratory)</strong>.</p>
     <p>My research focuses on <strong>3D reconstruction</strong>, <strong>robotics</strong>, and <strong>low-altitude embodied intelligence</strong>, dedicated to bridging remote sensing perception, geospatial modeling, and robot control. I published a first-author paper on forest 3D reconstruction in <em>Remote Sensing</em> (SCI Q1), with multiple real-scene 3D modeling project experiences. In academic competitions, I have won multiple awards including mathematical modeling contests, BRICS Skills Competition, and Esri Cup.</p>

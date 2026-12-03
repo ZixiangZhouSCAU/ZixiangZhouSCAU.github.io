@@ -10,8 +10,6 @@ redirect_from:
 <div class="home-hero">
   <h1 class="home-greeting">你好，我是<span class="accent">周子翔</span>。</h1>
 
-  <p class="home-lead">我关注智能装备的<strong>电子与感知系统</strong>：从传感、嵌入式处理与边缘计算，到通信与上位机软件。</p>
-
   <div class="home-about">
     <p>我本科就读于<a href="https://www.scau.edu.cn" target="_blank" rel="noopener">华南农业大学</a><strong>地理信息科学（070504）</strong>专业，师从<a href="https://zyhjxy.scau.edu.cn/2021/1013/c18803a400637/page.htm" target="_blank" rel="noopener">陈永康副教授</a>，<strong>GPA 4.32/5.00（专业前 5%）</strong>，大学英语六级 <strong>517</strong> 分；2024 年 3 月由工程学院（农业机械化及其自动化，082302）转入资源环境学院，现已成功保研至<a href="https://www.cqu.edu.cn" target="_blank" rel="noopener">重庆大学</a><strong>自动化学院 085400 电子信息专硕</strong>。</p>
     <p>目前，我比较感兴趣的研究方向有：<strong>三维重建</strong>、<strong>机器人</strong>与<strong>低空具身智能</strong>。以第一作者在 <em>Remote Sensing</em>（SCI Q1）发表森林三维重建相关论文，拥有实景三维建模、无人机航测外业采集、传感器数据数字化重建项目经历。学科竞赛方面，曾获数学建模竞赛、金砖国家技能大赛、易智瑞杯等多项国家级赛事奖项。</p>

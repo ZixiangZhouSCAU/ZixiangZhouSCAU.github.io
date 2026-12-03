@@ -17,192 +17,45 @@ layout: compress
     {% if page.lang == 'zh' %}{% assign is_zh = true %}{% endif %}
     {% assign posts = site.articles | sort: 'date' | reverse %}
     {% assign albums = site.data.albums %}
+    {% assign photo_total = 0 %}
+    {% for alb in albums %}
+      {% assign photo_total = photo_total | plus: alb.photos.size %}
+    {% endfor %}
 
-    <section class="hx-banner">
+    <!-- Full-Bleed Forest Hero Banner -->
+    <section class="hx-banner" data-hx-banner>
+      <canvas class="hx-banner__fx" aria-hidden="true"></canvas>
+      <div class="hx-banner__glow" aria-hidden="true"></div>
       <div class="hx-banner__inner">
         <h1 class="hx-banner__name">{{ site.hero_quote | default: site.author.name }}</h1>
       </div>
+      <a class="hx-banner__down" href="#hx-content" aria-label="{% if is_zh %}向下浏览{% else %}Scroll down{% endif %}">
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+      </a>
     </section>
 
-    <div class="hx-page">
-      <div class="hx-grid">
+    <div class="hx-page" id="hx-content">
+      <div class="hx-grid-3">
 
-        <!-- ================= Left: Main Editorial Stream ================= -->
-        <main class="hx-main">
+        <!-- ================= LEFT COLUMN: Profile + Education + GitHub ================= -->
+        <aside class="hx-col hx-col--left">
 
-          <!-- 1. Selected Research & Projects -->
-          <section class="hx-section">
-            <header class="hx-sec-head">
-              <h2>{% if is_zh %}精选科研与项目{% else %}Selected Research &amp; Projects{% endif %}</h2>
-              <a class="hx-more" href="{% if is_zh %}{{ '/zh/research/' | relative_url }}{% else %}{{ '/en/research/' | relative_url }}{% endif %}">
-                {% if is_zh %}全部研究{% else %}View all{% endif %}
-              </a>
-            </header>
-
-            <!-- Lead Publication -->
-            <article class="hx-lead-pub">
-              <a class="hx-lead-pub__media" href="https://doi.org/10.3390/rs18111696" target="_blank" rel="noopener">
-                <img src="{{ '/images/RSFlow.webp' | relative_url }}" alt="LiDAR-Guided Semantic 3D Gaussian Splatting for Forest Digital Twins" loading="lazy">
-              </a>
-              <div class="hx-lead-pub__body">
-                <div class="hx-meta-row">
-                  <span class="hx-pill">JCR Q1 · IF 4.3</span>
-                  <span class="hx-venue"><em>Remote Sensing</em>, 2026</span>
-                </div>
-                <h3 class="hx-lead-pub__title">
-                  <a href="https://doi.org/10.3390/rs18111696" target="_blank" rel="noopener">
-                    LiDAR-Guided Semantic 3D Gaussian Splatting for Forest Digital Twins
-                  </a>
-                </h3>
-                <p class="hx-lead-pub__authors">
-                  {% if is_zh %}<strong>周子翔</strong>, Yongkang Chen*, et al.{% else %}<strong>Zixiang Zhou</strong>, Yongkang Chen*, et al.{% endif %}
-                </p>
-                <p class="hx-lead-pub__desc">
-                  {% if is_zh %}
-                  提出 LiDAR 几何先验引导的语义 3DGS 训练框架，融合体素滤波锚点初始化与语义自适应正则化，实现森林数字孪生的高精度几何重建（DBH 测量 R² = 0.848）。
-                  {% else %}
-                  A LiDAR-geometry-prior-guided semantic 3DGS framework for forest digital twins, combining geometric anchor priors with semantics-aware regularization (DBH R² = 0.848).
-                  {% endif %}
-                </p>
-                <div class="hx-lead-pub__actions">
-                  <a class="hx-inline-link" href="https://doi.org/10.3390/rs18111696" target="_blank" rel="noopener">
-                    {% if is_zh %}阅读论文 ↗{% else %}Read paper ↗{% endif %}
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <!-- 2-up Engineering Projects -->
-            <div class="hx-proj-grid">
-              <a class="hx-proj-card" href="{% if is_zh %}{{ '/zh/research/' | relative_url }}{% else %}{{ '/en/research/' | relative_url }}{% endif %}">
-                <div class="hx-proj-card__thumb">
-                  <img src="{{ '/images/linktool.webp' | relative_url }}" alt="LinkTool" loading="lazy">
-                </div>
-                <div class="hx-proj-card__body">
-                  <span class="hx-proj-card__tag">{% if is_zh %}LLM4GIS · 国家级大创{% else %}LLM4GIS · National Innovation{% endif %}</span>
-                  <h3>{% if is_zh %}LinkTool：大模型与 MCP 驱动的多智能体 GIS 插件{% else %}LinkTool: LLM &amp; MCP Multi-Agent GIS Plugin{% endif %}</h3>
-                  <p>{% if is_zh %}集成 5 个专用 Agent 与 6 个 MCP 服务，自然语言调度 ArcPy 空间分析工具链，获易智瑞杯国一。{% else %}Orchestrates 5 agents and 6 MCP servers for natural-language GIS workflows; Esri Cup National First Prize.{% endif %}</p>
-                </div>
-              </a>
-
-              <a class="hx-proj-card" href="{% if is_zh %}{{ '/zh/research/' | relative_url }}{% else %}{{ '/en/research/' | relative_url }}{% endif %}">
-                <div class="hx-proj-card__thumb">
-                  <img src="{{ '/images/cloud-gis.webp' | relative_url }}" alt="MountainVoyage Cloud-GIS" loading="lazy">
-                </div>
-                <div class="hx-proj-card__body">
-                  <span class="hx-proj-card__tag">{% if is_zh %}WebGIS · Vue3 + CesiumJS{% else %}WebGIS · Vue3 + CesiumJS{% endif %}</span>
-                  <h3>{% if is_zh %}山川云途：云 GIS 野外实习教学系统{% else %}MountainVoyage: Cloud-GIS Field Teaching System{% endif %}</h3>
-                  <p>{% if is_zh %}主导全栈架构与三维地理可视化，已上线服务高校师生上千名，获软件著作权 1 项。{% else %}Full-stack WebGIS platform for 3D field-practice visualization, serving over 1,000 university users.{% endif %}</p>
-                </div>
-              </a>
-            </div>
-          </section>
-
-          <!-- 2. Latest Writing (Blog) -->
-          <section class="hx-section">
-            <header class="hx-sec-head">
-              <h2>{% if is_zh %}最新文章{% else %}Latest Writing{% endif %}</h2>
-              <a class="hx-more" href="{% if is_zh %}{{ '/zh/articles/' | relative_url }}{% else %}{{ '/en/articles/' | relative_url }}{% endif %}">
-                {% if is_zh %}全部文章{% else %}All posts{% endif %}
-              </a>
-            </header>
-
-            <div class="hx-feed">
-              {% for post in posts limit: 5 %}
-              <article class="hx-post{% unless post.image %} hx-post--text-only{% endunless %}">
-                <div class="hx-post__body">
-                  <div class="hx-post__meta">
-                    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
-                    {% if post.tags.size > 0 %}
-                    <span class="hx-tag">{{ post.tags | first }}</span>
-                    {% endif %}
-                  </div>
-                  <h3 class="hx-post__title">
-                    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-                  </h3>
-                  {% assign desc = post.excerpt | strip_html | strip_newlines %}
-                  {% if desc != '' %}
-                  <p class="hx-post__desc">{{ desc | truncate: 110 }}</p>
-                  {% endif %}
-                </div>
-                {% if post.image %}
-                <a class="hx-post__thumb" href="{{ post.url | relative_url }}">
-                  <img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy">
-                </a>
-                {% endif %}
-              </article>
-              {% endfor %}
-
-              {% if posts.size == 0 %}
-              <div class="hx-empty">
-                {% if is_zh %}还没有公开发布的文章。{% else %}No posts published yet.{% endif %}
-              </div>
-              {% endif %}
-            </div>
-          </section>
-
-          <!-- 3. Moments / Field & Conferences -->
-          {% if albums.size > 0 %}
-          <section class="hx-section">
-            <header class="hx-sec-head">
-              <h2>{% if is_zh %}足迹与影像{% else %}Moments &amp; Fieldwork{% endif %}</h2>
-              <a class="hx-more" href="{% if is_zh %}{{ '/zh/album/' | relative_url }}{% else %}{{ '/en/album/' | relative_url }}{% endif %}">
-                {% if is_zh %}进入相册{% else %}All moments{% endif %}
-              </a>
-            </header>
-
-            <div class="hx-moments-strip">
-              {% for alb in albums limit: 3 %}
-              <a class="hx-moment-card" href="{% if is_zh %}{{ '/zh/album/' | relative_url }}{% else %}{{ '/en/album/' | relative_url }}{% endif %}">
-                <div class="hx-moment-card__img">
-                  <img src="{{ alb.cover | relative_url }}" alt="{% if is_zh %}{{ alb.title }}{% else %}{{ alb.title_en | default: alb.title }}{% endif %}" loading="lazy">
-                </div>
-                <div class="hx-moment-card__meta">
-                  <span class="hx-moment-card__date">{{ alb.date }}</span>
-                  <h3>{% if is_zh %}{{ alb.title }}{% else %}{{ alb.title_en | default: alb.title }}{% endif %}</h3>
-                  <p>{% if is_zh %}{{ alb.description }}{% else %}{{ alb.description_en | default: alb.description }}{% endif %}</p>
-                </div>
-              </a>
-              {% endfor %}
-            </div>
-          </section>
-          {% endif %}
-
-        </main>
-
-        <!-- ================= Right: Author & Updates Rail ================= -->
-        <aside class="hx-rail">
-
-          <!-- Author Portrait & Bio Card -->
-          <section class="hx-card hx-author">
+          <!-- 1. Name & Portrait Card -->
+          <section class="hx-bento hx-me">
             <div class="hx-portrait">
               <img src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }}">
             </div>
-
-            <div class="hx-author__body">
-              <div class="hx-author__head">
-                <h2 class="hx-author__name">{% if is_zh %}周子翔{% else %}{{ site.author.name }}{% endif %}</h2>
-                <span class="hx-author__sub">{% if is_zh %}Zixiang Zhou{% else %}Guangzhou, China{% endif %}</span>
-              </div>
-
-              <p class="hx-author__bio">
+            <div class="hx-me__body">
+              <h2 class="hx-me__name">{% if is_zh %}周子翔{% else %}{{ site.author.name }}{% endif %}</h2>
+              <p class="hx-me__tagline">
                 {% if is_zh %}
-                关注<strong>三维重建</strong>、<strong>机器人</strong>与<strong>低空具身智能</strong>，探索遥感感知、点云几何建模与智能系统的交叉落地。
+                <span>Zixiang Zhou</span>
+                <a class="hx-about-plain" href="{{ '/zh/about/' | relative_url }}" target="_self">关于我</a>
                 {% else %}
-                Focusing on <strong>3D reconstruction</strong>, <strong>robotics</strong>, and <strong>low-altitude embodied intelligence</strong>.
+                <span>3D Reconstruction · Robotics · Embodied AI</span>
+                <a class="hx-about-plain" href="{{ '/en/about/' | relative_url }}" target="_self">About</a>
                 {% endif %}
               </p>
-
-              {% include education-timeline.html %}
-
-              <div class="hx-author__actions">
-                <a class="hx-btn hx-btn--primary" href="{% if is_zh %}{{ '/zh/about/' | relative_url }}{% else %}{{ '/en/about/' | relative_url }}{% endif %}">
-                  {% if is_zh %}关于与履历{% else %}About &amp; Bio{% endif %}
-                </a>
-                <a class="hx-btn hx-btn--ghost" href="{% if is_zh %}{{ '/zh/cv/' | relative_url }}{% else %}{{ '/en/cv/' | relative_url }}{% endif %}">
-                  {% if is_zh %}个人简历{% else %}View CV{% endif %}
-                </a>
-              </div>
 
               <div class="hx-socials">
                 <a href="https://github.com/ZixiangZhouSCAU" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
@@ -217,41 +70,39 @@ layout: compress
                 <a href="mailto:{{ site.author.email }}" title="Email" aria-label="Email">
                   <i class="fas fa-envelope" aria-hidden="true"></i>
                 </a>
+                <a href="{% if is_zh %}{{ '/zh/cv/' | relative_url }}{% else %}{{ '/en/cv/' | relative_url }}{% endif %}" target="_self" title="{% if is_zh %}简历{% else %}CV{% endif %}" aria-label="{% if is_zh %}简历{% else %}CV{% endif %}">
+                  <i class="fas fa-file-alt" aria-hidden="true"></i>
+                </a>
+              </div>
+
+              <div class="hx-me__stats">
+                <a href="{% if is_zh %}{{ '/zh/research/' | relative_url }}{% else %}{{ '/en/research/' | relative_url }}{% endif %}" target="_self">
+                  <b>3</b><span>{% if is_zh %}科研{% else %}Research{% endif %}</span>
+                </a>
+                <a href="{% if is_zh %}{{ '/zh/articles/' | relative_url }}{% else %}{{ '/en/articles/' | relative_url }}{% endif %}" target="_self">
+                  <b>{{ posts | size }}</b><span>{% if is_zh %}随笔{% else %}Posts{% endif %}</span>
+                </a>
+                <a href="{% if is_zh %}{{ '/zh/album/' | relative_url }}{% else %}{{ '/en/album/' | relative_url }}{% endif %}" target="_self">
+                  <b>{{ photo_total }}</b><span>{% if is_zh %}照片{% else %}Photos{% endif %}</span>
+                </a>
               </div>
             </div>
           </section>
 
-          <!-- Recent Updates Card -->
-          <section class="hx-card hx-updates">
-            <div class="hx-updates__head">
-              <h3>{% if is_zh %}近期动态{% else %}Recent Updates{% endif %}</h3>
-              <a href="{% if is_zh %}{{ '/zh/about/' | relative_url }}{% else %}{{ '/en/about/' | relative_url }}{% endif %}">
-                {% if is_zh %}更多{% else %}More{% endif %}
-              </a>
-            </div>
-            <ul class="hx-updates__list">
-              {% if is_zh %}
-              <li><time>2026.11</time><span>加入中地集团开展自然资源与国土空间课题实习</span></li>
-              <li><time>2026.09</time><span>保研至重庆大学自动化学院（嘉陵江实验室）</span></li>
-              <li><time>2026.05</time><span>一作论文被 <em>Remote Sensing</em>（JCR Q1）接收</span></li>
-              <li><time>2025.12</time><span>获金砖国家技能大赛国家级二等奖（排名 1）</span></li>
-              <li><time>2024.09</time><span>获易智瑞杯中国大学生 GIS 竞赛国家级一等奖</span></li>
-              {% else %}
-              <li><time>2026.11</time><span>Joined Zhongdi Group as a Research Intern</span></li>
-              <li><time>2026.09</time><span>Admitted to Chongqing University (Jialing River Lab)</span></li>
-              <li><time>2026.05</time><span>First-author paper accepted by <em>Remote Sensing</em> (Q1)</span></li>
-              <li><time>2025.12</time><span>BRICS Skills Competition National Second Prize (Rank 1)</span></li>
-              <li><time>2024.09</time><span>Esri Cup GIS Competition National First Prize (Rank 1)</span></li>
-              {% endif %}
-            </ul>
+          <!-- 2. Education Timeline Card -->
+          <section class="hx-bento hx-bento--pad hx-edu-card">
+            {% include education-timeline.html %}
           </section>
 
-          <!-- GitHub Contributions Heatmap -->
+          <!-- 3. GitHub Contributions Heatmap Card -->
           {% if site.author.github %}
-          <section class="hx-card hx-contrib">
-            <div class="hx-updates__head">
-              <h3>{% if is_zh %}GitHub 贡献{% else %}GitHub Contributions{% endif %}</h3>
-              <a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">GitHub ↗</a>
+          <section class="hx-bento hx-bento--pad hx-contrib">
+            <div class="hx-card-head">
+              <div>
+                <span class="hx-card-sub">GITHUB</span>
+                <h3>{% if is_zh %}代码贡献热力图{% else %}Contributions{% endif %}</h3>
+              </div>
+              <a class="hx-card-more" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">↗</a>
             </div>
             <div class="contrib-heatmap" data-github-user="{{ site.author.github }}" data-year="2026" data-start="2026-04-01" data-end="2026-09-30">
               <div class="contrib-heatmap__grid-wrap">
@@ -261,6 +112,218 @@ layout: compress
                 <span class="contrib-heatmap__total">…</span>
                 <a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">@{{ site.author.github }}</a>
               </div>
+            </div>
+          </section>
+          {% endif %}
+
+        </aside>
+
+        <!-- ================= MIDDLE COLUMN: Papers -> Notes -> Blog ================= -->
+        <main class="hx-col hx-col--mid">
+
+          <!-- 1. Papers & Selected Research (First!) -->
+          <section class="hx-bento hx-bento--pad">
+            <div class="hx-card-head">
+              <div>
+                <span class="hx-card-sub">{% if is_zh %}学术成果{% else %}PUBLICATIONS{% endif %}</span>
+                <h3>{% if is_zh %}论文与代表研究{% else %}Papers &amp; Research{% endif %}</h3>
+              </div>
+              <a class="hx-card-more" href="{% if is_zh %}{{ '/zh/research/' | relative_url }}{% else %}{{ '/en/research/' | relative_url }}{% endif %}" target="_self">
+                {% if is_zh %}查看全部 →{% else %}View all →{% endif %}
+              </a>
+            </div>
+
+            <!-- Featured Paper -->
+            <article class="hx-paper-row">
+              <a class="hx-paper-row__thumb" href="https://doi.org/10.3390/rs18111696" target="_blank" rel="noopener">
+                <img src="{{ '/images/RSFlow.webp' | relative_url }}" alt="LiDAR-Guided Semantic 3D Gaussian Splatting" loading="lazy">
+              </a>
+              <div class="hx-paper-row__body">
+                <div class="hx-paper-row__meta">
+                  <span class="hx-pill">JCR Q1 · IF 4.3</span>
+                  <span class="hx-date-sm"><em>Remote Sensing</em>, 2026</span>
+                </div>
+                <h4>
+                  <a href="https://doi.org/10.3390/rs18111696" target="_blank" rel="noopener">
+                    LiDAR-Guided Semantic 3D Gaussian Splatting for Forest Digital Twins
+                  </a>
+                </h4>
+                <p class="hx-paper-row__authors">
+                  <strong>Zixiang Zhou</strong>, Yongkang Chen*, et al.
+                </p>
+                <p class="hx-paper-row__desc">
+                  {% if is_zh %}
+                  LiDAR 几何先验引导的语义 3DGS 森林数字孪生重建框架，胸径测量 R² = 0.848。
+                  {% else %}
+                  LiDAR-geometry-prior-guided semantic 3DGS framework for forest digital twins (DBH R² = 0.848).
+                  {% endif %}
+                </p>
+              </div>
+            </article>
+
+            <!-- Compact Selected Projects -->
+            <div class="hx-mini-projects">
+              <a class="hx-mini-proj" href="{% if is_zh %}{{ '/zh/research/' | relative_url }}{% else %}{{ '/en/research/' | relative_url }}{% endif %}" target="_self">
+                <div class="hx-mini-proj__thumb">
+                  <img src="{{ '/images/linktool.webp' | relative_url }}" alt="LinkTool" loading="lazy">
+                </div>
+                <div class="hx-mini-proj__body">
+                  <span class="hx-mini-proj__tag">{% if is_zh %}LLM4GIS · 国家级大创{% else %}LLM4GIS · National Project{% endif %}</span>
+                  <h5>{% if is_zh %}LinkTool：大模型与 MCP 驱动的多智能体 GIS 插件{% else %}LinkTool: LLM &amp; MCP Multi-Agent GIS Plugin{% endif %}</h5>
+                </div>
+              </a>
+
+              <a class="hx-mini-proj" href="{% if is_zh %}{{ '/zh/research/' | relative_url }}{% else %}{{ '/en/research/' | relative_url }}{% endif %}" target="_self">
+                <div class="hx-mini-proj__thumb">
+                  <img src="{{ '/images/cloud-gis.webp' | relative_url }}" alt="MountainVoyage" loading="lazy">
+                </div>
+                <div class="hx-mini-proj__body">
+                  <span class="hx-mini-proj__tag">{% if is_zh %}WebGIS · Vue3 + CesiumJS{% else %}WebGIS · Vue3 + CesiumJS{% endif %}</span>
+                  <h5>{% if is_zh %}山川云途：云 GIS 野外实习教学系统{% else %}MountainVoyage: Cloud-GIS Teaching System{% endif %}</h5>
+                </div>
+              </a>
+            </div>
+          </section>
+
+          <!-- 2. News / 新闻 (Fixed-height scrollable single-line list) -->
+          <section class="hx-bento hx-bento--pad hx-news-card">
+            <div class="hx-card-head">
+              <div>
+                <span class="hx-card-sub">{% if is_zh %}近期动态{% else %}UPDATES{% endif %}</span>
+                <h3>{% if is_zh %}新闻{% else %}News{% endif %}</h3>
+              </div>
+              <a class="hx-card-more" href="{% if is_zh %}{{ '/zh/about/' | relative_url }}{% else %}{{ '/en/about/' | relative_url }}{% endif %}" target="_self">→</a>
+            </div>
+
+            <div class="hx-news-scroll">
+              <ul class="hx-notes-list">
+                {% if is_zh %}
+                <li><span class="hx-news-date">2026.12</span><p>获国家励志奖学金</p></li>
+                <li><span class="hx-news-date">2026.11</span><p>加入中地集团开展自然资源与国土空间课题研究实习</p></li>
+                <li><span class="hx-news-date">2026.09</span><p>成功保研至重庆大学自动化学院（嘉陵江实验室）🎉</p></li>
+                <li><span class="hx-news-date">2026.05</span><p>论文 <a href="https://doi.org/10.3390/rs18111696" target="_blank" rel="noopener">LiDAR-Guided Semantic 3D Gaussian Splatting for Forest Digital Twins.</a></p></li>
+                <li><span class="hx-news-date">2026.05</span><p>获广东省大学生计算机设计大赛省级三等奖（排名 6）</p></li>
+                <li><span class="hx-news-date">2026.04</span><p>获华南农业大学“优秀共青团员”荣誉称号</p></li>
+                <li><span class="hx-news-date">2025.12</span><p>获国家励志奖学金</p></li>
+                <li><span class="hx-news-date">2025.12</span><p>获金砖国家技能发展与技术创新大赛国二（排名 1）</p></li>
+                <li><span class="hx-news-date">2025.12</span><p>获华南农业大学校级二等奖学金</p></li>
+                <li><span class="hx-news-date">2025.09</span><p>获广东省大学生数学建模竞赛省级二等奖（排名 1）</p></li>
+                <li><span class="hx-news-date">2025.05</span><p>获美国大学生数学建模竞赛 Honorable Mention（排名 1）</p></li>
+                <li><span class="hx-news-date">2024.12</span><p>获华南农业大学校级三等奖学金</p></li>
+                <li><span class="hx-news-date">2024.09</span><p>获易智瑞杯中国大学生 GIS 软件开发竞赛国一（排名 1）</p></li>
+                {% else %}
+                <li><span class="hx-news-date">2026.12</span><p>Awarded National Encouragement Scholarship</p></li>
+                <li><span class="hx-news-date">2026.11</span><p>Joined Zhongdi Group as a Research Intern in Guangzhou</p></li>
+                <li><span class="hx-news-date">2026.09</span><p>Admitted to Chongqing University (Jialing River Lab) 🎉</p></li>
+                <li><span class="hx-news-date">2026.05</span><p>Paper <a href="https://doi.org/10.3390/rs18111696" target="_blank" rel="noopener">LiDAR-Guided Semantic 3D Gaussian Splatting for Forest Digital Twins.</a></p></li>
+                <li><span class="hx-news-date">2026.05</span><p>Provincial 3rd Prize, Guangdong Computer Design Contest</p></li>
+                <li><span class="hx-news-date">2026.04</span><p>Awarded SCAU "Outstanding League Member"</p></li>
+                <li><span class="hx-news-date">2025.12</span><p>Awarded National Encouragement Scholarship</p></li>
+                <li><span class="hx-news-date">2025.12</span><p>National 2nd Prize (Rank 1), BRICS Skills Competition</p></li>
+                <li><span class="hx-news-date">2025.12</span><p>Awarded SCAU Second-Class Scholarship</p></li>
+                <li><span class="hx-news-date">2025.09</span><p>Provincial 2nd Prize (Rank 1), Guangdong MCM</p></li>
+                <li><span class="hx-news-date">2025.05</span><p>Honorable Mention (Rank 1), COMAP MCM/ICM</p></li>
+                <li><span class="hx-news-date">2024.12</span><p>Awarded SCAU Third-Class Scholarship</p></li>
+                <li><span class="hx-news-date">2024.09</span><p>National 1st Prize (Rank 1), Esri Cup GIS Competition</p></li>
+                {% endif %}
+              </ul>
+            </div>
+          </section>
+
+          <!-- 3. Latest Blog Posts / 随笔 -->
+          {% if posts.size > 0 %}
+          <section class="hx-bento hx-bento--pad">
+            <div class="hx-card-head">
+              <div>
+                <span class="hx-card-sub">{% if is_zh %}最新发布{% else %}WRITING{% endif %}</span>
+                <h3>{% if is_zh %}最新随笔{% else %}Latest Posts{% endif %}</h3>
+              </div>
+              <a class="hx-card-more" href="{% if is_zh %}{{ '/zh/articles/' | relative_url }}{% else %}{{ '/en/articles/' | relative_url }}{% endif %}" target="_self">
+                {% if is_zh %}查看全部 →{% else %}View all →{% endif %}
+              </a>
+            </div>
+
+            <div class="hx-posts-list">
+              {% for post in posts limit: 4 %}
+              <a class="hx-post-item" href="{{ post.url | relative_url }}" target="_self">
+                {% if post.image %}
+                <div class="hx-post-item__thumb">
+                  <img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy">
+                </div>
+                {% endif %}
+                <div class="hx-post-item__body">
+                  <div class="hx-post-item__meta">
+                    {% if post.tags.size > 0 %}<span class="hx-tag">{{ post.tags | first }}</span>{% endif %}
+                    <time>{{ post.date | date: "%Y.%m.%d" }}</time>
+                  </div>
+                  <h4>{{ post.title }}</h4>
+                  {% assign desc = post.excerpt | strip_html | strip_newlines %}
+                  {% if desc != '' %}<p>{{ desc | truncate: 84 }}</p>{% endif %}
+                </div>
+              </a>
+              {% endfor %}
+            </div>
+          </section>
+          {% endif %}
+
+        </main>
+
+        <!-- ================= RIGHT COLUMN: Now (Time/Location/Weather) + Gallery ================= -->
+        <aside class="hx-col hx-col--right">
+
+          <!-- 1. "此刻" Card: Location + Live Time + Weather -->
+          <section class="hx-bento hx-now" data-hx-now data-lat="23.1291" data-lon="113.2644">
+            <div class="hx-now__top">
+              <span class="hx-now__label">{% if is_zh %}此刻{% else %}NOW{% endif %}</span>
+              <span class="hx-now__loc">
+                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                {% if is_zh %}中国 · 广州{% else %}Guangzhou, CN{% endif %}
+              </span>
+            </div>
+            <div class="hx-now__mid">
+              <div class="hx-now__time" data-now-time>--:--</div>
+              <div class="hx-now__weather">
+                <span class="hx-now__temp" data-now-temp>--°</span>
+                <span class="hx-now__wdesc" data-now-desc>{% if is_zh %}获取天气中{% else %}Loading{% endif %}</span>
+              </div>
+            </div>
+            <div class="hx-now__foot">
+              <span data-now-date>----.--.--</span>
+              <span data-now-extra></span>
+            </div>
+          </section>
+
+          <!-- 2. Latest Gallery / 最新影像 -->
+          {% if albums.size > 0 %}
+          <section class="hx-bento hx-bento--pad hx-gallery">
+            <div class="hx-card-head">
+              <div>
+                <span class="hx-card-sub">{% if is_zh %}最近拍摄{% else %}MOMENTS{% endif %}</span>
+                <h3>{% if is_zh %}最新影像{% else %}Latest Gallery{% endif %}</h3>
+              </div>
+              <a class="hx-card-more" href="{% if is_zh %}{{ '/zh/album/' | relative_url }}{% else %}{{ '/en/album/' | relative_url }}{% endif %}" target="_self">
+                {% if is_zh %}查看全部 →{% else %}View all →{% endif %}
+              </a>
+            </div>
+
+            <div class="hx-gallery__list">
+              {% for alb in albums limit: 3 %}
+              <a class="hx-gal-card"
+                 href="{% if is_zh %}{{ '/zh/album/region/' | relative_url }}{% else %}{{ '/en/album/region/' | relative_url }}{% endif %}?province={{ alb.province | uri_escape }}"
+                 target="_self">
+                <div class="hx-gal-card__img">
+                  <img src="{{ alb.cover | relative_url }}" alt="{% if is_zh %}{{ alb.title }}{% else %}{{ alb.title_en | default: alb.title }}{% endif %}" loading="lazy">
+                </div>
+                <div class="hx-gal-card__meta">
+                  <span class="hx-gal-card__date">{{ alb.date }}</span>
+                  <h4>{% if is_zh %}{{ alb.city | default: alb.province }} · {{ alb.title }}{% else %}{{ alb.province_en | default: alb.province }} · {{ alb.title_en | default: alb.title }}{% endif %}</h4>
+                  <p>{% if is_zh %}{{ alb.description }}{% else %}{{ alb.description_en | default: alb.description }}{% endif %}</p>
+                  <span class="hx-gal-card__count">
+                    {% if is_zh %}{{ alb.photos.size }} 张照片{% else %}{{ alb.photos.size }} {% if alb.photos.size == 1 %}photo{% else %}photos{% endif %}{% endif %}
+                  </span>
+                </div>
+              </a>
+              {% endfor %}
             </div>
           </section>
           {% endif %}

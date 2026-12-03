@@ -117,7 +117,7 @@ $ed-radius-sm:    6px;
 }
 
 .ed-timeline__degree {
-  font-size: .78rem;
+  font-size: calc(.78rem - 2px);
   color: $ed-muted;
   line-height: 1.45;
 }
