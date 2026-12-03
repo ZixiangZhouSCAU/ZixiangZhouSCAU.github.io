@@ -98,31 +98,23 @@ author_profile: false
       <h2>实习经历</h2>
     </div>
 
-    <div class="ed-stack">
-      <article class="ed-pub-card ed-pub-card--text-only">
-        <div class="ed-pub-card__body">
-          <div class="ed-meta-row">
-            <span class="ed-pill">科研实习</span>
-            <span class="ed-meta-text">广东广州 · 2026.11 – 至今</span>
-          </div>
-          <h3 class="ed-pub-card__title">中地集团 · 科研实习生</h3>
-          <p class="ed-pub-card__abs">协助自然资源、国土空间相关课题研究，开展 GIS 与遥感空间数据处理、图件制作、文献调研；参与科研报告、项目申报及成果材料撰写整理，配合开展项目调研、数据质控与成果汇报，做好科研资料归档，支撑课题落地与技术成果转化。</p>
-        </div>
-      </article>
+    <div class="pub-card">
+      <div class="pub-card-body">
+        <h3 class="pub-card-title">中地集团 · 科研实习生</h3>
+        <p class="pub-card-meta"><span class="pub-card-venue">广东广州 · 2026.11 – 至今</span></p>
+        <p class="pub-card-abs">协助自然资源、国土空间相关课题研究，开展 GIS 与遥感空间数据处理、图件制作、文献调研；参与科研报告、项目申报及成果材料撰写整理，配合开展项目调研、数据质控与成果汇报，做好科研资料归档，支撑课题落地与技术成果转化。</p>
+      </div>
+    </div>
 
-      <article class="ed-pub-card">
-        <div class="ed-pub-card__media">
-          <img src="{{ '/images/ldy.png' | relative_url }}" alt="广东省林业调查规划院" loading="lazy">
-        </div>
-        <div class="ed-pub-card__body">
-          <div class="ed-meta-row">
-            <span class="ed-pill">GIS 工程实习</span>
-            <span class="ed-meta-text">广东广州 · 2025.06 – 2025.08</span>
-          </div>
-          <h3 class="ed-pub-card__title">广东省林业调查规划院 · GIS 工程师（实习）</h3>
-          <p class="ed-pub-card__abs">作为核心开发成员参与省级林草湿荒资产清查重点项目，以第三次全国国土调查数据为本底，支撑全省 124 个县域的自然资源资产清查业务落地。使用 C# 完成业务管理系统前端交互模块、GIS 空间分析工具与资产价值核算模块的设计与开发，将单县域数据处理周期从 3–5 天压缩至 24 小时以内。</p>
-        </div>
-      </article>
+    <div class="pub-card">
+      <div class="pub-card-media pub-card-media--wide">
+        <img src="{{ '/images/ldy.png' | relative_url }}" alt="广东省林业调查规划院" loading="lazy">
+      </div>
+      <div class="pub-card-body">
+        <h3 class="pub-card-title">广东省林业调查规划院 · GIS 工程师（实习）</h3>
+        <p class="pub-card-meta"><span class="pub-card-venue">广东广州 · 2025.06 – 2025.08</span></p>
+        <p class="pub-card-abs">作为核心开发成员参与省级林草湿荒资产清查重点项目，以第三次全国国土调查数据为本底，支撑全省 124 个县域的自然资源资产清查业务落地。使用 C# 完成业务管理系统前端交互模块、GIS 空间分析工具与资产价值核算模块的设计与开发，将单县域数据处理周期从 3–5 天压缩至 24 小时以内。</p>
+      </div>
     </div>
   </section>
 </div>

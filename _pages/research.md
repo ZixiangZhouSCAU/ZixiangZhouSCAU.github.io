@@ -100,31 +100,23 @@ redirect_from:
       <h2>Internships</h2>
     </div>
 
-    <div class="ed-stack">
-      <article class="ed-pub-card ed-pub-card--text-only">
-        <div class="ed-pub-card__body">
-          <div class="ed-meta-row">
-            <span class="ed-pill">Research Intern</span>
-            <span class="ed-meta-text">Guangzhou, Guangdong · 2026.11 – Present</span>
-          </div>
-          <h3 class="ed-pub-card__title">Zhongdi Group · Research Intern</h3>
-          <p class="ed-pub-card__abs">Assisting research projects on natural resources and territorial spatial planning, conducting GIS and remote sensing data processing, cartography, and literature reviews; contributing to research reports, project proposals, field surveys, data quality control, and technical deliverables.</p>
-        </div>
-      </article>
+    <div class="pub-card">
+      <div class="pub-card-body">
+        <h3 class="pub-card-title">Zhongdi Group · Research Intern</h3>
+        <p class="pub-card-meta"><span class="pub-card-venue">Guangzhou, Guangdong · 2026.11 – Present</span></p>
+        <p class="pub-card-abs">Assisting research projects on natural resources and territorial spatial planning, conducting GIS and remote sensing data processing, cartography, and literature reviews; contributing to research reports, project proposals, field surveys, data quality control, and technical deliverables.</p>
+      </div>
+    </div>
 
-      <article class="ed-pub-card">
-        <div class="ed-pub-card__media">
-          <img src="{{ '/images/ldy.png' | relative_url }}" alt="Guangdong Forestry Survey and Planning Institute" loading="lazy">
-        </div>
-        <div class="ed-pub-card__body">
-          <div class="ed-meta-row">
-            <span class="ed-pill">GIS Engineering Intern</span>
-            <span class="ed-meta-text">Guangzhou, Guangdong · 2025.06 – 2025.08</span>
-          </div>
-          <h3 class="ed-pub-card__title">Guangdong Forestry Survey and Planning Institute · GIS Engineer (Intern)</h3>
-          <p class="ed-pub-card__abs">As a core developer on a provincial natural-resource asset inventory project, supported forest, grassland, wetland, and wasteland asset accounting across 124 counties based on the Third National Land Survey. Built UI modules, GIS spatial analysis tools, and valuation modules in C#, reducing per-county processing from 3–5 days to under 24 hours.</p>
-        </div>
-      </article>
+    <div class="pub-card">
+      <div class="pub-card-media pub-card-media--wide">
+        <img src="{{ '/images/ldy.png' | relative_url }}" alt="Guangdong Forestry Survey and Planning Institute" loading="lazy">
+      </div>
+      <div class="pub-card-body">
+        <h3 class="pub-card-title">Guangdong Forestry Survey and Planning Institute · GIS Engineer (Intern)</h3>
+        <p class="pub-card-meta"><span class="pub-card-venue">Guangzhou, Guangdong · 2025.06 – 2025.08</span></p>
+        <p class="pub-card-abs">As a core developer on a provincial natural-resource asset inventory project, supported forest, grassland, wetland, and wasteland asset accounting across 124 counties based on the Third National Land Survey. Built UI modules, GIS spatial analysis tools, and valuation modules in C#, reducing per-county processing from 3–5 days to under 24 hours.</p>
+      </div>
     </div>
   </section>
 </div>
