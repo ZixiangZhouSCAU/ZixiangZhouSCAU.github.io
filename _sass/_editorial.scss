@@ -140,9 +140,9 @@ $ed-radius-sm:    6px;
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
-  padding-bottom: 22px;
-  margin-bottom: 32px;
-  border-bottom: 1px solid $ed-line;
+  padding-bottom: 10px;
+  margin-bottom: 24px;
+  border-bottom: 0 !important;
 
   h1 {
     margin: 0 0 8px !important;
@@ -151,6 +151,7 @@ $ed-radius-sm:    6px;
     font-weight: 700;
     letter-spacing: -.02em;
     color: $ed-ink;
+    border-bottom: 0 !important;
 
     &::before,
     &::after {
@@ -203,16 +204,18 @@ $ed-radius-sm:    6px;
 }
 
 .ed-sec-head {
-  padding-bottom: 10px;
-  margin-bottom: 20px;
-  border-bottom: 1px solid $ed-line;
+  padding-bottom: 0;
+  margin-bottom: 16px;
+  border-bottom: 0 !important;
 
   h2 {
     margin: 0;
+    padding-bottom: 0 !important;
     font-size: 1.24rem;
     font-weight: 700;
     color: $ed-ink;
     letter-spacing: -.01em;
+    border-bottom: 0 !important;
   }
 }
 
@@ -457,9 +460,9 @@ body.ed-blog-page {
 }
 
 .ed-article-header {
-  padding-bottom: 24px;
-  margin-bottom: 28px;
-  border-bottom: 1px solid $ed-line;
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+  border-bottom: 0 !important;
 
   h1 {
     margin: 6px 0 12px;
@@ -468,6 +471,7 @@ body.ed-blog-page {
     line-height: 1.32;
     letter-spacing: -.015em;
     color: $ed-ink;
+    border-bottom: 0 !important;
   }
 }
 
@@ -480,9 +484,9 @@ body.ed-blog-page {
 .ed-article-excerpt {
   margin: 14px 0 0;
   padding: 12px 16px;
-  border-left: 3px solid $ed-accent;
+  border: 0;
   background: $ed-bg;
-  border-radius: 0 $ed-radius-sm $ed-radius-sm 0;
+  border-radius: $ed-radius-sm;
   font-size: .92rem;
   line-height: 1.7;
   color: $ed-body;
@@ -498,8 +502,8 @@ body.ed-blog-page {
     font-size: 1.32rem;
     font-weight: 700;
     color: $ed-ink;
-    padding-bottom: .35rem;
-    border-bottom: 1px solid $ed-line;
+    padding-bottom: 0;
+    border-bottom: 0 !important;
   }
 
   h3 {
@@ -686,12 +690,12 @@ button:focus:not(:focus-visible) {
 }
 
 #main .page__content .flat-section > h1 {
-  margin: 0 0 18px !important;
-  padding: 0 0 12px !important;
+  margin: 0 0 16px !important;
+  padding: 0 !important;
   font-size: 1.32rem;
   font-weight: 700;
   color: $ed-ink;
-  border-bottom: 1px solid $ed-line;
+  border-bottom: 0 !important;
 
   &::before,
   &::after {
