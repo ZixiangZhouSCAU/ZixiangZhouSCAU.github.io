@@ -22,27 +22,4 @@
   {% endif %}
   <div class="profile-motto">Seek truth from facts.</div>
 
-  <div class="profile-social">
-    {% if author.email %}
-    <a href="mailto:{{ author.email }}" aria-label="Email">
-      <i class="fas fa-envelope" aria-hidden="true"></i><span>Email</span>
-    </a>
-    {% endif %}
-    {% if author.github %}
-    <a href="https://github.com/{{ author.github }}" aria-label="GitHub" target="_blank" rel="noopener">
-      <i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span>
-    </a>
-    {% endif %}
-    {% if author.orcid %}
-    <a href="{{ author.orcid }}" aria-label="ORCID" target="_blank" rel="noopener">
-      <i class="ai ai-orcid" aria-hidden="true"></i><span>ORCID</span>
-    </a>
-    {% endif %}
-{% assign cv_href = "/en/cv/" %}
-{% if is_zh %}{% assign cv_href = "/zh/cv/" %}{% endif %}
-    <a href="{{ cv_href | relative_url }}" aria-label="{% if is_zh %}简历{% else %}CV{% endif %}">
-      <i class="fas fa-file-alt" aria-hidden="true"></i><span>{% if is_zh %}简历{% else %}CV{% endif %}</span>
-    </a>
-  </div>
-
 </div>

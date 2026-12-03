@@ -645,6 +645,10 @@ body.ed-blog-page {
   border: 1px solid $ed-line;
   border-radius: $ed-radius;
   padding: 20px;
+
+  .profile-motto {
+    margin-bottom: 4px;
+  }
 }
 
 #main .sidebar .profile-social {
