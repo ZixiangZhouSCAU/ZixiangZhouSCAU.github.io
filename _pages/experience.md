@@ -10,6 +10,9 @@ redirect_from:
   <h1>Experience</h1>
 
   <div class="pub-card">
+    <div class="pub-card-media pub-card-media--wide">
+      <img src="/images/zhongdi.png" alt="Zhongdi Group" loading="lazy" style="mix-blend-mode: multiply;">
+    </div>
     <div class="pub-card-body">
       <h3 class="pub-card-title">Zhongdi Group · Research Intern</h3>
       <p class="pub-card-meta"><span class="pub-card-venue">Guangzhou, Guangdong · 2026.11 – Present</span></p>
