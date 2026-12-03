@@ -264,6 +264,10 @@ $ed-radius-sm:    6px;
   &:hover {
     border-color: #cbd5cf;
   }
+
+  &.ed-pub-card--text-only {
+    grid-template-columns: 1fr;
+  }
 }
 
 .ed-pub-card__media {
