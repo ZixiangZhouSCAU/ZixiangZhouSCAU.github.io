@@ -99,6 +99,7 @@ author_profile: false
     </div>
 
     <div class="pub-card">
+      <div class="pub-card-media pub-card-media--wide" aria-hidden="true"></div>
       <div class="pub-card-body">
         <h3 class="pub-card-title">中地集团 · 科研实习生</h3>
         <p class="pub-card-meta"><span class="pub-card-venue">广东广州 · 2026.11 – 至今</span></p>
