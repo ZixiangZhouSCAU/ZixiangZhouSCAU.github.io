@@ -655,12 +655,11 @@ body.ed-blog-page {
   margin-bottom: 14px;
 
   img {
-    width: 80%;
-    max-width: 80%;
+    width: 84%;
+    max-width: 84%;
+    height: auto;
     margin: 0 auto;
-    aspect-ratio: 5 / 6;
-    object-fit: cover;
-    object-position: center bottom;
+    display: block;
     border-radius: 8px;
     border: 1px solid $ed-line;
     box-shadow: none;
