@@ -9,43 +9,86 @@
   align-items: center;
 }
 
-.theme-toggle {
-  display: inline-flex;
+.greedy-nav button.theme-toggle,
+button.theme-toggle {
+  position: static !important;
+  right: auto !important;
+  top: auto !important;
+  height: auto !important;
+  display: inline-flex !important;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  margin-left: 4px;
-  border: 1px solid #d8dfd8;
-  border-radius: 999px;
-  background: transparent;
-  color: #1f4e5f;
+  gap: 5px;
+  padding: 0.22rem 0.72rem !important;
+  margin: 0 0 0 6px !important;
+  border: 1.5px solid #1f4e5f !important;
+  border-radius: 999px !important;
+  background: #eaf1f2 !important;
+  color: #1f4e5f !important;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 
   &:hover {
-    background: #eaf1f2;
-    border-color: #1f4e5f;
+    background: #1f4e5f !important;
+    border-color: #1f4e5f !important;
+    color: #ffffff !important;
     transform: translateY(-1px);
   }
 }
 
-.theme-toggle__icon {
-  font-size: 0.85rem;
-  line-height: 1;
+.theme-toggle__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  i {
+    font-size: 0.82rem;
+    line-height: 1;
+  }
 }
 
-.theme-toggle__icon--sun {
+.theme-toggle__state--dark {
   display: none;
 }
 
-html[data-theme="dark"] .theme-toggle__icon--moon {
+html[data-theme="dark"] .theme-toggle__state--light {
   display: none;
 }
 
-html[data-theme="dark"] .theme-toggle__icon--sun {
-  display: inline-block;
+html[data-theme="dark"] .theme-toggle__state--dark {
+  display: inline-flex;
+}
+
+/* Home frosted-glass hero masthead (light overlay over dark forest banner) */
+.home-dash .masthead:not(.is-solid) .greedy-nav button.theme-toggle {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.48) !important;
+  color: #ffffff !important;
+  padding: 4px 12px !important;
+  margin: 0 2px 0 4px !important;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.28) !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+  }
+}
+
+/* Home scrolled solid masthead */
+.home-dash .masthead.is-solid .greedy-nav button.theme-toggle {
+  background: #eaf1f2 !important;
+  border: 1.5px solid #1f4e5f !important;
+  color: #1f4e5f !important;
+  padding: 4px 12px !important;
+
+  &:hover {
+    background: #1f4e5f !important;
+    color: #ffffff !important;
+  }
 }
 
 /* ---------- Footer Quick Links ---------- */
@@ -532,15 +575,23 @@ html[data-theme="dark"] {
     }
   }
 
-  .theme-toggle {
-    border-color: #2c3945;
-    color: #f0c674;
-    background: #171f27;
+  .greedy-nav button.theme-toggle,
+  button.theme-toggle,
+  .home-dash .masthead.is-solid .greedy-nav button.theme-toggle {
+    border-color: #f0c674 !important;
+    color: #f0c674 !important;
+    background: #1a242e !important;
 
     &:hover {
-      background: #1f2a35;
-      border-color: #f0c674;
+      background: #f0c674 !important;
+      border-color: #f0c674 !important;
+      color: #0f1419 !important;
     }
+  }
+
+  .home-dash .masthead.is-solid {
+    background: rgba(15, 20, 25, 0.92) !important;
+    border-bottom-color: #25303b !important;
   }
 
   /* Surfaces & Cards across Home, Blog, Default Pages */
