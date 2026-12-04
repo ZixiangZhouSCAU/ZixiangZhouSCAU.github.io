@@ -1,10 +1,10 @@
 ---
 permalink: /zh/longmenxia/
 title: "《龙门下》"
-author_profile: true
+layout: book
+longmenxia_index: true
+author_profile: false
 lang: zh
 redirect_from:
   - /longmenxia/
 ---
-
-{% include longmenxia-cover.html %}

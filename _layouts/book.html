@@ -21,6 +21,16 @@ layout: compress
       {% endfor %}
     {% endfor %}
 
+    {% assign active_chapter = page %}
+    {% assign active_url = page.url %}
+    {% if page.longmenxia_index %}
+      {% assign first_doc = site.longmenxia | where: "slug", "00-preface" | first %}
+      {% if first_doc %}
+        {% assign active_chapter = first_doc %}
+        {% assign active_url = first_doc.url %}
+      {% endif %}
+    {% endif %}
+
     {% assign prev_ch = nil %}
     {% assign next_ch = nil %}
     {% assign found_current = false %}
@@ -29,14 +39,19 @@ layout: compress
       {% if found_current and next_ch == nil %}
         {% assign next_ch = ch %}
       {% endif %}
-      {% if page.url == ch_url %}
+      {% if active_url == ch_url %}
         {% assign found_current = true %}
       {% elsif found_current == false %}
         {% assign prev_ch = ch %}
       {% endif %}
     {% endfor %}
 
-    {% assign plain_text = content | strip_html | strip_newlines %}
+    {% if page.longmenxia_index and active_chapter %}
+      {% assign rendered_content = active_chapter.content | markdownify %}
+    {% else %}
+      {% assign rendered_content = content %}
+    {% endif %}
+    {% assign plain_text = rendered_content | strip_html | strip_newlines %}
     {% assign char_count = plain_text | size %}
     {% assign read_minutes = char_count | divided_by: 350 %}
     {% if read_minutes < 1 %}{% assign read_minutes = 1 %}{% endif %}
@@ -63,7 +78,7 @@ layout: compress
                 {% for ch in part.chapters %}
                 {% assign ch_url = "/longmenxia/" | append: ch.slug | append: "/" %}
                 {% assign is_curr = false %}
-                {% if page.url == ch_url %}{% assign is_curr = true %}{% endif %}
+                {% if active_url == ch_url %}{% assign is_curr = true %}{% endif %}
                 <li class="{% if is_curr %}is-active{% endif %}">
                   <a href="{{ ch_url | relative_url }}" target="_self">
                     <span class="lmx-ch-name">{{ ch.title }}</span>
@@ -89,23 +104,23 @@ layout: compress
       <div class="lmx-main">
         <article class="lmx-content" itemscope itemtype="http://schema.org/CreativeWork">
           <header class="lmx-doc-header">
-            <h1 itemprop="headline">{{ page.title }}</h1>
+            <h1 itemprop="headline">{{ active_chapter.title }}</h1>
             <div class="lmx-doc-meta">
-              {% if page.part_label %}
-              <span class="lmx-meta-tag">{{ page.part_label }}</span>
+              {% if active_chapter.part_label %}
+              <span class="lmx-meta-tag">{{ active_chapter.part_label }}</span>
               {% endif %}
-              {% if page.status == "wip" %}
+              {% if active_chapter.status == "wip" %}
               <span class="lmx-status lmx-status--wip">持续更新中</span>
-              {% elsif page.status == "open" %}
+              {% elsif active_chapter.status == "open" %}
               <span class="lmx-status lmx-status--open">征稿共建中</span>
               {% endif %}
-              <span class="lmx-meta-item"><i class="fas fa-user-edit" aria-hidden="true"></i> {{ page.author | default: "周子翔" }}</span>
+              <span class="lmx-meta-item"><i class="fas fa-user-edit" aria-hidden="true"></i> {{ active_chapter.author | default: "周子翔" }}</span>
               <span class="lmx-meta-item"><i class="fas fa-clock" aria-hidden="true"></i> 约 {{ read_minutes }} 分钟 · {{ char_count }} 字</span>
             </div>
           </header>
 
           <section class="lmx-body ed-article-body" itemprop="text">
-            {{ content }}
+            {{ rendered_content }}
           </section>
 
           <!-- Co-creation Callout -->
@@ -121,10 +136,7 @@ layout: compress
               <span class="lmx-pager__title">{{ prev_ch.title }}</span>
             </a>
             {% else %}
-            <a class="lmx-pager__card lmx-pager__card--prev" href="{{ '/zh/longmenxia/' | relative_url }}" target="_self">
-              <span class="lmx-pager__dir"><i class="fas fa-arrow-left" aria-hidden="true"></i> 返回封面</span>
-              <span class="lmx-pager__title">《龙门下》手册总览</span>
-            </a>
+            <div></div>
             {% endif %}
 
             {% if next_ch %}
