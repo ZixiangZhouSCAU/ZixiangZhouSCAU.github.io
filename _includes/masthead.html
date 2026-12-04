@@ -62,7 +62,7 @@
           {% endfor %}
           <li class="masthead__menu-item"><a class="lang-toggle" href="{{ toggle_url | relative_url }}" target="_self">{{ toggle_label }}</a></li>
           <li class="masthead__menu-item masthead__theme-item">
-            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="{% if is_zh %}切换深浅色模式{% else %}Toggle dark mode{% endif %}" title="{% if is_zh %}切换深浅色模式{% else %}Toggle dark mode{% endif %}">
+            <a href="#toggle-theme" role="button" class="theme-toggle" id="theme-toggle" target="_self" aria-label="{% if is_zh %}切换深浅色模式{% else %}Toggle dark mode{% endif %}" title="{% if is_zh %}切换深浅色模式{% else %}Toggle dark mode{% endif %}">
               <span class="theme-toggle__state theme-toggle__state--light">
                 <i class="fas fa-moon" aria-hidden="true"></i>
                 <span>{% if is_zh %}深色{% else %}Dark{% endif %}</span>
@@ -71,7 +71,7 @@
                 <i class="fas fa-sun" aria-hidden="true"></i>
                 <span>{% if is_zh %}浅色{% else %}Light{% endif %}</span>
               </span>
-            </button>
+            </a>
           </li>
         </ul>
         <ul class="hidden-links hidden"></ul>

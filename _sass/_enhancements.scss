@@ -9,17 +9,13 @@
   align-items: center;
 }
 
-.greedy-nav button.theme-toggle,
-button.theme-toggle {
-  position: static !important;
-  right: auto !important;
-  top: auto !important;
-  height: auto !important;
+.greedy-nav a.theme-toggle,
+a.theme-toggle {
   display: inline-flex !important;
   align-items: center;
   justify-content: center;
   gap: 5px;
-  padding: 0.22rem 0.72rem !important;
+  padding: 0.2rem 0.72rem !important;
   margin: 0 0 0 6px !important;
   border: 1.5px solid #1f4e5f !important;
   border-radius: 999px !important;
@@ -29,8 +25,14 @@ button.theme-toggle {
   font-weight: 700;
   line-height: 1.4;
   white-space: nowrap;
+  text-decoration: none !important;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+
+  &::before,
+  &::after {
+    display: none !important;
+  }
 
   &:hover {
     background: #1f4e5f !important;
@@ -64,7 +66,7 @@ html[data-theme="dark"] .theme-toggle__state--dark {
 }
 
 /* Home frosted-glass hero masthead (light overlay over dark forest banner) */
-.home-dash .masthead:not(.is-solid) .greedy-nav button.theme-toggle {
+.home-dash .masthead:not(.is-solid) .greedy-nav a.theme-toggle {
   background: rgba(255, 255, 255, 0.16) !important;
   border: 1px solid rgba(255, 255, 255, 0.48) !important;
   color: #ffffff !important;
@@ -79,7 +81,7 @@ html[data-theme="dark"] .theme-toggle__state--dark {
 }
 
 /* Home scrolled solid masthead */
-.home-dash .masthead.is-solid .greedy-nav button.theme-toggle {
+.home-dash .masthead.is-solid .greedy-nav a.theme-toggle {
   background: #eaf1f2 !important;
   border: 1.5px solid #1f4e5f !important;
   color: #1f4e5f !important;
@@ -575,18 +577,24 @@ html[data-theme="dark"] {
     }
   }
 
-  .greedy-nav button.theme-toggle,
-  button.theme-toggle,
-  .home-dash .masthead.is-solid .greedy-nav button.theme-toggle {
+  .greedy-nav a.theme-toggle,
+  a.theme-toggle,
+  .home-dash .masthead:not(.is-solid) .greedy-nav a.theme-toggle,
+  .home-dash .masthead.is-solid .greedy-nav a.theme-toggle {
     border-color: #f0c674 !important;
     color: #f0c674 !important;
-    background: #1a242e !important;
+    background: rgba(26, 36, 46, 0.85) !important;
 
     &:hover {
       background: #f0c674 !important;
       border-color: #f0c674 !important;
       color: #0f1419 !important;
     }
+  }
+
+  .home-dash .masthead:not(.is-solid) .masthead__menu-item.is-active > a {
+    background: rgba(255, 255, 255, 0.92) !important;
+    color: #161b22 !important;
   }
 
   .home-dash .masthead.is-solid {

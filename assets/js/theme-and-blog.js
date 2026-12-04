@@ -52,9 +52,17 @@
     applyTheme(getTheme(), false);
 
     if (btn) {
-      btn.addEventListener("click", function () {
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
         var next = getTheme() === "dark" ? "light" : "dark";
         applyTheme(next, true);
+      });
+      btn.addEventListener("keydown", function (e) {
+        if (e.key === " " || e.key === "Spacebar") {
+          e.preventDefault();
+          var next = getTheme() === "dark" ? "light" : "dark";
+          applyTheme(next, true);
+        }
       });
     }
 
