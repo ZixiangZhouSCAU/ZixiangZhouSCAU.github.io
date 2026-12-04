@@ -12,6 +12,10 @@ main:
     title_zh: "博客"
     url: "/articles/"
 
+  - title: "Handbook"
+    title_zh: "龙门下"
+    url: "/longmenxia/"
+
   - title: "About"
     title_zh: "关于"
     url: "/about/"

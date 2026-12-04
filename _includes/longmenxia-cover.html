@@ -1,0 +1,61 @@
+{% assign book = site.data.longmenxia %}
+{% assign is_zh = true %}
+{% if page.lang == "en" %}{% assign is_zh = false %}{% endif %}
+
+<div class="lmx-cover">
+  <header class="lmx-cover-hero">
+    <span class="lmx-cover-kicker">
+      <i class="fas fa-book-open" aria-hidden="true"></i>
+      {% if is_zh %}开源手册 · {{ book.version }} · 更新于 {{ book.updated }}{% else %}Open Handbook · {{ book.version }} · Updated {{ book.updated }}{% endif %}
+    </span>
+    <h1>《{{ book.title }}》</h1>
+    <p class="lmx-cover-motto">“{{ book.motto }}”</p>
+    <p class="lmx-cover-lead">
+      {% if is_zh %}
+      <strong>{{ book.subtitle }}</strong>。由华南农业大学地理信息科学专业周子翔发起编写，起于 2026 年推免实战，不止于保研——致力于打造一本面向地信、测绘、遥感专业同学的<strong>全景职业规划与升学开源指南</strong>，欢迎不同去向的同窗持续共建、修订增补、薪火相传。
+      {% else %}
+      <strong>{{ book.subtitle_en }}</strong>. Initiated by Zixiang Zhou (GIS, South China Agricultural University), this living Chinese-language handbook covers industry paths, graduate admissions (recommendation, Gaokao-style postgraduate exams, overseas study), internships, research, and competitions for GIS, surveying, and remote sensing students.
+      {% endif %}
+    </p>
+    <div class="lmx-cover-actions">
+      <a class="lmx-btn-primary" href="{{ '/longmenxia/00-preface/' | relative_url }}" target="_self">
+        <i class="fas fa-play" aria-hidden="true"></i>
+        {% if is_zh %}从前言开始阅读{% else %}Start Reading (Chinese){% endif %}
+      </a>
+      <a class="lmx-btn-ghost" href="{{ '/longmenxia/13-contributing/' | relative_url }}" target="_self">
+        <i class="fas fa-users" aria-hidden="true"></i>
+        {% if is_zh %}参与共创 / 投稿{% else %}Contribute / Co-author{% endif %}
+      </a>
+    </div>
+  </header>
+
+  <section class="lmx-parts-grid" aria-label="全书分卷目录">
+    {% for part in book.parts %}
+    <div class="lmx-part-card">
+      <div>
+        <span class="lmx-part__label">{{ part.label }}</span>
+        <h2>{{ part.title }}</h2>
+      </div>
+      <p>{{ part.desc }}</p>
+      <ul>
+        {% for ch in part.chapters %}
+        <li>
+          <a href="{{ '/longmenxia/' | append: ch.slug | append: '/' | relative_url }}" target="_self">
+            <span>{{ ch.title }}</span>
+            {% if ch.status == "wip" %}
+            <span class="lmx-status lmx-status--wip">更新中</span>
+            {% elsif ch.status == "open" %}
+            <span class="lmx-status lmx-status--open">征稿</span>
+            {% endif %}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section class="lmx-callout">
+    <strong>关于版本与共创：</strong>《龙门下》采用 <strong>CC BY-NC-SA 4.0</strong> 开源协议免费向所有地信测绘同学开放。每一个章节底部都配有独立讨论区，如果你愿意补充某所院校的夏令营/预推免面经、考研/留学经验、企业实习或考公心得，欢迎查看 <a href="{{ '/longmenxia/13-contributing/' | relative_url }}" target="_self">附录 B：共创者名单与投稿指南</a>，你的名字将永久记录在共创者墙上。
+  </section>
+</div>

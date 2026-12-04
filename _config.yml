@@ -154,6 +154,14 @@ defaults:
     values:
       layout: article
       author_profile: false
+  # _longmenxia
+  - scope:
+      path: ""
+      type: longmenxia
+    values:
+      layout: book
+      author_profile: false
+      lang: zh
 
 
 # Collections
@@ -161,6 +169,9 @@ collections:
   articles:
     output: true
     permalink: /articles/:name/
+  longmenxia:
+    output: true
+    permalink: /longmenxia/:name/
 
 
 # Sass/SCSS

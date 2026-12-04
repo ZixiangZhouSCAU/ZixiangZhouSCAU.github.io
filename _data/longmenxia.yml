@@ -1,0 +1,93 @@
+# 《龙门下》全书目录与共创元数据
+version: "v0.1"
+updated: "2026.12"
+title: "龙门下"
+subtitle: "地信测绘职业规划与升学开源手册"
+subtitle_en: "An Open Handbook on Career Planning & Graduate Admissions for GIS, Surveying & Remote Sensing"
+motto: "亦余心之所善兮，虽九死其犹未悔。"
+
+contributors:
+  - name: "周子翔"
+    role: "发起人 · 主编（华南农业大学 2023 级 GIS → 重庆大学自动化学院）"
+
+parts:
+  - id: intro
+    label: "序言"
+    title: "前言与阅读指南"
+    desc: "为什么写《龙门下》、这本手册面向谁，以及如何使用与参与共创。"
+    chapters:
+      - slug: "00-preface"
+        title: "前言：龙门之下的景观"
+        status: "done"
+
+  - id: part-1
+    label: "卷一"
+    title: "认知与行业全景"
+    desc: "先看清地信测绘的五条毕业出路与真实岗位图谱，再决定要不要跃龙门。"
+    chapters:
+      - slug: "01-career-landscape"
+        title: "第一章 行业全景与毕业出路决策"
+        status: "done"
+      - slug: "02-motivation-and-risks"
+        title: "第二章 推免的动机、收益与代价"
+        status: "done"
+
+  - id: part-2
+    label: "卷二"
+    title: "升学之路：推免 · 考研 · 留学"
+    desc: "覆盖推免规则、学科代码与学专硕、选方向与套磁、择校、2026 实战见闻与心态；预留考研/留学共创位。"
+    chapters:
+      - slug: "03-baoyan-rules"
+        title: "第三章 推免规则与名额趋势解读"
+        status: "done"
+      - slug: "04-discipline-and-advisor"
+        title: "第四章 学科体系、选方向、选导师与套磁"
+        status: "done"
+      - slug: "05-school-selection"
+        title: "第五章 地测遥强校图谱与择校维度"
+        status: "wip"
+      - slug: "06-summer-camp-2026"
+        title: "第六章 2026 各院校夏令营见闻"
+        status: "wip"
+      - slug: "07-pre-admission-2026"
+        title: "第七章 2026 各院校预推免见闻与真题"
+        status: "wip"
+      - slug: "08-mindset"
+        title: "第八章 准备推免时的心态调适"
+        status: "done"
+      - slug: "09-kaoyan-and-abroad"
+        title: "第九章 考研与境外留学申请（征稿共建）"
+        status: "open"
+
+  - id: part-3
+    label: "卷三"
+    title: "就业、实习与体制内"
+    desc: "写给直接就业、寻找实习或准备考公/事业编的地信测绘同学。"
+    chapters:
+      - slug: "10-industry-and-civil-service"
+        title: "第十章 实习、企业求职与体制内指南"
+        status: "open"
+
+  - id: part-4
+    label: "卷四"
+    title: "本科四年能力修炼"
+    desc: "科研入门、学科竞赛得分攻略、核心技能树与转专业/跨学科突围。"
+    chapters:
+      - slug: "11-research-and-competitions"
+        title: "第十一章 科研、竞赛与本科四年路线图"
+        status: "wip"
+
+  - id: part-5
+    label: "卷五"
+    title: "活水数据库、共创与后记"
+    desc: "往届同学去向档案馆、开源共创指南，以及作者的八九百天心路历程。"
+    chapters:
+      - slug: "12-alumni-destinations"
+        title: "附录 A：地信专业往届去向表（脱敏版）"
+        status: "wip"
+      - slug: "13-contributing"
+        title: "附录 B：共创者名单与投稿指南"
+        status: "done"
+      - slug: "14-afterword"
+        title: "后记：亦余心之所善兮"
+        status: "done"

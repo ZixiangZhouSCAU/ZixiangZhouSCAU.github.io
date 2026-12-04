@@ -28,6 +28,9 @@
       {% if page.collection == "articles" %}
         {% if is_zh %}{% assign toggle_url = "/en/articles/" %}{% else %}{% assign toggle_url = "/zh/articles/" %}{% endif %}
       {% endif %}
+      {% if page.collection == "longmenxia" %}
+        {% if is_zh %}{% assign toggle_url = "/en/longmenxia/" %}{% else %}{% assign toggle_url = "/zh/longmenxia/" %}{% endif %}
+      {% endif %}
       {% if page.url contains "/cv" %}
         {% if is_zh %}{% assign toggle_url = "/en/cv/" %}{% else %}{% assign toggle_url = "/zh/cv/" %}{% endif %}
       {% endif %}
