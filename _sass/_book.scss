@@ -1,54 +1,61 @@
 /* ============================================================
-   《龙门下》Online Handbook / Book Layout & Cover Page Styles
+   《龙门下》Clean Documentation Book Layout (VuePress / 小林风格)
+   Left full-height sidebar + Spacious white reading canvas + Slim right dock
    ============================================================ */
 
-.lmx-shell {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 24px 20px 56px;
-}
-
-.lmx-grid {
-  display: grid;
-  grid-template-columns: 270px minmax(0, 1fr) 230px;
-  gap: 24px;
-  align-items: start;
-}
-
-/* ---------- Left Sidebar ---------- */
-.lmx-sidebar {
-  position: sticky;
-  top: 76px;
-  max-height: calc(100vh - 96px);
-  overflow-y: auto;
-}
-
-.lmx-sidebar__card {
+body.lmx-book-page {
   background: #ffffff;
-  border: 1px solid #e4e8e3;
-  border-radius: 12px;
-  padding: 16px;
+}
+
+#main.lmx-doc-shell {
+  display: block !important;
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* ---------- Left Fixed Full-Height Sidebar ---------- */
+.lmx-sidebar {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  bottom: 0;
+  width: 276px;
+  background: #ffffff;
+  border-right: 1px solid #eaecef;
+  overflow-y: auto;
+  z-index: 15;
+  transition: transform 0.24s ease;
+
+  &::-webkit-scrollbar {
+    width: 5px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #d8dee4;
+    border-radius: 999px;
+  }
+}
+
+.lmx-sidebar__inner {
+  padding: 20px 16px 40px 20px;
 }
 
 .lmx-brand {
-  display: block;
-  text-decoration: none;
-  padding-bottom: 12px;
-  margin-bottom: 12px;
-  border-bottom: 1px solid #e4e8e3;
-}
-
-.lmx-brand__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  text-decoration: none;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #eef0f2;
 }
 
 .lmx-brand__title {
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   font-weight: 800;
-  color: #161b22;
+  color: #1f2328;
 }
 
 .lmx-ver {
@@ -60,72 +67,29 @@
   color: #1f4e5f;
 }
 
-.lmx-brand__sub {
-  display: block;
-  margin-top: 4px;
-  font-size: 0.76rem;
-  color: #636e7b;
-  line-height: 1.45;
-}
-
-.lmx-nav-collapse__btn {
-  display: none;
-  cursor: pointer;
-  font-weight: 700;
-  font-size: 0.88rem;
-  color: #1f4e5f;
-  padding: 6px 0;
-  list-style: none;
-}
-
-.lmx-tree__home {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 10px;
-  margin-bottom: 10px;
-  border-radius: 7px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: #1f4e5f;
-  background: #f4f8f8;
-  text-decoration: none;
-
-  &:hover {
-    background: #eaf1f2;
-  }
-}
-
 .lmx-part {
-  margin-bottom: 12px;
-
-  &:last-child {
-    margin-bottom: 0;
-  }
+  margin-bottom: 20px;
 }
 
 .lmx-part__head {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-bottom: 5px;
-  padding: 0 4px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1f2328;
 }
 
-.lmx-part__label {
-  font-size: 0.68rem;
-  font-weight: 700;
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: #eaf1f2;
-  color: #1f4e5f;
-  flex-shrink: 0;
+.lmx-part__num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  color: #1f2328;
 }
 
-.lmx-part__title {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #4f5b66;
+.lmx-part__sep {
+  color: #c8d0d8;
+  font-weight: 400;
 }
 
 .lmx-part__list {
@@ -133,52 +97,353 @@
   margin: 0;
   padding: 0;
 
-  li {
+  > li {
     margin: 2px 0;
 
-    a {
+    > a {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 6px 9px;
-      border-radius: 7px;
-      font-size: 0.81rem;
-      line-height: 1.4;
-      color: #363e49;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: #424a53;
       text-decoration: none;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      transition: color 0.15s ease, background-color 0.15s ease;
 
       &:hover {
-        background: #f4f7f6;
-        color: #1f4e5f;
+        color: #2563eb;
+        background: #f6f8fa;
       }
     }
 
-    &.is-active a {
-      background: #eaf1f2;
-      color: #1f4e5f;
+    &.is-active > a {
+      color: #2563eb;
       font-weight: 700;
+      background: transparent;
     }
   }
 }
 
+/* Nested current-chapter TOC inside left sidebar (like 小林coding) */
+.lmx-inline-toc {
+  margin: 4px 0 8px 12px;
+  padding-left: 10px;
+  border-left: 1.5px solid #e5e9f0;
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    margin: 1px 0;
+  }
+
+  a {
+    display: block;
+    padding: 4px 8px;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: #57606a;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+
+    &:hover {
+      color: #2563eb;
+    }
+
+    &.is-active {
+      color: #2563eb;
+      font-weight: 600;
+      background: rgba(37, 99, 235, 0.06);
+    }
+  }
+
+  .lmx-toc-sub a {
+    padding-left: 18px;
+    font-size: 0.76rem;
+    color: #6e7781;
+  }
+}
+
 .lmx-dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   flex-shrink: 0;
 }
+.lmx-dot--wip { background: #d9822b; }
+.lmx-dot--open { background: #2f855a; }
 
-.lmx-dot--wip {
-  background: #d9822b;
+/* Sidebar collapsed state */
+body.lmx-sidebar-collapsed {
+  .lmx-sidebar {
+    transform: translateX(-100%);
+  }
+  .lmx-main {
+    margin-left: 0;
+  }
 }
 
-.lmx-dot--open {
-  background: #2f855a;
+/* ---------- Spacious Center Reading Area ---------- */
+.lmx-main {
+  margin-left: 276px;
+  margin-right: 58px;
+  min-height: calc(100vh - 56px);
+  transition: margin-left 0.24s ease;
 }
 
-/* ---------- Status Badges & Callouts ---------- */
+.lmx-content {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 40px 44px 48px;
+}
+
+.lmx-doc-header {
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #eef0f2;
+
+  h1 {
+    margin: 0 0 12px;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: #1f2328;
+    letter-spacing: -0.01em;
+    border: none;
+    padding: 0;
+  }
+}
+
+.lmx-doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 0.8rem;
+  color: #656d76;
+}
+
+.lmx-meta-tag {
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: #f0f4f8;
+  color: #1f4e5f;
+  font-weight: 600;
+}
+
+.lmx-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Crisp typography & `#` heading marker like reference */
+.lmx-body {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: #24292f;
+
+  h2 {
+    position: relative;
+    margin: 2.2rem 0 1rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef0f2;
+    font-size: 1.38rem;
+    font-weight: 700;
+    color: #1f2328;
+
+    &::before {
+      content: "#";
+      color: #2563eb;
+      margin-right: 8px;
+      font-weight: 600;
+      opacity: 0.78;
+    }
+  }
+
+  h3 {
+    margin: 1.6rem 0 0.75rem;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #1f2328;
+  }
+
+  p {
+    margin: 0 0 1.05rem;
+  }
+
+  ul, ol {
+    margin: 0 0 1.1rem;
+    padding-left: 1.5rem;
+
+    li {
+      margin: 0.35rem 0;
+    }
+  }
+
+  blockquote {
+    margin: 1.2rem 0;
+    padding: 12px 16px;
+    border-left: 3.5px solid #2563eb;
+    background: #f6f8fa;
+    border-radius: 0 8px 8px 0;
+    color: #424a53;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.3rem 0;
+    font-size: 0.88rem;
+    display: block;
+    overflow-x: auto;
+
+    th, td {
+      padding: 10px 13px;
+      border: 1px solid #e5e9f0;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f6f8fa;
+      font-weight: 700;
+      color: #1f2328;
+      white-space: nowrap;
+    }
+  }
+}
+
+/* ---------- Right Slim Fixed Utility Dock ---------- */
+.lmx-dock {
+  position: fixed;
+  top: 56px;
+  right: 0;
+  bottom: 0;
+  width: 56px;
+  background: #ffffff;
+  border-left: 1px solid #eaecef;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 4px;
+  gap: 6px;
+  z-index: 16;
+  overflow-y: auto;
+}
+
+.lmx-dock__btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 46px;
+  padding: 7px 2px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #57606a;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+
+  i {
+    font-size: 1rem;
+    line-height: 1;
+    color: #2563eb;
+  }
+
+  span {
+    font-size: 0.66rem;
+    line-height: 1.2;
+    font-weight: 500;
+  }
+
+  &:hover {
+    background: #f0f4ff;
+    color: #2563eb;
+  }
+}
+
+.lmx-dock__sun { display: none; }
+html[data-theme="dark"] .lmx-dock__moon { display: none; }
+html[data-theme="dark"] .lmx-dock__sun { display: inline-block; color: #f0c674; }
+
+/* Floating TOC Popover */
+.lmx-toc-popover {
+  position: fixed;
+  top: 72px;
+  right: 68px;
+  width: 260px;
+  max-height: 68vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #e1e6ec;
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+  padding: 14px 16px;
+  z-index: 25;
+}
+
+.lmx-toc-popover__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1f2328;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #eef0f2;
+}
+
+.lmx-toc-popover__close {
+  border: none;
+  background: transparent;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: #656d76;
+  cursor: pointer;
+}
+
+.lmx-popover-toc {
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  a {
+    display: block;
+    padding: 5px 8px;
+    font-size: 0.82rem;
+    color: #424a53;
+    text-decoration: none;
+    border-radius: 5px;
+
+    &:hover, &.is-active {
+      color: #2563eb;
+      background: #f0f4ff;
+    }
+  }
+  .lmx-toc-sub a {
+    padding-left: 18px;
+    font-size: 0.78rem;
+  }
+}
+
+/* ---------- Status Badges, Callouts, Pager ---------- */
 .lmx-status {
   display: inline-flex;
   align-items: center;
@@ -187,42 +452,9 @@
   font-size: 0.72rem;
   font-weight: 700;
 }
-
-.lmx-status--done {
-  background: #e6f4ea;
-  color: #1e6b3a;
-}
-
-.lmx-status--wip {
-  background: #fef3e2;
-  color: #a65c00;
-}
-
-.lmx-status--open {
-  background: #e8f1fb;
-  color: #1d5ca8;
-}
-
-.lmx-callout {
-  margin: 1.2rem 0;
-  padding: 14px 16px;
-  border-radius: 9px;
-  border: 1px solid #d9e4e2;
-  border-left: 3.5px solid #1f4e5f;
-  background: #f6f9f9;
-  font-size: 0.92rem;
-  line-height: 1.7;
-
-  strong {
-    color: #161b22;
-  }
-}
-
-.lmx-callout--warn {
-  border-left-color: #d9822b;
-  background: #fdf8f0;
-  border-color: #f0dfc4;
-}
+.lmx-status--done { background: #e6f4ea; color: #1e6b3a; }
+.lmx-status--wip { background: #fef3e2; color: #a65c00; }
+.lmx-status--open { background: #e8f1fb; color: #1d5ca8; }
 
 .lmx-badge {
   display: inline-block;
@@ -232,51 +464,42 @@
   font-weight: 700;
   white-space: nowrap;
 }
-
 .lmx-badge--ok { background: #e6f4ea; color: #1e6b3a; }
 .lmx-badge--no { background: #f2f4f7; color: #667085; }
 .lmx-badge--offer { background: #fef3c7; color: #92400e; }
 
-/* ---------- Chapter Content Table Polish ---------- */
-.lmx-body table {
-  width: 100%;
-  border-collapse: collapse;
+.lmx-callout {
   margin: 1.2rem 0;
-  font-size: 0.86rem;
-  display: block;
-  overflow-x: auto;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid #dbe4f0;
+  border-left: 3.5px solid #2563eb;
+  background: #f7faff;
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
 
-  th, td {
-    padding: 9px 12px;
-    border: 1px solid #e4e8e3;
-    text-align: left;
-    vertical-align: top;
-  }
-
-  th {
-    background: #f4f7f6;
-    font-weight: 700;
-    color: #161b22;
-    white-space: nowrap;
-  }
+.lmx-callout--warn {
+  border-left-color: #d9822b;
+  background: #fdf8f0;
+  border-color: #f0dfc4;
 }
 
 .lmx-contrib-box {
-  margin-top: 2rem;
+  margin-top: 2.2rem;
   padding: 14px 16px;
-  border-radius: 10px;
-  border: 1px dashed #b9ccc9;
-  background: #f6f9f9;
+  border-radius: 8px;
+  border: 1px dashed #c8d3e0;
+  background: #f8fafc;
   font-size: 0.86rem;
   line-height: 1.65;
-  color: #363e49;
+  color: #424a53;
 }
 
-/* ---------- Prev / Next Pager ---------- */
 .lmx-pager {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 14px;
   margin-top: 1.6rem;
 }
 
@@ -285,44 +508,22 @@
   flex-direction: column;
   gap: 4px;
   padding: 14px 16px;
-  border: 1px solid #e4e8e3;
-  border-radius: 10px;
+  border: 1px solid #eaecef;
+  border-radius: 8px;
   background: #ffffff;
   text-decoration: none;
   transition: border-color 0.18s ease, transform 0.18s ease;
 
   &:hover {
-    border-color: #1f4e5f;
+    border-color: #2563eb;
     transform: translateY(-1px);
   }
 }
+.lmx-pager__card--next { text-align: right; }
+.lmx-pager__dir { font-size: 0.74rem; font-weight: 600; color: #656d76; }
+.lmx-pager__title { font-size: 0.9rem; font-weight: 700; color: #2563eb; }
 
-.lmx-pager__card--next {
-  text-align: right;
-}
-
-.lmx-pager__dir {
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: #636e7b;
-}
-
-.lmx-pager__title {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #1f4e5f;
-}
-
-/* ---------- Right Rail ---------- */
-.lmx-toc-rail {
-  position: sticky;
-  top: 76px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-/* ---------- Cover / Overview Page ---------- */
+/* ---------- Cover / Overview Page (/zh/longmenxia/) ---------- */
 .lmx-cover {
   max-width: 960px;
 }
@@ -392,22 +593,14 @@
   background: #1f4e5f;
   color: #ffffff !important;
   border: 1.5px solid #1f4e5f;
-
-  &:hover {
-    background: #163a47;
-    transform: translateY(-1px);
-  }
+  &:hover { background: #163a47; transform: translateY(-1px); }
 }
 
 .lmx-btn-ghost {
   background: #ffffff;
   color: #1f4e5f !important;
   border: 1.5px solid #c9d8d6;
-
-  &:hover {
-    border-color: #1f4e5f;
-    background: #eaf1f2;
-  }
+  &:hover { border-color: #1f4e5f; background: #eaf1f2; }
 }
 
 .lmx-parts-grid {
@@ -426,21 +619,8 @@
   flex-direction: column;
   gap: 10px;
 
-  h2 {
-    margin: 0;
-    padding: 0;
-    border: none;
-    font-size: 1.04rem;
-    color: #161b22;
-  }
-
-  p {
-    margin: 0;
-    font-size: 0.83rem;
-    line-height: 1.6;
-    color: #54606d;
-  }
-
+  h2 { margin: 0; padding: 0; border: none; font-size: 1.04rem; color: #161b22; }
+  p { margin: 0; font-size: 0.83rem; line-height: 1.6; color: #54606d; }
   ul {
     list-style: none;
     margin: 4px 0 0;
@@ -450,7 +630,6 @@
     flex-direction: column;
     gap: 6px;
   }
-
   li a {
     display: flex;
     align-items: center;
@@ -460,129 +639,132 @@
     font-weight: 600;
     color: #1f4e5f;
     text-decoration: none;
-
-    &:hover {
-      text-decoration: underline;
-    }
+    &:hover { text-decoration: underline; }
   }
 }
 
-/* ---------- Responsive ---------- */
-@media (max-width: 1120px) {
-  .lmx-grid {
-    grid-template-columns: 240px minmax(0, 1fr);
-  }
-  .lmx-toc-rail {
-    display: none;
-  }
+.lmx-part__label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #eaf1f2;
+  color: #1f4e5f;
 }
 
-@media (max-width: 820px) {
-  .lmx-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
+/* ---------- Responsive (Mobile & Tablet) ---------- */
+@media (max-width: 960px) {
   .lmx-sidebar {
-    position: static;
-    max-height: none;
+    transform: translateX(-100%);
+    box-shadow: 8px 0 28px rgba(0, 0, 0, 0.12);
   }
-  .lmx-nav-collapse__btn {
-    display: block;
+  body.lmx-sidebar-open .lmx-sidebar {
+    transform: translateX(0);
+  }
+  .lmx-main {
+    margin-left: 0;
+    margin-right: 48px;
+  }
+  .lmx-content {
+    padding: 24px 20px 36px;
+  }
+  .lmx-dock {
+    width: 48px;
   }
   .lmx-pager {
     grid-template-columns: 1fr;
   }
 }
 
+@media print {
+  .masthead, .lmx-sidebar, .lmx-dock, .lmx-toc-popover, .giscus-section, .lmx-pager, .back-to-top {
+    display: none !important;
+  }
+  .lmx-main {
+    margin: 0 !important;
+  }
+  .lmx-content {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+}
+
 /* ---------- Dark Mode ---------- */
 html[data-theme="dark"] {
-  .lmx-sidebar__card,
-  .lmx-part-card,
-  .lmx-pager__card {
+  body.lmx-book-page,
+  .lmx-sidebar,
+  .lmx-dock,
+  .lmx-toc-popover {
+    background: #0f1419 !important;
+    border-color: #25303b !important;
+  }
+
+  .lmx-brand,
+  .lmx-doc-header,
+  .lmx-body h2,
+  .lmx-toc-popover__head {
+    border-color: #25303b !important;
+  }
+
+  .lmx-brand__title,
+  .lmx-part__head,
+  .lmx-part__num,
+  .lmx-doc-header h1,
+  .lmx-body h2,
+  .lmx-body h3,
+  .lmx-toc-popover__head,
+  .lmx-part-card h2 {
+    color: #eef2f6 !important;
+  }
+
+  .lmx-part__list > li > a,
+  .lmx-inline-toc a,
+  .lmx-popover-toc a,
+  .lmx-dock__btn,
+  .lmx-body {
+    color: #c5cfd8 !important;
+  }
+
+  .lmx-part__list > li > a:hover,
+  .lmx-dock__btn:hover,
+  .lmx-popover-toc a:hover {
+    background: #1a242e !important;
+    color: #6bb5c9 !important;
+  }
+
+  .lmx-part__list > li.is-active > a,
+  .lmx-inline-toc a.is-active,
+  .lmx-popover-toc a.is-active,
+  .lmx-body h2::before,
+  .lmx-dock__btn i,
+  .lmx-pager__title {
+    color: #6bb5c9 !important;
+  }
+
+  .lmx-inline-toc {
+    border-left-color: #25303b;
+  }
+
+  .lmx-meta-tag,
+  .lmx-ver,
+  .lmx-cover-kicker,
+  .lmx-part__label {
+    background: #1d2d36 !important;
+    color: #84cde0 !important;
+  }
+
+  .lmx-callout,
+  .lmx-contrib-box,
+  .lmx-pager__card,
+  .lmx-part-card {
     background: #161d24 !important;
     border-color: #26323d !important;
+    color: #c5cfd8 !important;
   }
 
   .lmx-cover-hero {
     background: linear-gradient(135deg, #16232b 0%, #161d24 70%, #182124 100%) !important;
     border-color: #26323d !important;
-
     h1 { color: #eef2f6 !important; }
-  }
-
-  .lmx-brand {
-    border-bottom-color: #26323d;
-  }
-
-  .lmx-brand__title,
-  .lmx-part-card h2,
-  .lmx-callout strong {
-    color: #eef2f6 !important;
-  }
-
-  .lmx-brand__sub,
-  .lmx-part__title,
-  .lmx-cover-lead,
-  .lmx-part-card p,
-  .lmx-pager__dir {
-    color: #8b98a5 !important;
-  }
-
-  .lmx-ver,
-  .lmx-part__label,
-  .lmx-cover-kicker {
-    background: #1d2d36 !important;
-    color: #84cde0 !important;
-  }
-
-  .lmx-tree__home {
-    background: #1a262f;
-    color: #84cde0;
-  }
-
-  .lmx-part__list li a {
-    color: #c5cfd8;
-
-    &:hover {
-      background: #1c2731;
-      color: #84cde0;
-    }
-  }
-
-  .lmx-part__list li.is-active a {
-    background: #1d2d36;
-    color: #84cde0;
-  }
-
-  .lmx-callout,
-  .lmx-contrib-box {
-    background: #141c23 !important;
-    border-color: #26323d !important;
-    border-left-color: #6bb5c9 !important;
-    color: #c5cfd8 !important;
-  }
-
-  .lmx-callout--warn {
-    border-left-color: #e2a04f !important;
-  }
-
-  .lmx-part-card ul {
-    border-top-color: #26323d;
-  }
-
-  .lmx-part-card li a,
-  .lmx-pager__title,
-  .lmx-cover-motto {
-    color: #84cde0 !important;
-  }
-
-  .lmx-btn-primary {
-    background: #2b6f84;
-    border-color: #2b6f84;
-  }
-
-  .lmx-btn-ghost {
-    background: #1a242e;
-    border-color: #2f404f;
-    color: #84cde0 !important;
   }
 }

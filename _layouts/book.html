@@ -9,7 +9,7 @@ layout: compress
     {% include head/custom.html %}
   </head>
 
-  <body class="ed-blog-page lmx-book-page">
+  <body class="lmx-book-page">
     {% include browser-upgrade.html %}
     {% include masthead.html %}
 
@@ -41,101 +41,83 @@ layout: compress
     {% assign read_minutes = char_count | divided_by: 350 %}
     {% if read_minutes < 1 %}{% assign read_minutes = 1 %}{% endif %}
 
-    <div id="main" role="main" class="lmx-shell">
-      <div class="lmx-grid">
+    <div id="main" role="main" class="lmx-doc-shell">
+      <!-- Left Full-Height Clean Sidebar -->
+      <aside class="lmx-sidebar" id="lmx-sidebar" aria-label="全书目录">
+        <div class="lmx-sidebar__inner">
+          <a class="lmx-brand" href="{{ '/zh/longmenxia/' | relative_url }}" target="_self">
+            <span class="lmx-brand__title">《{{ book.title }}》</span>
+            <span class="lmx-ver">{{ book.version }}</span>
+          </a>
 
-        <!-- Left Book Navigation Sidebar -->
-        <aside class="lmx-sidebar" aria-label="全书目录">
-          <div class="lmx-sidebar__card">
-            <a class="lmx-brand" href="{{ '/zh/longmenxia/' | relative_url }}" target="_self">
-              <div class="lmx-brand__top">
-                <span class="lmx-brand__title">《{{ book.title }}》</span>
-                <span class="lmx-ver">{{ book.version }}</span>
+          <nav class="lmx-tree">
+            {% for part in book.parts %}
+            {% assign part_num = forloop.index | prepend: "0" | slice: -2, 2 %}
+            <div class="lmx-part">
+              <div class="lmx-part__head">
+                <span class="lmx-part__num">{{ part_num }}</span>
+                <span class="lmx-part__sep">|</span>
+                <span class="lmx-part__title">{{ part.title }}</span>
               </div>
-              <span class="lmx-brand__sub">{{ book.subtitle }}</span>
-            </a>
-
-            <details class="lmx-nav-collapse" open>
-              <summary class="lmx-nav-collapse__btn">
-                <i class="fas fa-book-open" aria-hidden="true"></i> 全书目录
-              </summary>
-              <nav class="lmx-tree">
-                <a class="lmx-tree__home{% if page.url contains '/zh/longmenxia/' %} is-active{% endif %}" href="{{ '/zh/longmenxia/' | relative_url }}" target="_self">
-                  <i class="fas fa-compass" aria-hidden="true"></i> 手册总览与封面
-                </a>
-                {% for part in book.parts %}
-                <div class="lmx-part">
-                  <div class="lmx-part__head">
-                    <span class="lmx-part__label">{{ part.label }}</span>
-                    <span class="lmx-part__title">{{ part.title }}</span>
-                  </div>
-                  <ul class="lmx-part__list">
-                    {% for ch in part.chapters %}
-                    {% assign ch_url = "/longmenxia/" | append: ch.slug | append: "/" %}
-                    <li class="{% if page.url == ch_url %}is-active{% endif %}">
-                      <a href="{{ ch_url | relative_url }}" target="_self">
-                        <span class="lmx-ch-name">{{ ch.title }}</span>
-                        {% if ch.status == "wip" %}
-                        <span class="lmx-dot lmx-dot--wip" title="持续补充中"></span>
-                        {% elsif ch.status == "open" %}
-                        <span class="lmx-dot lmx-dot--open" title="欢迎同学共创投稿"></span>
-                        {% endif %}
-                      </a>
-                    </li>
-                    {% endfor %}
-                  </ul>
-                </div>
+              <ul class="lmx-part__list">
+                {% for ch in part.chapters %}
+                {% assign ch_url = "/longmenxia/" | append: ch.slug | append: "/" %}
+                {% assign is_curr = false %}
+                {% if page.url == ch_url %}{% assign is_curr = true %}{% endif %}
+                <li class="{% if is_curr %}is-active{% endif %}">
+                  <a href="{{ ch_url | relative_url }}" target="_self">
+                    <span class="lmx-ch-name">{{ ch.title }}</span>
+                    {% if ch.status == "wip" %}
+                    <span class="lmx-dot lmx-dot--wip" title="持续补充中"></span>
+                    {% elsif ch.status == "open" %}
+                    <span class="lmx-dot lmx-dot--open" title="欢迎同学共创投稿"></span>
+                    {% endif %}
+                  </a>
+                  {% if is_curr %}
+                  <div id="lmx-inline-toc" class="lmx-inline-toc"></div>
+                  {% endif %}
+                </li>
                 {% endfor %}
-              </nav>
-            </details>
-          </div>
-        </aside>
+              </ul>
+            </div>
+            {% endfor %}
+          </nav>
+        </div>
+      </aside>
 
-        <!-- Center Reading Sheet -->
-        <article class="lmx-sheet ed-article-sheet" itemscope itemtype="http://schema.org/CreativeWork">
-          <header class="ed-article-header lmx-chapter-header">
-            <div class="ed-meta-row">
+      <!-- Spacious Pure Center Reading Area -->
+      <div class="lmx-main">
+        <article class="lmx-content" itemscope itemtype="http://schema.org/CreativeWork">
+          <header class="lmx-doc-header">
+            <h1 itemprop="headline">{{ page.title }}</h1>
+            <div class="lmx-doc-meta">
               {% if page.part_label %}
-              <span class="ed-pill">{{ page.part_label }}</span>
+              <span class="lmx-meta-tag">{{ page.part_label }}</span>
               {% endif %}
               {% if page.status == "wip" %}
               <span class="lmx-status lmx-status--wip">持续更新中</span>
               {% elsif page.status == "open" %}
               <span class="lmx-status lmx-status--open">征稿共建中</span>
-              {% else %}
-              <span class="lmx-status lmx-status--done">已完稿</span>
               {% endif %}
-              <span class="ed-meta-stat">
-                <i class="fas fa-user-edit" aria-hidden="true"></i>
-                {{ page.author | default: "周子翔" }}
-              </span>
-              <span class="ed-meta-stat">
-                <i class="fas fa-clock" aria-hidden="true"></i>
-                约 {{ read_minutes }} 分钟 · {{ char_count }} 字
-              </span>
+              <span class="lmx-meta-item"><i class="fas fa-user-edit" aria-hidden="true"></i> {{ page.author | default: "周子翔" }}</span>
+              <span class="lmx-meta-item"><i class="fas fa-clock" aria-hidden="true"></i> 约 {{ read_minutes }} 分钟 · {{ char_count }} 字</span>
             </div>
-            <h1 itemprop="headline">{{ page.title }}</h1>
-            {% if page.summary %}
-            <p class="ed-article-excerpt">{{ page.summary }}</p>
-            {% endif %}
           </header>
 
-          <section class="ed-article-body lmx-body" itemprop="text">
+          <section class="lmx-body ed-article-body" itemprop="text">
             {{ content }}
           </section>
 
           <!-- Co-creation Callout -->
           <aside class="lmx-contrib-box">
-            <div class="lmx-contrib-box__text">
-              <strong>一起打磨《龙门下》：</strong>发现政策变动、数据勘误，或愿意分享你的考研/就业/夏令营/实习经历？欢迎直接在下方评论区补充，或查看 <a href="{{ '/longmenxia/13-contributing/' | relative_url }}" target="_self">共创投稿指南</a>。
-            </div>
+            <strong>一起打磨《龙门下》：</strong>发现政策变动、数据勘误，或愿意分享你的考研 / 就业 / 夏令营 / 实习经历？欢迎直接在下方评论区留言，或查看 <a href="{{ '/longmenxia/13-contributing/' | relative_url }}" target="_self">共创投稿指南</a>。
           </aside>
 
           <!-- Prev / Next Pager -->
           <nav class="lmx-pager" aria-label="章节翻页">
             {% if prev_ch %}
             <a class="lmx-pager__card lmx-pager__card--prev" href="{{ '/longmenxia/' | append: prev_ch.slug | append: '/' | relative_url }}" target="_self">
-              <span class="lmx-pager__dir"><i class="fas fa-arrow-left" aria-hidden="true"></i> 上一章</span>
+              <span class="lmx-pager__dir"><i class="fas fa-arrow-left" aria-hidden="true"></i> 上一篇</span>
               <span class="lmx-pager__title">{{ prev_ch.title }}</span>
             </a>
             {% else %}
@@ -147,7 +129,7 @@ layout: compress
 
             {% if next_ch %}
             <a class="lmx-pager__card lmx-pager__card--next" href="{{ '/longmenxia/' | append: next_ch.slug | append: '/' | relative_url }}" target="_self">
-              <span class="lmx-pager__dir">下一章 <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+              <span class="lmx-pager__dir">下一篇 <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
               <span class="lmx-pager__title">{{ next_ch.title }}</span>
             </a>
             {% endif %}
@@ -156,43 +138,67 @@ layout: compress
           {% include giscus.html mode="article" %}
         </article>
 
-        <!-- Right Sticky TOC Rail -->
-        <aside class="lmx-toc-rail">
-          <section class="ed-rail-card ed-toc-card" id="ed-toc-card" style="display:none;" aria-label="本章目录">
-            <h2>本章目录</h2>
-            <nav id="ed-toc-nav" class="ed-toc-nav"></nav>
-          </section>
-
-          <section class="ed-rail-card lmx-info-card">
-            <h2>手册信息</h2>
-            <dl class="ed-meta-dl">
-              <div>
-                <dt>版本</dt>
-                <dd>{{ book.version }}（{{ book.updated }}）</dd>
-              </div>
-              <div>
-                <dt>主编</dt>
-                <dd>周子翔</dd>
-              </div>
-              <div>
-                <dt>协议</dt>
-                <dd>CC BY-NC-SA 4.0</dd>
-              </div>
-              <div>
-                <dt>共创</dt>
-                <dd><a href="{{ '/longmenxia/13-contributing/' | relative_url }}" target="_self">参与修订 / 投稿</a></dd>
-              </div>
-            </dl>
-          </section>
-        </aside>
-
+        {% include footer-site.html %}
       </div>
+
+      <!-- Floating TOC Popover (triggered by right dock) -->
+      <div class="lmx-toc-popover" id="lmx-toc-popover" hidden>
+        <div class="lmx-toc-popover__head">
+          <span>本章目录</span>
+          <button type="button" class="lmx-toc-popover__close" id="lmx-toc-close" aria-label="关闭目录">&times;</button>
+        </div>
+        <nav id="lmx-popover-toc" class="lmx-popover-toc"></nav>
+      </div>
+
+      <!-- Right Slim Fixed Utility Dock -->
+      <aside class="lmx-dock" aria-label="阅读工具栏">
+        <button type="button" class="lmx-dock__btn" id="lmx-dock-toc" title="本章目录">
+          <i class="fas fa-list-ul" aria-hidden="true"></i>
+          <span>目录</span>
+        </button>
+        <button type="button" class="lmx-dock__btn" id="lmx-dock-sidebar" title="展开/收起侧边栏">
+          <i class="fas fa-angle-double-left" aria-hidden="true"></i>
+          <span>侧边栏</span>
+        </button>
+        <button type="button" class="lmx-dock__btn" id="lmx-dock-theme" title="切换深浅色">
+          <i class="fas fa-moon lmx-dock__moon" aria-hidden="true"></i>
+          <i class="fas fa-sun lmx-dock__sun" aria-hidden="true"></i>
+          <span>夜间</span>
+        </button>
+        <a class="lmx-dock__btn" href="{{ '/zh/longmenxia/' | relative_url }}" target="_self" title="手册总览">
+          <i class="fas fa-book-open" aria-hidden="true"></i>
+          <span>总览</span>
+        </a>
+        <a class="lmx-dock__btn" href="{{ '/longmenxia/13-contributing/' | relative_url }}" target="_self" title="参与共创">
+          <i class="fas fa-users" aria-hidden="true"></i>
+          <span>共创</span>
+        </a>
+        <a class="lmx-dock__btn" href="#comments" target="_self" title="跳到评论区">
+          <i class="fas fa-comments" aria-hidden="true"></i>
+          <span>评论</span>
+        </a>
+        <button type="button" class="lmx-dock__btn" id="lmx-dock-print" title="打印或另存为 PDF">
+          <i class="fas fa-file-pdf" aria-hidden="true"></i>
+          <span>存PDF</span>
+        </button>
+        {% if prev_ch %}
+        <a class="lmx-dock__btn" href="{{ '/longmenxia/' | append: prev_ch.slug | append: '/' | relative_url }}" target="_self" title="上一篇：{{ prev_ch.title }}">
+          <i class="fas fa-chevron-left" aria-hidden="true"></i>
+          <span>上一篇</span>
+        </a>
+        {% endif %}
+        {% if next_ch %}
+        <a class="lmx-dock__btn" href="{{ '/longmenxia/' | append: next_ch.slug | append: '/' | relative_url }}" target="_self" title="下一篇：{{ next_ch.title }}">
+          <i class="fas fa-chevron-right" aria-hidden="true"></i>
+          <span>下一篇</span>
+        </a>
+        {% endif %}
+      </aside>
     </div>
 
     <div class="reading-progress" aria-hidden="true"></div>
     <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top">&#8593;</button>
 
     {% include scripts.html %}
-    {% include footer-site.html %}
   </body>
 </html>

@@ -232,9 +232,114 @@
     } catch (e) {}
   }
 
+  /* ---------- Book Layout: Inline Left TOC + Right Dock Controls ---------- */
+  function initBookLayout() {
+    if (!document.body.classList.contains("lmx-book-page")) return;
+
+    var body = document.querySelector(".lmx-body");
+    var inlineToc = document.getElementById("lmx-inline-toc");
+    var popoverToc = document.getElementById("lmx-popover-toc");
+    var popover = document.getElementById("lmx-toc-popover");
+    var dockTocBtn = document.getElementById("lmx-dock-toc");
+    var tocCloseBtn = document.getElementById("lmx-toc-close");
+    var dockSidebarBtn = document.getElementById("lmx-dock-sidebar");
+    var dockThemeBtn = document.getElementById("lmx-dock-theme");
+    var dockPrintBtn = document.getElementById("lmx-dock-print");
+
+    if (body) {
+      var headings = Array.prototype.slice.call(body.querySelectorAll("h2, h3"));
+      if (headings.length) {
+        var linkGroups = [];
+        function buildTocList() {
+          var ul = document.createElement("ul");
+          headings.forEach(function (h, idx) {
+            var id = h.getAttribute("id");
+            if (!id) {
+              id = "sec-" + idx + "-" + (h.textContent || "").trim().slice(0, 18).replace(/[^\w\u4e00-\u9fa5-]+/g, "-");
+              h.setAttribute("id", id);
+            }
+            var li = document.createElement("li");
+            if (h.tagName.toLowerCase() === "h3") li.className = "lmx-toc-sub";
+            var a = document.createElement("a");
+            a.href = "#" + id;
+            a.textContent = h.textContent.trim();
+            a.setAttribute("target", "_self");
+            a.addEventListener("click", function (e) {
+              e.preventDefault();
+              var top = h.getBoundingClientRect().top + window.scrollY - 76;
+              window.scrollTo({ top: top, behavior: "smooth" });
+              if (popover) popover.hidden = true;
+            });
+            li.appendChild(a);
+            ul.appendChild(li);
+            linkGroups.push({ heading: h, link: a });
+          });
+          return ul;
+        }
+
+        if (inlineToc) {
+          inlineToc.innerHTML = "";
+          inlineToc.appendChild(buildTocList());
+        }
+        if (popoverToc) {
+          popoverToc.innerHTML = "";
+          popoverToc.appendChild(buildTocList());
+        }
+
+        if ("IntersectionObserver" in window && linkGroups.length) {
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  linkGroups.forEach(function (item) {
+                    item.link.classList.toggle("is-active", item.heading === entry.target);
+                  });
+                }
+              });
+            },
+            { rootMargin: "-76px 0px -65% 0px", threshold: 0 }
+          );
+          headings.forEach(function (h) { io.observe(h); });
+        }
+      }
+    }
+
+    if (dockTocBtn && popover) {
+      dockTocBtn.addEventListener("click", function () {
+        popover.hidden = !popover.hidden;
+      });
+    }
+    if (tocCloseBtn && popover) {
+      tocCloseBtn.addEventListener("click", function () {
+        popover.hidden = true;
+      });
+    }
+    if (dockSidebarBtn) {
+      dockSidebarBtn.addEventListener("click", function () {
+        if (window.innerWidth <= 960) {
+          document.body.classList.toggle("lmx-sidebar-open");
+        } else {
+          document.body.classList.toggle("lmx-sidebar-collapsed");
+        }
+      });
+    }
+    if (dockThemeBtn) {
+      dockThemeBtn.addEventListener("click", function () {
+        var next = getTheme() === "dark" ? "light" : "dark";
+        applyTheme(next, true);
+      });
+    }
+    if (dockPrintBtn) {
+      dockPrintBtn.addEventListener("click", function () {
+        window.print();
+      });
+    }
+  }
+
   ready(function () {
     initThemeToggle();
     initArticleTOC();
+    initBookLayout();
     initCopyButtons();
   });
 })();
