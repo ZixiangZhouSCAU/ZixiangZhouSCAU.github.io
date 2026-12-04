@@ -1,5 +1,18 @@
 <div class="footer_site">
 <hr/>
+<nav class="footer_links" aria-label="{% if page.lang == 'zh' %}更多页面{% else %}More pages{% endif %}">
+  {% if page.lang == 'zh' %}
+  <a href="{{ '/zh/uses/' | relative_url }}" target="_self"><i class="fas fa-toolbox" aria-hidden="true"></i> 装备栈</a>
+  <a href="{{ '/zh/friends/' | relative_url }}" target="_self"><i class="fas fa-user-friends" aria-hidden="true"></i> 友链</a>
+  <a href="{{ '/zh/guestbook/' | relative_url }}" target="_self"><i class="fas fa-comments" aria-hidden="true"></i> 留言板</a>
+  <a href="{{ '/rss.xml' | relative_url }}" target="_blank" rel="noopener"><i class="fas fa-rss" aria-hidden="true"></i> RSS</a>
+  {% else %}
+  <a href="{{ '/en/uses/' | relative_url }}" target="_self"><i class="fas fa-toolbox" aria-hidden="true"></i> Uses</a>
+  <a href="{{ '/en/friends/' | relative_url }}" target="_self"><i class="fas fa-user-friends" aria-hidden="true"></i> Friends</a>
+  <a href="{{ '/en/guestbook/' | relative_url }}" target="_self"><i class="fas fa-comments" aria-hidden="true"></i> Guestbook</a>
+  <a href="{{ '/rss.xml' | relative_url }}" target="_blank" rel="noopener"><i class="fas fa-rss" aria-hidden="true"></i> RSS</a>
+  {% endif %}
+</nav>
 <div class="footer_copyright">
   {% if page.lang == 'zh' %}
   © 2026 周子翔 · 华南农业大学

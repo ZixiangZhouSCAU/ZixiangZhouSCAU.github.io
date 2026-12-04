@@ -8,8 +8,25 @@
 # Site Settings
 title                    : "Zixiang Zhou"
 description              : "Undergraduate Student<br>Geographic Information Science SCAU"
+url                      : "https://zixiangzhouscau.github.io"
+baseurl                  : ""
 repository               : "ZixiangZhouSCAU/ZixiangZhouSCAU.github.io"
 google_scholar_stats_use_cdn : false
+
+# Giscus 评论系统配置（在 https://giscus.app 获取 repo_id 和 category_id 后填入即可启用）
+giscus:
+  repo                   : "ZixiangZhouSCAU/ZixiangZhouSCAU.github.io"
+  repo_id                : ""   # 例如: "R_kgDOxxxxxx"
+  category               : "Announcements"
+  category_id            : ""   # 例如: "DIC_kwDOxxxxxx"
+  guestbook_category     : "Guestbook"
+  guestbook_category_id  : ""   # 可选：留空则回退到 category_id
+  mapping                : "pathname"
+  reactions_enabled      : "1"
+  emit_metadata          : "0"
+  input_position         : "top"
+  lang_zh                : "zh-CN"
+  lang_en                : "en"
 
 # 首页横幅上那句英文名言（想换随时改这一行）
 hero_quote               : "Cogito, ergo sum."

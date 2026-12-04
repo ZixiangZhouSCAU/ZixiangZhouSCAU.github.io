@@ -34,11 +34,20 @@ layout: compress
         <!-- Main Reading Sheet -->
         <article class="ed-article-sheet" itemscope itemtype="http://schema.org/CreativeWork">
           {% if selected_article %}
+          {% assign plain_text = selected_article.content | strip_html | strip_newlines %}
+          {% assign char_count = plain_text | size %}
+          {% assign read_minutes = char_count | divided_by: 350 %}
+          {% if read_minutes < 1 %}{% assign read_minutes = 1 %}{% endif %}
+          {% assign article_full_url = site.url | default: "https://zixiangzhouscau.github.io" | append: selected_article.url %}
           <header class="ed-article-header">
             <div class="ed-meta-row">
               <time class="ed-article-date" datetime="{{ selected_article.date | date_to_xmlschema }}">
                 {{ selected_article.date | date: "%Y.%m.%d" }}
               </time>
+              <span class="ed-meta-stat">
+                <i class="fas fa-clock" aria-hidden="true"></i>
+                {% if is_zh %}约 {{ read_minutes }} 分钟 · {{ char_count }} 字{% else %}{{ read_minutes }} min read · {{ char_count }} chars{% endif %}
+              </span>
               {% if selected_article.tags and selected_article.tags.size > 0 %}
                 {% for tag in selected_article.tags %}
                 <span class="ed-pill">{{ tag }}</span>
@@ -58,6 +67,43 @@ layout: compress
               {{ selected_article.content | markdownify }}
             {% endif %}
           </section>
+
+          <!-- Copyright / License Card -->
+          <section class="ed-copyright-card" aria-label="{% if is_zh %}版权声明{% else %}Copyright Notice{% endif %}">
+            <div class="ed-copyright-card__head">
+              <span class="ed-copyright-card__badge"><i class="fab fa-creative-commons" aria-hidden="true"></i> CC BY-NC-SA 4.0</span>
+              <button type="button" class="ed-copy-btn" data-copy-text="{{ article_full_url }}" data-copied-label="{% if is_zh %}已复制链接{% else %}Copied!{% endif %}">
+                <i class="fas fa-link" aria-hidden="true"></i> {% if is_zh %}复制原文链接{% else %}Copy Permalink{% endif %}
+              </button>
+            </div>
+            <dl class="ed-copyright-card__dl">
+              <div>
+                <dt>{% if is_zh %}文章标题{% else %}Title{% endif %}</dt>
+                <dd>{{ selected_article.title }}</dd>
+              </div>
+              <div>
+                <dt>{% if is_zh %}本文作者{% else %}Author{% endif %}</dt>
+                <dd>{% if is_zh %}周子翔{% else %}{{ site.author.name }}{% endif %}</dd>
+              </div>
+              <div>
+                <dt>{% if is_zh %}原文链接{% else %}Permalink{% endif %}</dt>
+                <dd><a href="{{ article_full_url }}" target="_self">{{ article_full_url }}</a></dd>
+              </div>
+              <div>
+                <dt>{% if is_zh %}许可协议{% else %}License{% endif %}</dt>
+                <dd>
+                  {% if is_zh %}
+                  本文采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank" rel="noopener">署名-非商业性使用-相同方式共享 4.0 国际 (CC BY-NC-SA 4.0)</a> 许可协议，转载请注明出处。
+                  {% else %}
+                  Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. Please credit the author and link back when sharing.
+                  {% endif %}
+                </dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- Giscus Comments -->
+          {% include giscus.html mode="article" %}
           {% else %}
           <header class="ed-article-header">
             <h1>{% if is_zh %}博客{% else %}Blog{% endif %}</h1>
@@ -70,6 +116,11 @@ layout: compress
 
         <!-- Right Sticky Navigation & Meta Rail -->
         <aside class="ed-blog-rail">
+          <section class="ed-rail-card ed-toc-card" id="ed-toc-card" style="display:none;" aria-label="{% if is_zh %}本文目录{% else %}On This Page{% endif %}">
+            <h2>{% if is_zh %}本文目录{% else %}On This Page{% endif %}</h2>
+            <nav id="ed-toc-nav" class="ed-toc-nav"></nav>
+          </section>
+
           <section class="ed-rail-card" aria-label="{% if is_zh %}文章目录{% else %}Articles{% endif %}">
             <h2>{% if is_zh %}全部文章{% else %}All Articles{% endif %}</h2>
             {% if sorted_articles and sorted_articles.size > 0 %}
@@ -101,7 +152,15 @@ layout: compress
                 <dt>{% if is_zh %}发布日期{% else %}Published{% endif %}</dt>
                 <dd class="ed-tabular">{{ selected_article.date | date: "%Y.%m.%d" }}</dd>
               </div>
+              <div>
+                <dt>{% if is_zh %}预计阅读{% else %}Read Time{% endif %}</dt>
+                <dd class="ed-tabular">{% if is_zh %}约 {{ read_minutes }} 分钟（{{ char_count }} 字）{% else %}{{ read_minutes }} min ({{ char_count }} chars){% endif %}</dd>
+              </div>
               {% endif %}
+              <div>
+                <dt>{% if is_zh %}订阅更新{% else %}Subscribe{% endif %}</dt>
+                <dd><a href="{{ '/rss.xml' | relative_url }}" target="_blank" rel="noopener"><i class="fas fa-rss" aria-hidden="true"></i> RSS Feed</a></dd>
+              </div>
               {% if site.author.email %}
               <div>
                 <dt>{% if is_zh %}联系交流{% else %}Contact{% endif %}</dt>

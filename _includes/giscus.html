@@ -1,0 +1,76 @@
+{% assign g = site.giscus %}
+{% assign g_is_zh = false %}
+{% if page.lang == "zh" %}{% assign g_is_zh = true %}{% endif %}
+{% assign g_category = g.category | default: "Announcements" %}
+{% assign g_category_id = g.category_id %}
+{% if include.mode == "guestbook" %}
+  {% if g.guestbook_category and g.guestbook_category != "" %}
+    {% assign g_category = g.guestbook_category %}
+  {% endif %}
+  {% if g.guestbook_category_id and g.guestbook_category_id != "" %}
+    {% assign g_category_id = g.guestbook_category_id %}
+  {% endif %}
+{% endif %}
+
+<section class="giscus-section" id="comments" aria-label="{% if g_is_zh %}评论区{% else %}Comments{% endif %}">
+  <div class="giscus-section__header">
+    <h2>
+      <i class="fas fa-comments" aria-hidden="true"></i>
+      {% if include.mode == "guestbook" %}
+        {% if g_is_zh %}留言板{% else %}Leave a Message{% endif %}
+      {% else %}
+        {% if g_is_zh %}评论交流{% else %}Comments{% endif %}
+      {% endif %}
+    </h2>
+    <span class="giscus-section__hint">
+      {% if g_is_zh %}基于 GitHub Discussions · 支持 Markdown{% else %}Powered by GitHub Discussions · Markdown supported{% endif %}
+    </span>
+  </div>
+
+  {% if g.repo_id and g.repo_id != "" and g_category_id and g_category_id != "" %}
+  <div class="giscus-container" id="giscus-thread"></div>
+  <script>
+    (function () {
+      var container = document.getElementById("giscus-thread");
+      if (!container) return;
+      var theme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark_dimmed" : "light";
+      var script = document.createElement("script");
+      script.src = "https://giscus.app/client.js";
+      script.async = true;
+      script.crossOrigin = "anonymous";
+      script.setAttribute("data-repo", "{{ g.repo }}");
+      script.setAttribute("data-repo-id", "{{ g.repo_id }}");
+      script.setAttribute("data-category", "{{ g_category }}");
+      script.setAttribute("data-category-id", "{{ g_category_id }}");
+      script.setAttribute("data-mapping", "{{ include.mapping | default: g.mapping | default: 'pathname' }}");
+      {% if include.term %}
+      script.setAttribute("data-term", "{{ include.term }}");
+      {% endif %}
+      script.setAttribute("data-strict", "0");
+      script.setAttribute("data-reactions-enabled", "{{ g.reactions_enabled | default: '1' }}");
+      script.setAttribute("data-emit-metadata", "{{ g.emit_metadata | default: '0' }}");
+      script.setAttribute("data-input-position", "{{ g.input_position | default: 'top' }}");
+      script.setAttribute("data-theme", theme);
+      script.setAttribute("data-lang", "{% if g_is_zh %}{{ g.lang_zh | default: 'zh-CN' }}{% else %}{{ g.lang_en | default: 'en' }}{% endif %}");
+      script.setAttribute("data-loading", "lazy");
+      container.appendChild(script);
+    })();
+  </script>
+  {% else %}
+  <div class="giscus-placeholder">
+    {% if g_is_zh %}
+    <p><strong>评论区已就绪，还差最后一步配置：</strong></p>
+    <ol>
+      <li>在 GitHub 仓库 <code>{{ g.repo }}</code> 的 <strong>Settings → Features</strong> 中开启 <strong>Discussions</strong>，并安装 <a href="https://github.com/apps/giscus" target="_blank" rel="noopener">Giscus App</a>。</li>
+      <li>打开 <a href="https://giscus.app/zh-CN" target="_blank" rel="noopener">giscus.app</a>，获取 <code>repo_id</code> 和 <code>category_id</code>，填入 <code>_config.yml</code> 的 <code>giscus</code> 字段后重新部署即可。</li>
+    </ol>
+    {% else %}
+    <p><strong>Comments are ready — one last configuration step:</strong></p>
+    <ol>
+      <li>Enable <strong>Discussions</strong> in <code>{{ g.repo }}</code> (<strong>Settings → Features</strong>) and install the <a href="https://github.com/apps/giscus" target="_blank" rel="noopener">Giscus App</a>.</li>
+      <li>Visit <a href="https://giscus.app" target="_blank" rel="noopener">giscus.app</a> to obtain your <code>repo_id</code> and <code>category_id</code>, then fill them under <code>giscus:</code> in <code>_config.yml</code>.</li>
+    </ol>
+    {% endif %}
+  </div>
+  {% endif %}
+</section>

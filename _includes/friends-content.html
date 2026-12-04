@@ -1,0 +1,80 @@
+{% assign is_zh = false %}
+{% if page.lang == "zh" %}{% assign is_zh = true %}{% endif %}
+{% assign friends = site.data.friends %}
+{% assign site_base = site.url | default: "https://zixiangzhouscau.github.io" %}
+
+<div class="ed-extra-page">
+  <header class="ed-extra-hero">
+    <span class="ed-extra-kicker">/friends</span>
+    <h1>{% if is_zh %}友情链接{% else %}Friends &amp; Blogroll{% endif %}</h1>
+    <p class="ed-extra-lead">
+      {% if is_zh %}
+      一些同行、朋友、母校与常去逛的独立站点。也欢迎在留言板留下你的博客地址交换友链。
+      {% else %}
+      Peers, institutions, and independent blogs worth visiting. Feel free to leave your site in the Guestbook to exchange links.
+      {% endif %}
+    </p>
+  </header>
+
+  {% for group in friends.groups %}
+  <section class="ed-extra-section" id="{{ group.id }}">
+    <h2 class="ed-extra-section__title">{% if is_zh %}{{ group.title_zh }}{% else %}{{ group.title_en }}{% endif %}</h2>
+    <div class="ed-friends-grid">
+      {% for item in group.links %}
+      {% assign link_href = item.url %}
+      {% unless is_zh %}{% if item.url_en %}{% assign link_href = item.url_en %}{% endif %}{% endunless %}
+      {% assign is_internal = false %}
+      {% assign first_char = link_href | slice: 0, 1 %}
+      {% if first_char == "/" %}{% assign is_internal = true %}{% endif %}
+      <a class="ed-friend-card" href="{% if is_internal %}{{ link_href | relative_url }}{% else %}{{ link_href }}{% endif %}" target="{% if is_internal %}_self{% else %}_blank{% endif %}"{% unless is_internal %} rel="noopener"{% endunless %}>
+        <div class="ed-friend-card__avatar">
+          {% if item.avatar and item.avatar != "" %}
+          <img src="{{ item.avatar }}" alt="{{ item.name }}" loading="lazy">
+          {% else %}
+          <span>{{ item.name | slice: 0, 1 }}</span>
+          {% endif %}
+        </div>
+        <div class="ed-friend-card__body">
+          <div class="ed-friend-card__name">{% if is_zh %}{{ item.name }}{% else %}{{ item.name_en | default: item.name }}{% endif %}</div>
+          <p class="ed-friend-card__desc">{% if is_zh %}{{ item.desc_zh }}{% else %}{{ item.desc_en }}{% endif %}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+
+  <section class="ed-extra-section ed-exchange-card" id="exchange">
+    <div class="ed-exchange-card__head">
+      <h2><i class="fas fa-handshake" aria-hidden="true"></i> {% if is_zh %}交换友链 · 本站信息{% else %}Exchange Links · Site Info{% endif %}</h2>
+      <button type="button" class="ed-copy-btn" data-copy-text="Name: Zixiang Zhou (周子翔)&#10;URL: {{ site_base }}/&#10;Avatar: {{ site_base }}{{ site.author.avatar }}&#10;Bio: GIS · 3D Reconstruction · Robotics · Embodied AI" data-copied-label="{% if is_zh %}已复制信息{% else %}Copied!{% endif %}">
+        <i class="fas fa-copy" aria-hidden="true"></i> {% if is_zh %}一键复制{% else %}Copy Info{% endif %}
+      </button>
+    </div>
+    <dl class="ed-copyright-card__dl">
+      <div>
+        <dt>{% if is_zh %}站点名称{% else %}Name{% endif %}</dt>
+        <dd>{% if is_zh %}周子翔 · Zixiang Zhou{% else %}Zixiang Zhou{% endif %}</dd>
+      </div>
+      <div>
+        <dt>{% if is_zh %}站点链接{% else %}URL{% endif %}</dt>
+        <dd><code>{{ site_base }}/</code></dd>
+      </div>
+      <div>
+        <dt>{% if is_zh %}头像链接{% else %}Avatar{% endif %}</dt>
+        <dd><code>{{ site_base }}{{ site.author.avatar }}</code></dd>
+      </div>
+      <div>
+        <dt>{% if is_zh %}一句话简介{% else %}Bio{% endif %}</dt>
+        <dd>{% if is_zh %}GIS · 三维重建 · 机器人 · 低空具身智能{% else %}GIS · 3D Reconstruction · Robotics · Low-Altitude Embodied AI{% endif %}</dd>
+      </div>
+    </dl>
+    <p class="ed-exchange-card__cta">
+      {% if is_zh %}
+      想互换友链？欢迎直接前往 <a href="{{ '/zh/guestbook/' | relative_url }}" target="_self">留言板</a> 留下你的站点信息，或发邮件至 <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>。
+      {% else %}
+      Want to swap links? Drop your info on the <a href="{{ '/en/guestbook/' | relative_url }}" target="_self">Guestbook</a> or email <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>.
+      {% endif %}
+    </p>
+  </section>
+</div>
