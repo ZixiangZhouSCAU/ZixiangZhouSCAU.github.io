@@ -246,26 +246,56 @@
     var dockThemeBtn = document.getElementById("lmx-dock-theme");
     var dockPrintBtn = document.getElementById("lmx-dock-print");
 
+    // Smooth collapsible toggle for level-2 chapters (showing/hiding level-3 sections)
+    var toggles = Array.prototype.slice.call(document.querySelectorAll(".lmx-ch-toggle"));
+    toggles.forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var item = btn.closest(".lmx-ch-item");
+        if (!item) return;
+        var expanded = item.getAttribute("data-expanded") === "true";
+        item.setAttribute("data-expanded", expanded ? "false" : "true");
+        btn.setAttribute("aria-expanded", expanded ? "false" : "true");
+      });
+    });
+
     if (body) {
+      var h2List = Array.prototype.slice.call(body.querySelectorAll("h2"));
+      h2List.forEach(function (h, idx) {
+        h.setAttribute("id", "sec-" + idx);
+      });
+
       var headings = Array.prototype.slice.call(body.querySelectorAll("h2, h3"));
       if (headings.length) {
         var linkGroups = [];
 
-        // Bind existing static links inside #lmx-inline-toc (zero flash / zero re-render)
+        // Bind existing static links inside #lmx-inline-toc
         if (inlineToc) {
-          var staticLinks = Array.prototype.slice.call(inlineToc.querySelectorAll("a[data-toc-id]"));
+          var staticLinks = Array.prototype.slice.call(inlineToc.querySelectorAll("a[data-toc-idx]"));
           staticLinks.forEach(function (a) {
-            var targetId = a.getAttribute("data-toc-id");
-            var h = document.getElementById(targetId);
+            var idx = parseInt(a.getAttribute("data-toc-idx"), 10);
+            var h = h2List[idx];
             if (!h) return;
             a.addEventListener("click", function (e) {
               e.preventDefault();
               var top = h.getBoundingClientRect().top + window.scrollY - 76;
               window.scrollTo({ top: top, behavior: "smooth" });
-              if (history.replaceState) history.replaceState(null, "", "#" + targetId);
+              if (history.replaceState) history.replaceState(null, "", "#sec-" + idx);
             });
             linkGroups.push({ heading: h, link: a });
           });
+        }
+
+        // Scroll to hash anchor smoothly if navigated from another chapter
+        if (window.location.hash && /^#sec-\d+$/.test(window.location.hash)) {
+          var targetEl = document.getElementById(window.location.hash.slice(1));
+          if (targetEl) {
+            setTimeout(function () {
+              var top = targetEl.getBoundingClientRect().top + window.scrollY - 76;
+              window.scrollTo({ top: top, behavior: "smooth" });
+            }, 60);
+          }
         }
 
         // Populate floating TOC popover
@@ -274,7 +304,7 @@
           headings.forEach(function (h, idx) {
             var id = h.getAttribute("id");
             if (!id) {
-              id = "sec-" + idx;
+              id = "heading-" + idx;
               h.setAttribute("id", id);
             }
             var li = document.createElement("li");

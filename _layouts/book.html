@@ -79,24 +79,34 @@ layout: compress
                 {% assign ch_url = "/longmenxia/" | append: ch.slug | append: "/" %}
                 {% assign is_curr = false %}
                 {% if active_url == ch_url %}{% assign is_curr = true %}{% endif %}
-                <li class="{% if is_curr %}is-active{% endif %}">
-                  <a href="{{ ch_url | relative_url }}" target="_self">
-                    <span class="lmx-ch-name">{{ ch.title }}</span>
-                    {% if ch.status == "wip" %}
-                    <span class="lmx-dot lmx-dot--wip" title="持续补充中"></span>
-                    {% elsif ch.status == "open" %}
-                    <span class="lmx-dot lmx-dot--open" title="欢迎同学共创投稿"></span>
+                <li class="lmx-ch-item{% if is_curr %} is-active{% endif %}{% if ch.sections and ch.sections.size > 0 %} has-children{% endif %}" data-expanded="false">
+                  <div class="lmx-ch-row">
+                    <a class="lmx-ch-link" href="{{ ch_url | relative_url }}" target="_self">
+                      <span class="lmx-ch-name">{{ ch.title }}</span>
+                      {% if ch.status == "wip" %}
+                      <span class="lmx-dot lmx-dot--wip" title="持续补充中"></span>
+                      {% elsif ch.status == "open" %}
+                      <span class="lmx-dot lmx-dot--open" title="欢迎同学共创投稿"></span>
+                      {% endif %}
+                    </a>
+                    {% if ch.sections and ch.sections.size > 0 %}
+                    <button type="button" class="lmx-ch-toggle" aria-label="展开或收起小节" aria-expanded="false">
+                      <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    </button>
                     {% endif %}
-                  </a>
+                  </div>
                   {% if ch.sections and ch.sections.size > 0 %}
-                  <div class="lmx-inline-toc{% if is_curr %} is-current{% endif %}"{% if is_curr %} id="lmx-inline-toc"{% endif %}>
-                    <ul>
-                      {% for sec in ch.sections %}
-                      <li>
-                        <a href="{% if is_curr %}#{{ sec.id }}{% else %}{{ ch_url | relative_url }}#{{ sec.id }}{% endif %}" data-toc-id="{{ sec.id }}" target="_self">{{ sec.title }}</a>
-                      </li>
-                      {% endfor %}
-                    </ul>
+                  <div class="lmx-inline-toc-wrap">
+                    <div class="lmx-inline-toc{% if is_curr %} is-current{% endif %}"{% if is_curr %} id="lmx-inline-toc"{% endif %}>
+                      <ul>
+                        {% for sec in ch.sections %}
+                        {% assign sec_idx = forloop.index0 %}
+                        <li>
+                          <a href="{% if is_curr %}#sec-{{ sec_idx }}{% else %}{{ ch_url | relative_url }}#sec-{{ sec_idx }}{% endif %}" data-toc-idx="{{ sec_idx }}" target="_self">{{ sec.title }}</a>
+                        </li>
+                        {% endfor %}
+                      </ul>
+                    </div>
                   </div>
                   {% endif %}
                 </li>
