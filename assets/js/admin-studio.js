@@ -95,15 +95,27 @@
     return btoa(binary);
   }
 
+  function showEl(el) {
+    if (!el) return;
+    el.hidden = false;
+    el.classList.remove("is-hidden");
+  }
+
+  function hideEl(el) {
+    if (!el) return;
+    el.hidden = true;
+    el.classList.add("is-hidden");
+  }
+
   /* ---------- Toast & Theme ---------- */
   var toastTimer = null;
   function showToast(html, isError) {
     els.toast.innerHTML = html;
     els.toast.className = "studio-toast" + (isError ? " studio-toast--error" : "");
-    els.toast.hidden = false;
+    showEl(els.toast);
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () {
-      els.toast.hidden = true;
+      hideEl(els.toast);
     }, isError ? 5000 : 3800);
   }
 
@@ -155,7 +167,7 @@
 
   function verifyAndLogin(token, persist) {
     state.token = token.trim();
-    els.loginError.hidden = true;
+    hideEl(els.loginError);
     els.loginBtn.disabled = true;
     els.loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 正在验证 GitHub 身份...';
 
@@ -184,17 +196,17 @@
         } catch (e) {}
 
         els.userBadge.innerHTML = '<i class="fab fa-github"></i> ' + state.user.login;
-        els.loginView.hidden = true;
-        els.studioView.hidden = false;
+        hideEl(els.loginView);
+        showEl(els.studioView);
         loadFolder(state.folder);
       })
       .catch(function (err) {
         state.token = "";
         clearStoredToken();
         els.loginError.textContent = "登录失败：" + err.message;
-        els.loginError.hidden = false;
-        els.loginView.hidden = false;
-        els.studioView.hidden = true;
+        showEl(els.loginError);
+        showEl(els.loginView);
+        hideEl(els.studioView);
       })
       .finally(function () {
         els.loginBtn.disabled = false;
@@ -283,7 +295,8 @@
 
   function setDirty(flag) {
     state.isDirty = flag;
-    els.dirtyBadge.hidden = !flag;
+    if (flag) showEl(els.dirtyBadge);
+    else hideEl(els.dirtyBadge);
   }
 
   /* ---------- Preview ---------- */
@@ -517,8 +530,8 @@
     state.token = "";
     state.user = null;
     els.tokenInput.value = "";
-    els.studioView.hidden = true;
-    els.loginView.hidden = false;
+    hideEl(els.studioView);
+    showEl(els.loginView);
   });
 
   els.sidebarToggleBtn.addEventListener("click", function () {
@@ -587,14 +600,14 @@
     els.newFolder.value = state.folder === "_articles" ? "_articles" : "_longmenxia";
     els.newTitle.value = "";
     els.newSlug.value = "";
-    els.newModal.hidden = false;
+    showEl(els.newModal);
     els.newTitle.focus();
   });
-  els.modalClose.addEventListener("click", function () { els.newModal.hidden = true; });
-  els.modalCancel.addEventListener("click", function () { els.newModal.hidden = true; });
+  els.modalClose.addEventListener("click", function () { hideEl(els.newModal); });
+  els.modalCancel.addEventListener("click", function () { hideEl(els.newModal); });
   els.newFileForm.addEventListener("submit", function (e) {
     e.preventDefault();
-    els.newModal.hidden = true;
+    hideEl(els.newModal);
     createNewDraft(els.newFolder.value, els.newTitle.value.trim(), els.newSlug.value.trim());
   });
 

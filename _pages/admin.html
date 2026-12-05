@@ -20,7 +20,7 @@ permalink: /admin/
     })();
   </script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="{{ '/assets/css/admin-studio.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/admin-studio.css' | relative_url }}?v=2">
 </head>
 <body class="studio-body">
 
@@ -49,7 +49,7 @@ permalink: /admin/
           <span>在此浏览器记住登录（仅存本机 <code>localStorage</code>，不上传任何服务器）</span>
         </label>
 
-        <div id="login-error" class="login-error" hidden></div>
+        <div id="login-error" class="login-error is-hidden" hidden></div>
 
         <button type="submit" id="login-btn" class="btn-primary btn-full">
           <i class="fas fa-lock-open"></i> 验证身份并进入后台
@@ -75,8 +75,7 @@ permalink: /admin/
   </main>
 
   <!-- ============ Main Studio Workspace ============ -->
-  <div id="studio-view" class="studio-view" hidden>
-    <!-- Top Header -->
+  <div id="studio-view" class="studio-view is-hidden" hidden>
     <header class="studio-topbar">
       <div class="studio-topbar__left">
         <button type="button" id="sidebar-toggle-btn" class="icon-btn" title="展开/收起文件栏">
@@ -84,7 +83,7 @@ permalink: /admin/
         </button>
         <span class="studio-logo"><i class="fas fa-feather-alt"></i> Studio</span>
         <span class="studio-filepath" id="current-filepath">未选择文件</span>
-        <span class="dirty-badge" id="dirty-badge" hidden>未保存</span>
+        <span class="dirty-badge is-hidden" id="dirty-badge" hidden>未保存</span>
       </div>
 
       <div class="studio-topbar__right">
@@ -114,9 +113,7 @@ permalink: /admin/
       </div>
     </header>
 
-    <!-- Workspace Body -->
     <div class="studio-main">
-      <!-- Left File Tree Sidebar -->
       <aside class="studio-sidebar" id="studio-sidebar">
         <div class="sidebar-controls">
           <div class="folder-tabs" role="tablist">
@@ -144,9 +141,7 @@ permalink: /admin/
         </div>
       </aside>
 
-      <!-- Editor & Preview Split -->
       <section class="studio-workspace" id="studio-workspace" data-mode="split">
-        <!-- Markdown Toolbar -->
         <div class="md-toolbar">
           <button type="button" data-md="h2" title="二级标题">H2</button>
           <button type="button" data-md="h3" title="三级标题">H3</button>
@@ -183,7 +178,7 @@ permalink: /admin/
   </div>
 
   <!-- New File Modal -->
-  <div id="new-modal" class="modal-backdrop" hidden>
+  <div id="new-modal" class="modal-backdrop is-hidden" hidden>
     <div class="modal-card">
       <div class="modal-head">
         <h3>新建文档</h3>
@@ -210,10 +205,9 @@ permalink: /admin/
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="studio-toast" hidden></div>
+  <div id="toast" class="studio-toast is-hidden" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-  <script src="{{ '/assets/js/admin-studio.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/admin-studio.js' | relative_url }}?v=2"></script>
 </body>
 </html>
