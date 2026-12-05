@@ -1,4 +1,4 @@
-﻿---
+---
 title: "行业全景与毕业出路决策"
 part_label: "卷一 · 认知与行业全景"
 status: "done"

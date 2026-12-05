@@ -1,4 +1,4 @@
-﻿---
+---
 title: "地测遥强校图谱与择校维度"
 part_label: "卷二 · 升学之路"
 status: "wip"

@@ -1,4 +1,4 @@
-﻿---
+---
 title: "附录 B：共创者名单与投稿指南"
 part_label: "卷五 · 活水数据库与共创"
 status: "done"

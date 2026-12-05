@@ -1,4 +1,4 @@
-﻿---
+---
 title: "考研与境外留学申请（征稿共建）"
 part_label: "卷二 · 升学之路"
 status: "open"

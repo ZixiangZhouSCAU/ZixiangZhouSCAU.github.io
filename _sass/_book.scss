@@ -84,7 +84,15 @@ body.lmx-book-page {
 .lmx-part__num {
   font-variant-numeric: tabular-nums;
   font-weight: 800;
-  color: #1f2328;
+  color: #1f4e5f;
+  margin-right: 2px;
+}
+
+.lmx-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  opacity: 0.78;
+  margin-right: 4px;
 }
 
 .lmx-part__sep {

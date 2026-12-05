@@ -1,4 +1,4 @@
-﻿---
+---
 title: "2026 各院校夏令营见闻"
 part_label: "卷二 · 升学之路"
 status: "wip"
