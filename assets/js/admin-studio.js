@@ -15,6 +15,7 @@
     user: null,
     folder: "_longmenxia",
     files: [],
+    titleCache: {},
     currentPath: "",
     currentSha: "",
     originalContent: "",
@@ -214,6 +215,48 @@
       });
   }
 
+  var DATA_LABELS = {
+    "longmenxia.yml": "《龙门下》全书目录",
+    "uses.yml": "装备与工具栈 (/uses)",
+    "friends.yml": "友情链接 (/friends)",
+    "navigation.yml": "顶部导航栏",
+    "albums.yml": "相册与足迹数据",
+    "experience.yml": "经历数据 (EN)",
+    "experience_zh.yml": "经历数据 (中文)",
+    "music.yml": "主页音乐列表"
+  };
+
+  function extractTitleFromMd(text) {
+    var m = text.match(/^---[\s\S]*?\r?\ntitle\s*:\s*["']?([^"'\r\n]+)["']?/);
+    return m ? m[1].trim() : "";
+  }
+
+  function hydrateTitles(files) {
+    var targets = files.filter(function (f) {
+      if (state.titleCache[f.path]) return false;
+      if (DATA_LABELS[f.name]) {
+        state.titleCache[f.path] = DATA_LABELS[f.name];
+        return false;
+      }
+      return /\.md$/i.test(f.name);
+    });
+    if (!targets.length) return;
+
+    Promise.all(
+      targets.map(function (f) {
+        return ghFetch("/repos/" + OWNER + "/" + REPO + "/contents/" + encodeURI(f.path) + "?ref=" + BRANCH)
+          .then(function (data) {
+            var text = base64ToUtf8(data.content || "");
+            var title = extractTitleFromMd(text);
+            if (title) state.titleCache[f.path] = title;
+          })
+          .catch(function () {});
+      })
+    ).then(function () {
+      renderFileList();
+    });
+  }
+
   /* ---------- File Tree & File Loading ---------- */
   function loadFolder(folder) {
     state.folder = folder;
@@ -230,6 +273,7 @@
             return folder === "_articles" ? b.name.localeCompare(a.name) : a.name.localeCompare(b.name);
           });
         renderFileList();
+        hydrateTitles(state.files);
       })
       .catch(function (err) {
         els.fileList.innerHTML = '<li class="file-list__empty">加载失败：' + err.message + "</li>";
@@ -239,7 +283,9 @@
   function renderFileList() {
     var q = (els.fileSearch.value || "").trim().toLowerCase();
     var list = state.files.filter(function (f) {
-      return !q || f.name.toLowerCase().indexOf(q) !== -1;
+      if (!q) return true;
+      var t = (state.titleCache[f.path] || "").toLowerCase();
+      return f.name.toLowerCase().indexOf(q) !== -1 || t.indexOf(q) !== -1;
     });
 
     if (!list.length) {
@@ -253,7 +299,17 @@
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "file-item" + (file.path === state.currentPath ? " is-active" : "");
-      btn.innerHTML = '<span class="file-item__name">' + file.name + "</span>";
+
+      var titleSpan = document.createElement("span");
+      titleSpan.className = "file-item__title";
+      titleSpan.textContent = state.titleCache[file.path] || file.name;
+
+      var nameSpan = document.createElement("span");
+      nameSpan.className = "file-item__name";
+      nameSpan.textContent = file.name;
+
+      btn.appendChild(titleSpan);
+      btn.appendChild(nameSpan);
       btn.addEventListener("click", function () {
         openFile(file.path);
       });
@@ -354,6 +410,8 @@
         state.currentSha = res.content.sha;
         state.originalContent = content;
         state.isNewFile = false;
+        var updatedTitle = extractTitleFromMd(content);
+        if (updatedTitle) state.titleCache[state.currentPath] = updatedTitle;
         setDirty(false);
         els.commitMsg.value = "";
         els.deleteFileBtn.disabled = false;

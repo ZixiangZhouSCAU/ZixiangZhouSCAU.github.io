@@ -492,9 +492,18 @@ html, body {
   color: var(--st-accent);
 }
 
+.file-item__title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.38;
+  color: inherit;
+  word-break: break-word;
+}
+
 .file-item__name {
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  color: var(--st-muted);
   word-break: break-all;
 }
 
