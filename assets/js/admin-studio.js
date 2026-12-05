@@ -160,20 +160,20 @@
     els.loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 正在验证 GitHub 身份...';
 
     return Promise.all([
-      ghFetch("/user"),
-      ghFetch("/repos/" + OWNER + "/" + REPO)
+      ghFetch("/repos/" + OWNER + "/" + REPO),
+      ghFetch("/user").catch(function () { return null; })
     ])
       .then(function (results) {
-        var user = results[0];
-        var repo = results[1];
-        if (!user || !user.login || user.login.toLowerCase() !== OWNER.toLowerCase()) {
+        var repo = results[0];
+        var user = results[1];
+        if (user && user.login && user.login.toLowerCase() !== OWNER.toLowerCase()) {
           throw new Error("身份校验未通过：仅允许仓库主人 " + OWNER + " 登录。");
         }
-        if (repo.permissions && repo.permissions.push === false) {
+        if (!repo || !repo.permissions || repo.permissions.push !== true) {
           throw new Error("该令牌缺少仓库写入权限，请确保 Contents 权限为 Read and write。");
         }
 
-        state.user = user;
+        state.user = user || { login: OWNER };
         clearStoredToken();
         try {
           if (persist) {
@@ -183,7 +183,7 @@
           }
         } catch (e) {}
 
-        els.userBadge.innerHTML = '<i class="fab fa-github"></i> ' + user.login;
+        els.userBadge.innerHTML = '<i class="fab fa-github"></i> ' + state.user.login;
         els.loginView.hidden = true;
         els.studioView.hidden = false;
         loadFolder(state.folder);
