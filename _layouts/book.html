@@ -88,8 +88,16 @@ layout: compress
                     <span class="lmx-dot lmx-dot--open" title="欢迎同学共创投稿"></span>
                     {% endif %}
                   </a>
-                  {% if is_curr %}
-                  <div id="lmx-inline-toc" class="lmx-inline-toc"></div>
+                  {% if ch.sections and ch.sections.size > 0 %}
+                  <div class="lmx-inline-toc{% if is_curr %} is-current{% endif %}"{% if is_curr %} id="lmx-inline-toc"{% endif %}>
+                    <ul>
+                      {% for sec in ch.sections %}
+                      <li>
+                        <a href="{% if is_curr %}#{{ sec.id }}{% else %}{{ ch_url | relative_url }}#{{ sec.id }}{% endif %}" data-toc-id="{{ sec.id }}" target="_self">{{ sec.title }}</a>
+                      </li>
+                      {% endfor %}
+                    </ul>
+                  </div>
                   {% endif %}
                 </li>
                 {% endfor %}

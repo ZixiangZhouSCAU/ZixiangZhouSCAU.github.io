@@ -1,4 +1,4 @@
-# 《龙门下》全书目录与共创元数据
+# 《龙门下》全书目录与共创元数据（含静态二级目录，零延迟直出）
 version: "v0.1"
 updated: "2026.12"
 title: "龙门下"
@@ -19,6 +19,9 @@ parts:
       - slug: "00-preface"
         title: "前言：龙门之下的景观"
         status: "done"
+        sections:
+          - { title: "本书架构（五卷全景体系）", id: "book-structure" }
+          - { title: "致谢与共创寄语", id: "acknowledgements" }
 
   - id: part-1
     label: "卷一"
@@ -26,11 +29,20 @@ parts:
     desc: "先看清地信测绘的五条毕业出路与真实岗位图谱，再决定要不要跃龙门。"
     chapters:
       - slug: "01-career-landscape"
-        title: "第一章 行业全景与毕业出路决策"
+        title: "行业全景与毕业出路决策"
         status: "done"
+        sections:
+          - { title: "地信测绘毕业的五条核心出路", id: "five-paths" }
+          - { title: "地信测绘真实岗位图谱", id: "job-map" }
+          - { title: "给大一大二同学的一条行动建议", id: "action-tips" }
       - slug: "02-motivation-and-risks"
-        title: "第二章 推免的动机、收益与代价"
+        title: "推免的动机、收益与代价"
         status: "done"
+        sections:
+          - { title: "为什么提升学历", id: "why-grad-school" }
+          - { title: "什么样的人适合推免", id: "who-fits" }
+          - { title: "推免的优点", id: "pros" }
+          - { title: "推免需要承受的代价", id: "costs" }
 
   - id: part-2
     label: "卷二"
@@ -38,26 +50,53 @@ parts:
     desc: "覆盖推免规则、学科代码与学专硕、选方向与套磁、择校、2026 实战见闻与心态；预留考研/留学共创位。"
     chapters:
       - slug: "03-baoyan-rules"
-        title: "第三章 推免规则与名额趋势解读"
+        title: "推免规则与名额趋势解读"
         status: "done"
+        sections:
+          - { title: "资环学院内部推免细则解读", id: "college-rules" }
+          - { title: "学院推免名额分配情况与趋势", id: "quota-trends" }
+          - { title: "推免全流程时间线", id: "timeline" }
       - slug: "04-discipline-and-advisor"
-        title: "第四章 学科体系、选方向、选导师与套磁"
+        title: "学科体系、选方向、选导师与套磁"
         status: "done"
+        sections:
+          - { title: "地信测绘遥感学科分类体系", id: "discipline-system" }
+          - { title: "学硕与专硕的区别", id: "academic-vs-pro" }
+          - { title: "如何选择一个适合自己的方向", id: "choose-direction" }
+          - { title: "如何选择导师", id: "choose-advisor" }
+          - { title: "如何提前和导师 Touch（套磁）", id: "cold-email" }
+          - { title: "套磁情况汇总", id: "outreach-summary" }
       - slug: "05-school-selection"
-        title: "第五章 地测遥强校图谱与择校维度"
+        title: "地测遥强校图谱与择校维度"
         status: "wip"
+        sections:
+          - { title: "择校需要考虑的四大因素", id: "factors" }
+          - { title: "地测遥强校名单与特色速览", id: "top-schools" }
       - slug: "06-summer-camp-2026"
-        title: "第六章 2026 各院校夏令营见闻"
+        title: "2026 各院校夏令营见闻"
         status: "wip"
+        sections:
+          - { title: "作者背景与入营情况总览", id: "camp-overview" }
+          - { title: "各院校夏令营见闻", id: "camp-notes" }
+          - { title: "夏令营总结", id: "camp-summary" }
       - slug: "07-pre-admission-2026"
-        title: "第七章 2026 各院校预推免见闻与真题"
+        title: "2026 各院校预推免见闻与真题"
         status: "wip"
+        sections:
+          - { title: "2026 年预推免投递与结果一览", id: "pre-overview" }
+          - { title: "各院校预推免见闻与面试真题", id: "pre-questions" }
       - slug: "08-mindset"
-        title: "第八章 准备推免时的心态调适"
+        title: "准备推免时的心态调适"
         status: "done"
+        sections:
+          - { title: "不要把往届去向当作默认定位", id: "no-blind-benchmark" }
+          - { title: "分清已确认事实与道听途说", id: "facts-vs-rumors" }
       - slug: "09-kaoyan-and-abroad"
-        title: "第九章 考研与境外留学申请（征稿共建）"
+        title: "考研与境外留学申请（征稿共建）"
         status: "open"
+        sections:
+          - { title: "考研篇（规划大纲）", id: "kaoyan-outline" }
+          - { title: "境外与港澳硕士申请篇", id: "abroad-outline" }
 
   - id: part-3
     label: "卷三"
@@ -65,8 +104,12 @@ parts:
     desc: "写给直接就业、寻找实习或准备考公/事业编的地信测绘同学。"
     chapters:
       - slug: "10-industry-and-civil-service"
-        title: "第十章 实习、企业求职与体制内指南"
+        title: "实习、企业求职与体制内指南"
         status: "open"
+        sections:
+          - { title: "实习怎么找：从院所到科技公司", id: "internships" }
+          - { title: "企业求职赛道拆解", id: "industry-tracks" }
+          - { title: "考公、选调与事业单位", id: "civil-service" }
 
   - id: part-4
     label: "卷四"
@@ -74,8 +117,12 @@ parts:
     desc: "科研入门、学科竞赛得分攻略、核心技能树与转专业/跨学科突围。"
     chapters:
       - slug: "11-research-and-competitions"
-        title: "第十一章 科研、竞赛与本科四年路线图"
+        title: "科研、竞赛与本科四年路线图"
         status: "wip"
+        sections:
+          - { title: "学科竞赛经历与拿分策略", id: "competitions" }
+          - { title: "科研经历分享", id: "research" }
+          - { title: "地信测绘本科四年行动路线图", id: "four-year-roadmap" }
 
   - id: part-5
     label: "卷五"
@@ -85,9 +132,20 @@ parts:
       - slug: "12-alumni-destinations"
         title: "附录 A：地信专业往届去向表（脱敏版）"
         status: "wip"
+        sections:
+          - { title: "2022 级（部分推免去向）", id: "class-2022" }
+          - { title: "2023 级及后续去向", id: "class-2023" }
       - slug: "13-contributing"
         title: "附录 B：共创者名单与投稿指南"
         status: "done"
+        sections:
+          - { title: "共创者名单", id: "contributors" }
+          - { title: "我们最欢迎哪些投稿", id: "wanted-topics" }
+          - { title: "如何参与共创", id: "how-to-contribute" }
       - slug: "14-afterword"
         title: "后记：亦余心之所善兮"
         status: "done"
+        sections:
+          - { title: "转专业：病床上的综合第一", id: "major-transfer" }
+          - { title: "两个转折点", id: "turning-points" }
+          - { title: "写在最后", id: "closing" }

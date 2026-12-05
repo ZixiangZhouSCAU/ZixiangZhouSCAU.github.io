@@ -250,12 +250,31 @@
       var headings = Array.prototype.slice.call(body.querySelectorAll("h2, h3"));
       if (headings.length) {
         var linkGroups = [];
-        function buildTocList() {
+
+        // Bind existing static links inside #lmx-inline-toc (zero flash / zero re-render)
+        if (inlineToc) {
+          var staticLinks = Array.prototype.slice.call(inlineToc.querySelectorAll("a[data-toc-id]"));
+          staticLinks.forEach(function (a) {
+            var targetId = a.getAttribute("data-toc-id");
+            var h = document.getElementById(targetId);
+            if (!h) return;
+            a.addEventListener("click", function (e) {
+              e.preventDefault();
+              var top = h.getBoundingClientRect().top + window.scrollY - 76;
+              window.scrollTo({ top: top, behavior: "smooth" });
+              if (history.replaceState) history.replaceState(null, "", "#" + targetId);
+            });
+            linkGroups.push({ heading: h, link: a });
+          });
+        }
+
+        // Populate floating TOC popover
+        if (popoverToc) {
           var ul = document.createElement("ul");
           headings.forEach(function (h, idx) {
             var id = h.getAttribute("id");
             if (!id) {
-              id = "sec-" + idx + "-" + (h.textContent || "").trim().slice(0, 18).replace(/[^\w\u4e00-\u9fa5-]+/g, "-");
+              id = "sec-" + idx;
               h.setAttribute("id", id);
             }
             var li = document.createElement("li");
@@ -274,16 +293,8 @@
             ul.appendChild(li);
             linkGroups.push({ heading: h, link: a });
           });
-          return ul;
-        }
-
-        if (inlineToc) {
-          inlineToc.innerHTML = "";
-          inlineToc.appendChild(buildTocList());
-        }
-        if (popoverToc) {
           popoverToc.innerHTML = "";
-          popoverToc.appendChild(buildTocList());
+          popoverToc.appendChild(ul);
         }
 
         if ("IntersectionObserver" in window && linkGroups.length) {
