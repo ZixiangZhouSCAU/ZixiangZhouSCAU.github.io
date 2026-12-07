@@ -165,6 +165,9 @@ defaults:
 
 
 # Collections
+# 设为 true 时，《龙门下》对外仅显示“撰写中/即将上线”简介页；设为 false 即可正式公开全书正文
+longmenxia_locked: true
+
 collections:
   articles:
     output: true

@@ -13,7 +13,7 @@ main:
     url: "/articles/"
 
   - title: "Handbook"
-    title_zh: "龙门下"
+    title_zh: "《龙门下》"
     url: "/longmenxia/"
 
   - title: "About"

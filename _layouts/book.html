@@ -14,6 +14,63 @@ layout: compress
     {% include masthead.html %}
 
     {% assign book = site.data.longmenxia %}
+    {% if site.longmenxia_locked %}
+    <div id="main" role="main" class="lmx-locked-shell">
+      <div class="lmx-locked-card">
+        {% if page.lang == "en" %}
+        <span class="lmx-locked-badge"><i class="fas fa-pen-nib" aria-hidden="true"></i> Work in Progress · Coming Soon</span>
+        <h1 class="lmx-locked-title">《Longmenxia》 (《龙门下》)</h1>
+        <p class="lmx-locked-subtitle">{{ book.subtitle_en }}</p>
+        <div class="lmx-locked-notice">
+          <p>This handbook is currently being written, revised, and polished, so its chapters are not yet open to the public. It will be launching soon — stay tuned.</p>
+        </div>
+        <p class="lmx-locked-summary">
+          <strong>About this book:</strong> 《龙门下》 is an open-source career planning and graduate admissions handbook tailored for undergraduate students in Geographic Information Science (GIS), Surveying Engineering, and Remote Sensing. Anchored in real-world 2026 graduate recommendation (Baoyan) experiences, it maps out five core career paths, decodes admissions rules and school selection, and covers graduate entrance exams, study abroad, industry jobs, civil service, undergraduate research, and alumni destinations.
+        </p>
+        <div class="lmx-locked-actions">
+          <a class="lmx-locked-btn lmx-locked-btn--primary" href="{{ '/admin/' | relative_url }}" target="_self">
+            <i class="fas fa-lock-open" aria-hidden="true"></i> Author Edit Mode
+          </a>
+          <a class="lmx-locked-btn lmx-locked-btn--ghost" href="{{ '/en/' | relative_url }}" target="_self">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Home
+          </a>
+        </div>
+        {% else %}
+        <span class="lmx-locked-badge"><i class="fas fa-pen-nib" aria-hidden="true"></i> 正在撰写打磨中 · 即将上线</span>
+        <h1 class="lmx-locked-title">《{{ book.title }}》</h1>
+        <p class="lmx-locked-subtitle">{{ book.subtitle }}</p>
+        <div class="lmx-locked-notice">
+          <p>本书目前仍在持续撰写、校对与完善中，暂未对外公开正文内容，很快就会正式上线，敬请期待。</p>
+        </div>
+        <p class="lmx-locked-summary">
+          <strong>这是一本怎样的书：</strong>《龙门下》是一本面向地理信息科学、测绘工程、遥感科学与技术专业同学的职业规划与升学开源手册。全书以 2026 年推免实战为主干，系统梳理地信测绘的行业全景与五条毕业出路，涵盖保研规则解读、学专硕与学科代码、选方向与套磁择校、夏令营与预推免见闻、考研与留学、直接就业与考公，以及本科科研竞赛修炼与往届去向参考，希望能为后来者描绘一幅真实的「龙门之下」全景图。
+        </p>
+        <div class="lmx-locked-actions">
+          <a class="lmx-locked-btn lmx-locked-btn--primary" href="{{ '/admin/' | relative_url }}" target="_self">
+            <i class="fas fa-edit" aria-hidden="true"></i> 进入修改模式
+          </a>
+          <a class="lmx-locked-btn lmx-locked-btn--ghost" href="{{ '/' | relative_url }}" target="_self">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i> 返回首页
+          </a>
+        </div>
+        <p class="lmx-locked-auth-hint" id="lmx-locked-auth-hint" hidden>
+          <i class="fas fa-check-circle" aria-hidden="true"></i> 已检测到作者登录状态，点击「进入修改模式」即可查看与修改全书正文。
+        </p>
+        {% endif %}
+      </div>
+      {% include footer-site.html %}
+    </div>
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("zz_studio_gh_token")) {
+            var hint = document.getElementById("lmx-locked-auth-hint");
+            if (hint) hint.hidden = false;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    {% else %}
     {% assign all_chapters = "" | split: "" %}
     {% for part in book.parts %}
       {% for ch in part.chapters %}
@@ -229,6 +286,7 @@ layout: compress
 
     <div class="reading-progress" aria-hidden="true"></div>
     <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top">&#8593;</button>
+    {% endif %}
 
     {% include scripts.html %}
   </body>

@@ -837,4 +837,160 @@ html[data-theme="dark"] {
     border-color: #26323d !important;
     h1 { color: #eef2f6 !important; }
   }
+
+  .lmx-locked-card {
+    background: #161d24 !important;
+    border-color: #26323d !important;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  .lmx-locked-title {
+    color: #eef2f6 !important;
+  }
+
+  .lmx-locked-subtitle {
+    color: #9aa7b4 !important;
+  }
+
+  .lmx-locked-badge {
+    background: #1d2d36 !important;
+    color: #84cde0 !important;
+  }
+
+  .lmx-locked-notice {
+    background: #1b242c !important;
+    border-left-color: #6bb5c9 !important;
+    color: #d6e0e9 !important;
+  }
+
+  .lmx-locked-summary {
+    color: #c5cfd8 !important;
+    strong { color: #eef2f6 !important; }
+  }
+
+  .lmx-locked-btn--ghost {
+    border-color: #2b3744 !important;
+    color: #c5cfd8 !important;
+    &:hover {
+      background: #1e2832 !important;
+      color: #eef2f6 !important;
+    }
+  }
+}
+
+/* ---------- Locked / Coming-Soon Gate ---------- */
+.lmx-locked-shell {
+  min-height: calc(100vh - 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 64px 20px 24px;
+}
+
+.lmx-locked-card {
+  width: 100%;
+  max-width: 680px;
+  margin: auto 0;
+  padding: 40px 42px;
+  background: #ffffff;
+  border: 1px solid #eaecef;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+.lmx-locked-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #eaf5f8;
+  color: #1f6f85;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.lmx-locked-title {
+  margin: 0 0 6px;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #1f2328;
+}
+
+.lmx-locked-subtitle {
+  margin: 0 0 22px;
+  font-size: 0.98rem;
+  color: #656d76;
+}
+
+.lmx-locked-notice {
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  background: #f6f8fa;
+  border-left: 3px solid #2b7a8e;
+  border-radius: 0 8px 8px 0;
+  color: #24292f;
+  font-size: 0.96rem;
+  line-height: 1.7;
+
+  p { margin: 0; }
+}
+
+.lmx-locked-summary {
+  margin: 0 0 28px;
+  font-size: 0.96rem;
+  line-height: 1.85;
+  color: #3b434b;
+}
+
+.lmx-locked-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.lmx-locked-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: all 0.16s ease;
+
+  &--primary {
+    background: #2b7a8e;
+    color: #ffffff !important;
+    &:hover {
+      background: #236576;
+    }
+  }
+
+  &--ghost {
+    border: 1px solid #d0d7de;
+    color: #24292f !important;
+    &:hover {
+      background: #f6f8fa;
+    }
+  }
+}
+
+.lmx-locked-auth-hint {
+  margin: 16px 0 0;
+  font-size: 0.85rem;
+  color: #1f7a4c;
+}
+
+@media (max-width: 600px) {
+  .lmx-locked-card {
+    padding: 28px 22px;
+  }
+  .lmx-locked-title {
+    font-size: 1.6rem;
+  }
 }
