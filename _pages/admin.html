@@ -21,7 +21,8 @@ permalink: /admin/
     })();
   </script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="{{ '/assets/css/admin-studio.css' | relative_url }}?v=3">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vditor@3.10.7/dist/index.css">
+  <link rel="stylesheet" href="{{ '/assets/css/admin-studio.css' | relative_url }}?v=4">
 </head>
 <body class="studio-body">
 
@@ -88,10 +89,9 @@ permalink: /admin/
       </div>
 
       <div class="studio-topbar__right">
-        <div class="view-switch" role="group" aria-label="编辑视图模式">
-          <button type="button" class="view-btn is-active" data-view="split" title="分屏模式">分屏</button>
-          <button type="button" class="view-btn" data-view="edit" title="纯编辑">编辑</button>
-          <button type="button" class="view-btn" data-view="preview" title="纯预览">预览</button>
+        <div class="view-switch" role="group" aria-label="编辑模式">
+          <button type="button" class="view-btn is-active" data-view="wysiwyg" title="思源笔记式所见即所得编辑">所见即所得</button>
+          <button type="button" class="view-btn" data-view="source" title="查看或编辑原始文本">源码</button>
         </div>
 
         <input type="text" id="commit-msg" class="commit-input" placeholder="提交说明（默认自动生成）">
@@ -128,10 +128,17 @@ permalink: /admin/
               <i class="fas fa-plus"></i> 新建
             </button>
           </div>
+          <div class="sidebar-mode-tabs" role="tablist" aria-label="侧栏视图">
+            <button type="button" class="sidebar-mode-btn is-active" data-sidebar-mode="tree"><i class="fas fa-folder-tree"></i> 文档目录</button>
+            <button type="button" class="sidebar-mode-btn" data-sidebar-mode="outline"><i class="fas fa-list-ul"></i> 本文大纲</button>
+          </div>
         </div>
 
         <ul id="file-list" class="file-list">
           <li class="file-list__empty">正在加载仓库文件...</li>
+        </ul>
+        <ul id="outline-list" class="outline-list is-hidden" hidden>
+          <li class="file-list__empty">打开任意 Markdown 文档后显示标题层级</li>
         </ul>
 
         <div class="sidebar-footer">
@@ -142,36 +149,30 @@ permalink: /admin/
         </div>
       </aside>
 
-      <section class="studio-workspace" id="studio-workspace" data-mode="split">
-        <div class="md-toolbar">
-          <button type="button" data-md="h2" title="二级标题">H2</button>
-          <button type="button" data-md="h3" title="三级标题">H3</button>
-          <button type="button" data-md="bold" title="加粗"><i class="fas fa-bold"></i></button>
-          <button type="button" data-md="italic" title="斜体"><i class="fas fa-italic"></i></button>
-          <button type="button" data-md="quote" title="引用"><i class="fas fa-quote-left"></i></button>
-          <button type="button" data-md="code" title="代码块"><i class="fas fa-code"></i></button>
-          <button type="button" data-md="link" title="链接"><i class="fas fa-link"></i></button>
-          <button type="button" data-md="table" title="表格"><i class="fas fa-table"></i></button>
-          <span class="toolbar-sep"></span>
-          <button type="button" id="upload-img-btn" title="上传图片到 images/uploads/（也支持直接粘贴截图）">
-            <i class="fas fa-image"></i> 上传图片
-          </button>
-          <input type="file" id="img-file-input" accept="image/*" hidden>
-          <span class="toolbar-spacer"></span>
-          <span id="word-count" class="word-count">0 字</span>
-          <button type="button" id="delete-file-btn" class="toolbar-danger" disabled title="删除当前文件">
-            <i class="fas fa-trash-alt"></i>
-          </button>
+      <section class="studio-workspace" id="studio-workspace" data-mode="wysiwyg">
+        <div class="doc-meta-bar is-hidden" id="doc-meta-bar" hidden>
+          <label class="doc-meta-title-wrap">
+            <span class="doc-meta-label">标题</span>
+            <input type="text" id="doc-title-input" class="doc-title-input" placeholder="文档标题">
+          </label>
+          <div class="doc-meta-right">
+            <span id="word-count" class="word-count">0 字</span>
+            <button type="button" id="delete-file-btn" class="toolbar-danger" disabled title="删除当前文件">
+              <i class="fas fa-trash-alt"></i>
+            </button>
+          </div>
         </div>
 
         <div class="studio-panes">
-          <div class="editor-pane">
-            <textarea id="md-editor" placeholder="从左侧选择一篇文章，或点击「新建」开始写作...（支持直接 Ctrl+V 粘贴图片自动上传）" spellcheck="false"></textarea>
+          <div id="wysiwyg-pane" class="wysiwyg-pane">
+            <div id="wysiwyg-empty" class="wysiwyg-empty">
+              <i class="fas fa-feather-alt" aria-hidden="true"></i>
+              <p>从左侧目录选择一篇文章或章节，即可像思源笔记一样直接编辑渲染后的正文</p>
+            </div>
+            <div id="vditor-editor" class="vditor-host is-hidden" hidden></div>
           </div>
-          <div class="preview-pane">
-            <article id="md-preview" class="md-preview">
-              <p class="preview-placeholder">右侧实时预览区</p>
-            </article>
+          <div id="source-pane" class="editor-pane is-hidden" hidden>
+            <textarea id="md-editor" placeholder="原始文本 / YAML 编辑区..." spellcheck="false"></textarea>
           </div>
         </div>
       </section>
@@ -208,7 +209,10 @@ permalink: /admin/
 
   <div id="toast" class="studio-toast is-hidden" hidden></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-  <script src="{{ '/assets/js/admin-studio.js' | relative_url }}?v=3"></script>
+  <script>
+    window.LMX_BOOK_DATA = {{ site.data.longmenxia | jsonify }};
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/vditor@3.10.7/dist/index.min.js"></script>
+  <script src="{{ '/assets/js/admin-studio.js' | relative_url }}?v=4"></script>
 </body>
 </html>

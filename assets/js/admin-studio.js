@@ -1,6 +1,6 @@
 /* ============================================================
    Zixiang Zhou Studio (/admin/)
-   Zero-backend GitHub API Markdown CMS (Owner-only PAT Auth)
+   SiYuan-style WYSIWYG Markdown CMS + Hierarchical Outline
    ============================================================ */
 (function () {
   "use strict";
@@ -14,13 +14,22 @@
     token: "",
     user: null,
     folder: "_longmenxia",
+    sidebarMode: "tree", // "tree" | "outline"
+    editMode: "wysiwyg", // "wysiwyg" | "source"
     files: [],
     titleCache: {},
+    collapsedParts: {},
     currentPath: "",
     currentSha: "",
     originalContent: "",
+    frontmatter: "",
+    currentHeadings: [],
     isNewFile: false,
-    isDirty: false
+    isDirty: false,
+    vditor: null,
+    vditorReady: false,
+    pendingBody: null,
+    suppressInput: false
   };
 
   /* ---------- DOM Helpers ---------- */
@@ -41,6 +50,7 @@
     sidebarToggleBtn: $("sidebar-toggle-btn"),
     sidebar: $("studio-sidebar"),
     fileList: $("file-list"),
+    outlineList: $("outline-list"),
     fileSearch: $("file-search"),
     refreshBtn: $("refresh-btn"),
     newFileBtn: $("new-file-btn"),
@@ -51,11 +61,14 @@
     saveBtn: $("save-btn"),
     deleteFileBtn: $("delete-file-btn"),
     workspace: $("studio-workspace"),
+    docMetaBar: $("doc-meta-bar"),
+    docTitleInput: $("doc-title-input"),
+    wysiwygPane: $("wysiwyg-pane"),
+    wysiwygEmpty: $("wysiwyg-empty"),
+    vditorHost: $("vditor-editor"),
+    sourcePane: $("source-pane"),
     editor: $("md-editor"),
-    preview: $("md-preview"),
     wordCount: $("word-count"),
-    uploadImgBtn: $("upload-img-btn"),
-    imgFileInput: $("img-file-input"),
     newModal: $("new-modal"),
     newFileForm: $("new-file-form"),
     newFolder: $("new-folder"),
@@ -78,7 +91,7 @@
   }
 
   function base64ToUtf8(b64) {
-    var binary = atob(b64.replace(/\s/g, ""));
+    var binary = atob((b64 || "").replace(/\s/g, ""));
     var bytes = new Uint8Array(binary.length);
     for (var i = 0; i < binary.length; i++) {
       bytes[i] = binary.charCodeAt(i);
@@ -96,6 +109,7 @@
     return btoa(binary);
   }
 
+  /* ---------- UI Helpers ---------- */
   function showEl(el) {
     if (!el) return;
     el.hidden = false;
@@ -108,55 +122,138 @@
     el.classList.add("is-hidden");
   }
 
-  /* ---------- Toast & Theme ---------- */
   var toastTimer = null;
-  function showToast(html, isError) {
-    els.toast.innerHTML = html;
-    els.toast.className = "studio-toast" + (isError ? " studio-toast--error" : "");
+  function showToast(msg, isError) {
+    els.toast.innerHTML = msg;
+    els.toast.classList.toggle("is-error", !!isError);
     showEl(els.toast);
-    clearTimeout(toastTimer);
+    if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function () {
       hideEl(els.toast);
-    }, isError ? 5000 : 3800);
+    }, isError ? 5200 : 3400);
+  }
+
+  function isDarkTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark";
+  }
+
+  function applyVditorTheme() {
+    if (state.vditor && state.vditorReady) {
+      var dark = isDarkTheme();
+      state.vditor.setTheme(dark ? "dark" : "classic", dark ? "dark" : "light");
+    }
   }
 
   function toggleTheme() {
-    var curr = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-    var next = curr === "dark" ? "light" : "dark";
+    var cur = document.documentElement.getAttribute("data-theme") || "light";
+    var next = cur === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     try { localStorage.setItem("site-theme", next); } catch (e) {}
+    applyVditorTheme();
   }
 
-  /* ---------- GitHub REST API ---------- */
-  function ghFetch(endpoint, options) {
-    options = options || {};
-    var headers = Object.assign(
+  function isYamlFile(path) {
+    return /\.(yml|yaml)$/i.test(path || "");
+  }
+
+  /* ---------- Frontmatter Helpers ---------- */
+  function splitFrontmatter(raw) {
+    var normalized = (raw || "").replace(/\r\n/g, "\n");
+    if (normalized.indexOf("---\n") !== 0) {
+      return { frontmatter: "", body: normalized };
+    }
+    var end = normalized.indexOf("\n---", 4);
+    if (end === -1) {
+      return { frontmatter: "", body: normalized };
+    }
+    var fmEnd = end + 4;
+    if (normalized.charAt(fmEnd) === "\n") fmEnd += 1;
+    var fm = normalized.slice(0, end + 4);
+    var body = normalized.slice(fmEnd).replace(/^\n+/, "");
+    return { frontmatter: fm, body: body };
+  }
+
+  function extractTitleFromMd(text) {
+    var m = (text || "").match(/^title:\s*["']?(.+?)["']?\s*$/m);
+    if (m && m[1]) return m[1].trim();
+    var h = (text || "").match(/^#\s+(.+)$/m);
+    return h ? h[1].trim() : "";
+  }
+
+  function updateTitleInFrontmatter(fm, newTitle) {
+    if (!fm) return fm;
+    var clean = (newTitle || "").replace(/"/g, '\\"').trim();
+    if (!clean) return fm;
+    if (/^title:\s*.*$/m.test(fm)) {
+      return fm.replace(/^title:\s*.*$/m, 'title: "' + clean + '"');
+    }
+    return fm.replace(/^---\n/, '---\ntitle: "' + clean + '"\n');
+  }
+
+  function getCurrentBodyMarkdown() {
+    if (!state.currentPath) return "";
+    if (isYamlFile(state.currentPath)) return els.editor.value || "";
+    if (state.editMode === "source") {
+      return splitFrontmatter(els.editor.value || "").body;
+    }
+    if (state.vditor && state.vditorReady) {
+      return state.vditor.getValue();
+    }
+    return state.pendingBody != null ? state.pendingBody : splitFrontmatter(els.editor.value || "").body;
+  }
+
+  function getFullDocumentContent() {
+    if (!state.currentPath) return "";
+    if (isYamlFile(state.currentPath) || state.editMode === "source") {
+      return els.editor.value || "";
+    }
+    var body = (state.vditor && state.vditorReady) ? state.vditor.getValue() : (state.pendingBody || "");
+    body = body.replace(/\r\n/g, "\n").replace(/\n+$/, "") + "\n";
+    if (state.frontmatter) {
+      var fm = updateTitleInFrontmatter(state.frontmatter, els.docTitleInput.value);
+      return fm + "\n\n" + body;
+    }
+    return body;
+  }
+
+  /* ---------- GitHub API Wrapper ---------- */
+  function ghFetch(path, options) {
+    var opts = options || {};
+    opts.headers = Object.assign(
       {
         Accept: "application/vnd.github+json",
         Authorization: "Bearer " + state.token,
         "X-GitHub-Api-Version": "2022-11-28"
       },
-      options.headers || {}
+      opts.headers || {}
     );
-    return fetch("https://api.github.com" + endpoint, Object.assign({}, options, { headers: headers }))
-      .then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (data) {
-          if (!res.ok) {
-            var msg = (data && data.message) ? data.message : ("HTTP " + res.status);
-            throw new Error(msg);
-          }
-          return data;
-        });
+    return fetch("https://api.github.com" + path, opts).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!res.ok) {
+          var errMsg = (data && data.message) ? data.message : ("HTTP " + res.status);
+          throw new Error(errMsg);
+        }
+        return data;
       });
+    });
   }
 
-  /* ---------- Auth Flow ---------- */
+  /* ---------- Auth ---------- */
   function getStoredToken() {
     try {
       return localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || "";
     } catch (e) {
       return "";
     }
+  }
+
+  function storeToken(token, remember) {
+    try {
+      localStorage.removeItem(TOKEN_KEY);
+      sessionStorage.removeItem(TOKEN_KEY);
+      if (remember) localStorage.setItem(TOKEN_KEY, token);
+      else sessionStorage.setItem(TOKEN_KEY, token);
+    } catch (e) {}
   }
 
   function clearStoredToken() {
@@ -166,37 +263,25 @@
     } catch (e) {}
   }
 
-  function verifyAndLogin(token, persist) {
+  function verifyAndLogin(token, remember) {
     state.token = token.trim();
-    hideEl(els.loginError);
     els.loginBtn.disabled = true;
-    els.loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 正在验证 GitHub 身份...';
+    els.loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 正在验证权限...';
+    hideEl(els.loginError);
 
-    return Promise.all([
-      ghFetch("/repos/" + OWNER + "/" + REPO),
-      ghFetch("/user").catch(function () { return null; })
+    Promise.all([
+      ghFetch("/user"),
+      ghFetch("/repos/" + OWNER + "/" + REPO)
     ])
       .then(function (results) {
-        var repo = results[0];
-        var user = results[1];
-        if (user && user.login && user.login.toLowerCase() !== OWNER.toLowerCase()) {
-          throw new Error("身份校验未通过：仅允许仓库主人 " + OWNER + " 登录。");
+        var user = results[0];
+        var repo = results[1];
+        if (!repo.permissions || !repo.permissions.push) {
+          throw new Error("该令牌没有 " + OWNER + "/" + REPO + " 的写入权限（Contents: Read and write）。");
         }
-        if (!repo || !repo.permissions || repo.permissions.push !== true) {
-          throw new Error("该令牌缺少仓库写入权限，请确保 Contents 权限为 Read and write。");
-        }
-
-        state.user = user || { login: OWNER };
-        clearStoredToken();
-        try {
-          if (persist) {
-            localStorage.setItem(TOKEN_KEY, state.token);
-          } else {
-            sessionStorage.setItem(TOKEN_KEY, state.token);
-          }
-        } catch (e) {}
-
-        els.userBadge.innerHTML = '<i class="fab fa-github"></i> ' + state.user.login;
+        state.user = user;
+        storeToken(state.token, remember);
+        els.userBadge.innerHTML = '<i class="fab fa-github"></i> ' + user.login;
         hideEl(els.loginView);
         showEl(els.studioView);
         loadFolder(state.folder);
@@ -204,10 +289,8 @@
       .catch(function (err) {
         state.token = "";
         clearStoredToken();
-        els.loginError.textContent = "登录失败：" + err.message;
+        els.loginError.textContent = "验证失败：" + err.message;
         showEl(els.loginError);
-        showEl(els.loginView);
-        hideEl(els.studioView);
       })
       .finally(function () {
         els.loginBtn.disabled = false;
@@ -215,35 +298,253 @@
       });
   }
 
+  /* ---------- Vditor WYSIWYG Initialization ---------- */
+  function ensureVditor(initialBody) {
+    state.pendingBody = initialBody;
+    hideEl(els.wysiwygEmpty);
+    showEl(els.vditorHost);
+
+    if (state.vditor && state.vditorReady) {
+      state.suppressInput = true;
+      state.vditor.setValue(initialBody);
+      state.suppressInput = false;
+      updateWordCountAndOutline(initialBody);
+      return;
+    }
+
+    if (state.vditor) {
+      return;
+    }
+
+    if (typeof window.Vditor !== "function") {
+      showToast("所见即所得编辑器加载失败，已自动切换为源码模式。", true);
+      setEditMode("source");
+      return;
+    }
+
+    var dark = isDarkTheme();
+    state.vditor = new window.Vditor("vditor-editor", {
+      mode: "wysiwyg",
+      value: initialBody,
+      height: "100%",
+      minHeight: 420,
+      theme: dark ? "dark" : "classic",
+      icon: "ant",
+      lang: "zh_CN",
+      cache: { enable: false },
+      placeholder: "在这里像思源笔记一样直接编辑渲染后的正文（支持直接粘贴截图上传）...",
+      toolbarConfig: { pin: true },
+      toolbar: [
+        "headings", "bold", "italic", "strike", "|",
+        "list", "ordered-list", "check", "|",
+        "quote", "line", "code", "inline-code", "table", "link", "upload", "|",
+        "undo", "redo"
+      ],
+      preview: {
+        theme: { current: dark ? "dark" : "light" },
+        markdown: { toc: true, mark: true, autoSpace: false }
+      },
+      upload: {
+        accept: "image/*",
+        handler: function (files) {
+          if (!files || !files.length) return null;
+          Array.prototype.forEach.call(files, function (file) {
+            uploadImageFile(file);
+          });
+          return null;
+        }
+      },
+      after: function () {
+        state.vditorReady = true;
+        if (state.pendingBody != null) {
+          state.suppressInput = true;
+          state.vditor.setValue(state.pendingBody);
+          state.suppressInput = false;
+          updateWordCountAndOutline(state.pendingBody);
+        }
+      },
+      input: function (val) {
+        if (state.suppressInput) return;
+        setDirty(getFullDocumentContent() !== state.originalContent || state.isNewFile);
+        updateWordCountAndOutline(val);
+      }
+    });
+  }
+
+  /* ---------- Heading Outline Extraction & Navigation ---------- */
+  function parseHeadingsFromMd(md) {
+    var lines = (md || "").replace(/\r\n/g, "\n").split("\n");
+    var headings = [];
+    var inFence = false;
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (/^\s*(`{3,}|~{3,})/.test(line)) {
+        inFence = !inFence;
+        continue;
+      }
+      if (inFence) continue;
+      var m = line.match(/^(#{1,4})\s+(.+?)\s*#*\s*$/);
+      if (m) {
+        var cleanText = m[2]
+          .replace(/\*\*(.+?)\*\*/g, "$1")
+          .replace(/\*(.+?)\*/g, "$1")
+          .replace(/`(.+?)`/g, "$1")
+          .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+          .trim();
+        headings.push({
+          level: m[1].length,
+          text: cleanText,
+          line: i
+        });
+      }
+    }
+    return headings;
+  }
+
+  function scrollToHeading(index, heading) {
+    if (state.editMode === "wysiwyg" && state.vditor && state.vditorReady) {
+      var container = els.vditorHost.querySelector(".vditor-wysiwyg");
+      if (container) {
+        var nodes = container.querySelectorAll("h1, h2, h3, h4");
+        var target = nodes[index];
+        if (!target && heading) {
+          for (var i = 0; i < nodes.length; i++) {
+            if ((nodes[i].textContent || "").trim() === heading.text) {
+              target = nodes[i];
+              break;
+            }
+          }
+        }
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          target.classList.add("studio-heading-flash");
+          setTimeout(function () {
+            target.classList.remove("studio-heading-flash");
+          }, 1200);
+          return;
+        }
+      }
+    }
+
+    // Fallback: scroll source textarea to approximate line
+    if (els.editor && heading) {
+      var text = els.editor.value || "";
+      var needle = heading.text;
+      var pos = text.indexOf(needle);
+      if (pos !== -1) {
+        els.editor.focus();
+        els.editor.setSelectionRange(pos, pos + needle.length);
+        var before = text.slice(0, pos).split("\n").length;
+        els.editor.scrollTop = Math.max(0, (before - 4) * 22);
+      }
+    }
+  }
+
+  function buildHeadingTreeList(headings) {
+    var ul = document.createElement("ul");
+    ul.className = "tree-headings";
+    headings.forEach(function (h, idx) {
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tree-heading tree-heading--h" + h.level;
+      btn.textContent = h.text;
+      btn.title = "H" + h.level + " · " + h.text;
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        scrollToHeading(idx, h);
+      });
+      li.appendChild(btn);
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+
+  function renderOutlinePanel() {
+    els.outlineList.innerHTML = "";
+    if (!state.currentPath) {
+      els.outlineList.innerHTML = '<li class="file-list__empty">打开任意 Markdown 文档后显示标题层级</li>';
+      return;
+    }
+    if (isYamlFile(state.currentPath)) {
+      els.outlineList.innerHTML = '<li class="file-list__empty">YAML 配置文件不含 Markdown 标题大纲</li>';
+      return;
+    }
+
+    var docTitle = (els.docTitleInput && els.docTitleInput.value.trim()) || state.titleCache[state.currentPath] || state.currentPath;
+    var headerLi = document.createElement("li");
+    headerLi.className = "outline-doc-title";
+    headerLi.innerHTML = '<i class="fas fa-book-open" aria-hidden="true"></i> <span></span>';
+    headerLi.querySelector("span").textContent = docTitle;
+    els.outlineList.appendChild(headerLi);
+
+    if (!state.currentHeadings.length) {
+      var emptyLi = document.createElement("li");
+      emptyLi.className = "file-list__empty";
+      emptyLi.textContent = "本文档暂无二级/三级标题（可使用 H2/H3 添加）";
+      els.outlineList.appendChild(emptyLi);
+      return;
+    }
+
+    state.currentHeadings.forEach(function (h, idx) {
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "outline-item outline-item--h" + h.level;
+
+      var badge = document.createElement("span");
+      badge.className = "outline-item__lvl";
+      badge.textContent = "H" + h.level;
+
+      var txt = document.createElement("span");
+      txt.className = "outline-item__text";
+      txt.textContent = h.text;
+
+      btn.appendChild(badge);
+      btn.appendChild(txt);
+      btn.addEventListener("click", function () {
+        scrollToHeading(idx, h);
+      });
+      li.appendChild(btn);
+      els.outlineList.appendChild(li);
+    });
+  }
+
+  function updateWordCountAndOutline(bodyMd) {
+    var text = bodyMd || "";
+    els.wordCount.textContent = text.replace(/\s+/g, "").length + " 字";
+    var nextHeadings = isYamlFile(state.currentPath) ? [] : parseHeadingsFromMd(text);
+    var prevSig = JSON.stringify(state.currentHeadings);
+    var nextSig = JSON.stringify(nextHeadings);
+    state.currentHeadings = nextHeadings;
+    if (prevSig !== nextSig) {
+      renderOutlinePanel();
+      renderFileList();
+    }
+  }
+
+  /* ---------- File Tree & Book Hierarchy ---------- */
   var DATA_LABELS = {
     "longmenxia.yml": "《龙门下》全书目录",
     "uses.yml": "装备与工具栈 (/uses)",
     "friends.yml": "友情链接 (/friends)",
-    "navigation.yml": "顶部导航栏",
-    "albums.yml": "相册与足迹数据",
-    "experience.yml": "经历数据 (EN)",
-    "experience_zh.yml": "经历数据 (中文)",
-    "music.yml": "主页音乐列表"
+    "albums.yml": "相册与足迹数据 (/album)",
+    "navigation.yml": "顶部导航栏配置"
   };
 
-  function extractTitleFromMd(text) {
-    var m = text.match(/^---[\s\S]*?\r?\ntitle\s*:\s*["']?([^"'\r\n]+)["']?/);
-    return m ? m[1].trim() : "";
-  }
-
   function hydrateTitles(files) {
-    var targets = files.filter(function (f) {
-      if (state.titleCache[f.path]) return false;
-      if (DATA_LABELS[f.name]) {
-        state.titleCache[f.path] = DATA_LABELS[f.name];
-        return false;
-      }
-      return /\.md$/i.test(f.name);
+    var pending = files.filter(function (f) {
+      return !state.titleCache[f.path];
     });
-    if (!targets.length) return;
+    if (!pending.length) return;
 
     Promise.all(
-      targets.map(function (f) {
+      pending.map(function (f) {
+        if (DATA_LABELS[f.name]) {
+          state.titleCache[f.path] = DATA_LABELS[f.name];
+          return Promise.resolve();
+        }
+        if (!/\.md$/i.test(f.name)) return Promise.resolve();
         return ghFetch("/repos/" + OWNER + "/" + REPO + "/contents/" + encodeURI(f.path) + "?ref=" + BRANCH)
           .then(function (data) {
             var text = base64ToUtf8(data.content || "");
@@ -257,7 +558,6 @@
     });
   }
 
-  /* ---------- File Tree & File Loading ---------- */
   function loadFolder(folder) {
     state.folder = folder;
     els.fileList.innerHTML = '<li class="file-list__empty"><i class="fas fa-spinner fa-spin"></i> 加载中...</li>';
@@ -280,6 +580,119 @@
       });
   }
 
+  function createFileItemNode(file, displayTitle, numPrefix) {
+    var li = document.createElement("li");
+    li.className = "tree-file-node";
+    var isActive = file.path === state.currentPath;
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "file-item" + (isActive ? " is-active" : "");
+
+    var titleRow = document.createElement("span");
+    titleRow.className = "file-item__title";
+    if (numPrefix) {
+      var numSpan = document.createElement("span");
+      numSpan.className = "file-item__num";
+      numSpan.textContent = numPrefix + " ";
+      titleRow.appendChild(numSpan);
+    }
+    titleRow.appendChild(document.createTextNode(displayTitle || state.titleCache[file.path] || file.name));
+
+    btn.appendChild(titleRow);
+    btn.addEventListener("click", function () {
+      openFile(file.path);
+    });
+    li.appendChild(btn);
+
+    if (isActive && state.currentHeadings.length > 0 && !isYamlFile(file.path)) {
+      li.appendChild(buildHeadingTreeList(state.currentHeadings));
+    }
+
+    return li;
+  }
+
+  function renderLongmenxiaTree(list, q) {
+    var book = window.LMX_BOOK_DATA;
+    if (!book || !Array.isArray(book.parts) || q) {
+      list.forEach(function (file) {
+        els.fileList.appendChild(createFileItemNode(file, state.titleCache[file.path] || file.name, ""));
+      });
+      return;
+    }
+
+    var bySlug = {};
+    list.forEach(function (f) {
+      var slug = f.name.replace(/\.md$/i, "");
+      bySlug[slug] = f;
+    });
+
+    var used = {};
+    book.parts.forEach(function (part, pIdx) {
+      var partChapters = [];
+      (part.chapters || []).forEach(function (ch, cIdx) {
+        if (bySlug[ch.slug]) {
+          partChapters.push({
+            file: bySlug[ch.slug],
+            title: state.titleCache[bySlug[ch.slug].path] || ch.title,
+            num: (pIdx + 1) + "." + (cIdx + 1)
+          });
+          used[ch.slug] = true;
+        }
+      });
+      if (!partChapters.length) return;
+
+      var partLi = document.createElement("li");
+      partLi.className = "tree-part";
+      var isCollapsed = !!state.collapsedParts[part.id];
+
+      var headBtn = document.createElement("button");
+      headBtn.type = "button";
+      headBtn.className = "tree-part__head" + (isCollapsed ? " is-collapsed" : "");
+      headBtn.innerHTML =
+        '<i class="fas fa-chevron-down tree-part__arrow" aria-hidden="true"></i>' +
+        '<span class="tree-part__num">' + (pIdx + 1) + '</span>' +
+        '<span class="tree-part__title"></span>';
+      headBtn.querySelector(".tree-part__title").textContent = part.title;
+      headBtn.addEventListener("click", function () {
+        state.collapsedParts[part.id] = !state.collapsedParts[part.id];
+        renderFileList();
+      });
+      partLi.appendChild(headBtn);
+
+      if (!isCollapsed) {
+        var chUl = document.createElement("ul");
+        chUl.className = "tree-part__list";
+        partChapters.forEach(function (item) {
+          chUl.appendChild(createFileItemNode(item.file, item.title, item.num));
+        });
+        partLi.appendChild(chUl);
+      }
+
+      els.fileList.appendChild(partLi);
+    });
+
+    // Any files in _longmenxia/ not yet listed in longmenxia.yml
+    var extras = list.filter(function (f) {
+      return !used[f.name.replace(/\.md$/i, "")];
+    });
+    if (extras.length) {
+      var extraLi = document.createElement("li");
+      extraLi.className = "tree-part";
+      var extraHead = document.createElement("div");
+      extraHead.className = "tree-part__head tree-part__head--static";
+      extraHead.textContent = "未归类草稿";
+      extraLi.appendChild(extraHead);
+      var extraUl = document.createElement("ul");
+      extraUl.className = "tree-part__list";
+      extras.forEach(function (f) {
+        extraUl.appendChild(createFileItemNode(f, state.titleCache[f.path] || f.name, ""));
+      });
+      extraLi.appendChild(extraUl);
+      els.fileList.appendChild(extraLi);
+    }
+  }
+
   function renderFileList() {
     var q = (els.fileSearch.value || "").trim().toLowerCase();
     var list = state.files.filter(function (f) {
@@ -294,36 +707,60 @@
     }
 
     els.fileList.innerHTML = "";
+    if (state.folder === "_longmenxia") {
+      renderLongmenxiaTree(list, q);
+      return;
+    }
+
     list.forEach(function (file) {
-      var li = document.createElement("li");
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "file-item" + (file.path === state.currentPath ? " is-active" : "");
-
-      var titleSpan = document.createElement("span");
-      titleSpan.className = "file-item__title";
-      titleSpan.textContent = state.titleCache[file.path] || file.name;
-
-      var nameSpan = document.createElement("span");
-      nameSpan.className = "file-item__name";
-      nameSpan.textContent = file.name;
-
-      btn.appendChild(titleSpan);
-      btn.appendChild(nameSpan);
-      btn.addEventListener("click", function () {
-        openFile(file.path);
-      });
-      li.appendChild(btn);
-      els.fileList.appendChild(li);
+      els.fileList.appendChild(createFileItemNode(file, state.titleCache[file.path] || file.name, ""));
     });
   }
 
+  /* ---------- Edit Mode Switching (WYSIWYG <-> Source) ---------- */
+  function syncViewButtons() {
+    Array.prototype.forEach.call(document.querySelectorAll(".view-btn"), function (b) {
+      b.classList.toggle("is-active", b.getAttribute("data-view") === state.editMode);
+    });
+    els.workspace.setAttribute("data-mode", state.editMode);
+  }
+
+  function setEditMode(mode) {
+    if (mode === state.editMode) return;
+    if (isYamlFile(state.currentPath) && mode === "wysiwyg") {
+      showToast("YAML 配置文件仅支持源码模式编辑。");
+      return;
+    }
+
+    if (mode === "source") {
+      // Sync WYSIWYG -> source textarea
+      if (state.currentPath && !isYamlFile(state.currentPath)) {
+        els.editor.value = getFullDocumentContent();
+      }
+      state.editMode = "source";
+      hideEl(els.wysiwygPane);
+      showEl(els.sourcePane);
+    } else {
+      // Sync source textarea -> WYSIWYG
+      state.editMode = "wysiwyg";
+      hideEl(els.sourcePane);
+      showEl(els.wysiwygPane);
+      if (state.currentPath && !isYamlFile(state.currentPath)) {
+        var parts = splitFrontmatter(els.editor.value || "");
+        state.frontmatter = parts.frontmatter;
+        els.docTitleInput.value = extractTitleFromMd(parts.frontmatter) || state.titleCache[state.currentPath] || "";
+        ensureVditor(parts.body);
+      }
+    }
+    syncViewButtons();
+  }
+
+  /* ---------- Open File ---------- */
   function openFile(path) {
     if (state.isDirty && !confirm("当前文档有未保存的修改，确定放弃并切换文件吗？")) {
       return;
     }
     els.currentFilepath.textContent = "加载 " + path + "...";
-    els.editor.disabled = true;
 
     ghFetch("/repos/" + OWNER + "/" + REPO + "/contents/" + encodeURI(path) + "?ref=" + BRANCH)
       .then(function (data) {
@@ -336,15 +773,41 @@
 
         els.currentFilepath.textContent = data.path;
         els.editor.value = text;
-        els.editor.disabled = false;
         els.commitMsg.value = "";
         els.saveBtn.disabled = false;
         els.deleteFileBtn.disabled = false;
+        showEl(els.docMetaBar);
+
+        if (isYamlFile(data.path)) {
+          state.frontmatter = "";
+          els.docTitleInput.value = DATA_LABELS[data.name] || data.name;
+          els.docTitleInput.disabled = true;
+          state.editMode = "source";
+          hideEl(els.wysiwygPane);
+          showEl(els.sourcePane);
+          syncViewButtons();
+          updateWordCountAndOutline(text);
+        } else {
+          var parts = splitFrontmatter(text);
+          state.frontmatter = parts.frontmatter;
+          els.docTitleInput.disabled = false;
+          els.docTitleInput.value = extractTitleFromMd(parts.frontmatter) || state.titleCache[data.path] || "";
+          if (state.editMode === "source") {
+            hideEl(els.wysiwygPane);
+            showEl(els.sourcePane);
+          } else {
+            hideEl(els.sourcePane);
+            showEl(els.wysiwygPane);
+            ensureVditor(parts.body);
+          }
+          syncViewButtons();
+          updateWordCountAndOutline(parts.body);
+        }
+
         renderFileList();
-        renderPreview();
+        renderOutlinePanel();
       })
       .catch(function (err) {
-        els.editor.disabled = false;
         showToast("读取文件失败：" + err.message, true);
       });
   }
@@ -355,38 +818,10 @@
     else hideEl(els.dirtyBadge);
   }
 
-  /* ---------- Preview ---------- */
-  function stripFrontmatter(md) {
-    if (md.indexOf("---") !== 0) return md;
-    var end = md.indexOf("\n---", 3);
-    if (end === -1) return md;
-    return md.slice(end + 4).trim();
-  }
-
-  function renderPreview() {
-    var raw = els.editor.value || "";
-    var isYaml = /\.(yml|yaml)$/i.test(state.currentPath);
-    var bodyText = isYaml ? raw : stripFrontmatter(raw);
-    els.wordCount.textContent = bodyText.replace(/\s+/g, "").length + " 字";
-
-    if (isYaml) {
-      els.preview.innerHTML = "<pre><code>" + raw.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</code></pre>";
-      return;
-    }
-
-    if (window.marked && typeof window.marked.parse === "function") {
-      var html = window.marked.parse(bodyText);
-      // Rewrite relative /images/ paths to live GitHub raw fallback if needed
-      els.preview.innerHTML = html;
-    } else {
-      els.preview.textContent = bodyText;
-    }
-  }
-
   /* ---------- Save & Publish ---------- */
   function saveCurrentFile() {
     if (!state.currentPath) return;
-    var content = els.editor.value;
+    var content = getFullDocumentContent();
     var msg = (els.commitMsg.value || "").trim() || ((state.isNewFile ? "feat: 新增 " : "docs: 更新 ") + state.currentPath);
 
     els.saveBtn.disabled = true;
@@ -410,6 +845,11 @@
         state.currentSha = res.content.sha;
         state.originalContent = content;
         state.isNewFile = false;
+        els.editor.value = content;
+        if (!isYamlFile(state.currentPath)) {
+          var parts = splitFrontmatter(content);
+          state.frontmatter = parts.frontmatter;
+        }
         var updatedTitle = extractTitleFromMd(content);
         if (updatedTitle) state.titleCache[state.currentPath] = updatedTitle;
         setDirty(false);
@@ -452,12 +892,17 @@
         state.currentPath = "";
         state.currentSha = "";
         state.originalContent = "";
+        state.frontmatter = "";
+        state.currentHeadings = [];
         setDirty(false);
         els.currentFilepath.textContent = "未选择文件";
         els.editor.value = "";
         els.saveBtn.disabled = true;
         els.deleteFileBtn.disabled = true;
-        renderPreview();
+        hideEl(els.docMetaBar);
+        hideEl(els.vditorHost);
+        showEl(els.wysiwygEmpty);
+        renderOutlinePanel();
         loadFolder(state.folder);
       })
       .catch(function (err) {
@@ -465,20 +910,9 @@
       });
   }
 
-  /* ---------- Image Upload (Button or Clipboard Paste) ---------- */
-  function insertAtCursor(text) {
-    var ta = els.editor;
-    var start = ta.selectionStart || 0;
-    var end = ta.selectionEnd || 0;
-    ta.value = ta.value.slice(0, start) + text + ta.value.slice(end);
-    ta.selectionStart = ta.selectionEnd = start + text.length;
-    ta.focus();
-    setDirty(true);
-    renderPreview();
-  }
-
+  /* ---------- Image Upload (Vditor Upload Button or Paste) ---------- */
   function uploadImageFile(file) {
-    if (!file || !file.type.startsWith("image/")) return;
+    if (!file || !file.type || file.type.indexOf("image/") !== 0) return;
     var now = new Date();
     var stamp =
       now.getFullYear().toString() +
@@ -507,35 +941,22 @@
       });
     })
       .then(function () {
-        insertAtCursor("\n![图片](/" + imgPath + ")\n");
-        showToast("图片上传成功！已自动插入 Markdown 链接。");
+        var mdImg = "\n![图片](/" + imgPath + ")\n";
+        if (state.editMode === "wysiwyg" && state.vditor && state.vditorReady) {
+          state.vditor.insertValue(mdImg);
+        } else {
+          var ta = els.editor;
+          var start = ta.selectionStart || 0;
+          var end = ta.selectionEnd || 0;
+          ta.value = ta.value.slice(0, start) + mdImg + ta.value.slice(end);
+          ta.selectionStart = ta.selectionEnd = start + mdImg.length;
+        }
+        setDirty(true);
+        showToast("图片上传成功！已自动插入文档。");
       })
       .catch(function (err) {
         showToast("图片上传失败：" + err.message, true);
       });
-  }
-
-  /* ---------- Markdown Toolbar Shortcuts ---------- */
-  function applyMdShortcut(action) {
-    var ta = els.editor;
-    var start = ta.selectionStart || 0;
-    var end = ta.selectionEnd || 0;
-    var sel = ta.value.slice(start, end) || "文字";
-    var snippet = "";
-
-    switch (action) {
-      case "h2": snippet = "\n## " + sel + "\n"; break;
-      case "h3": snippet = "\n### " + sel + "\n"; break;
-      case "bold": snippet = "**" + sel + "**"; break;
-      case "italic": snippet = "*" + sel + "*"; break;
-      case "quote": snippet = "\n> " + sel + "\n"; break;
-      case "code": snippet = "\n```\n" + sel + "\n```\n"; break;
-      case "link": snippet = "[" + sel + "](https://)"; break;
-      case "table":
-        snippet = "\n| 列 1 | 列 2 | 列 3 |\n| --- | --- | --- |\n| 内容 | 内容 | 内容 |\n";
-        break;
-    }
-    insertAtCursor(snippet);
   }
 
   /* ---------- New File Modal ---------- */
@@ -544,39 +965,55 @@
     var filename = folder === "_articles" ? today + "-" + slug + ".md" : slug + ".md";
     var fullPath = folder + "/" + filename;
 
-    var template =
+    var fm =
       folder === "_articles"
-        ? '---\ntitle: "' + title + '"\ndate: ' + today + '\nlang: zh\ntags:\n  - 随笔\nexcerpt: "在这里写一句摘要。"\n---\n\n在这里开始正文写作...\n'
-        : '---\ntitle: "' + title + '"\npart_label: "卷二 · 升学之路"\nstatus: "wip"\nauthor: "周子翔"\nsummary: "在这里写本章导读。"\n---\n\n## 小节一\n\n在这里开始撰写章节内容...\n';
+        ? '---\ntitle: "' + title + '"\ndate: ' + today + '\nlang: zh\ntags:\n  - 随笔\nexcerpt: "在这里写一句摘要。"\n---'
+        : '---\ntitle: "' + title + '"\npart_label: "卷二 · 升学之路"\nstatus: "wip"\nauthor: "周子翔"\nsummary: "在这里写本章导读。"\n---';
+    var body = folder === "_articles"
+      ? "在这里开始正文写作...\n"
+      : "## 小节一\n\n在这里开始撰写章节内容...\n";
 
+    var full = fm + "\n\n" + body;
     state.folder = folder;
     state.currentPath = fullPath;
     state.currentSha = "";
     state.originalContent = "";
+    state.frontmatter = fm;
     state.isNewFile = true;
+    state.titleCache[fullPath] = title;
     setDirty(true);
 
-    els.currentFilepath.textContent = fullPath + "（新建）";
-    els.editor.value = template;
-    els.editor.disabled = false;
+    els.currentFilepath.textContent = fullPath + "（新建草稿）";
+    els.editor.value = full;
+    els.docTitleInput.disabled = false;
+    els.docTitleInput.value = title;
+    showEl(els.docMetaBar);
+    els.commitMsg.value = "feat: 新增 " + title;
     els.saveBtn.disabled = false;
     els.deleteFileBtn.disabled = true;
-    renderPreview();
-    els.editor.focus();
+
+    state.editMode = "wysiwyg";
+    hideEl(els.sourcePane);
+    showEl(els.wysiwygPane);
+    syncViewButtons();
+    ensureVditor(body);
+    updateWordCountAndOutline(body);
+    renderFileList();
+    renderOutlinePanel();
   }
 
-  /* ---------- Event Wiring ---------- */
+  /* ---------- Event Bindings ---------- */
+  els.loginForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var token = els.tokenInput.value.trim();
+    if (!token) return;
+    verifyAndLogin(token, els.rememberToken.checked);
+  });
+
   els.toggleTokenVis.addEventListener("click", function () {
     var isPwd = els.tokenInput.type === "password";
     els.tokenInput.type = isPwd ? "text" : "password";
     els.toggleTokenVis.innerHTML = isPwd ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
-  });
-
-  els.loginForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var tok = els.tokenInput.value.trim();
-    if (!tok) return;
-    verifyAndLogin(tok, els.rememberToken.checked);
   });
 
   els.loginThemeBtn.addEventListener("click", toggleTheme);
@@ -606,19 +1043,27 @@
     });
   });
 
-  Array.prototype.forEach.call(document.querySelectorAll(".view-btn"), function (btn) {
+  Array.prototype.forEach.call(document.querySelectorAll(".sidebar-mode-btn"), function (btn) {
     btn.addEventListener("click", function () {
-      Array.prototype.forEach.call(document.querySelectorAll(".view-btn"), function (b) {
-        b.classList.remove("is-active");
+      var mode = btn.getAttribute("data-sidebar-mode");
+      state.sidebarMode = mode;
+      Array.prototype.forEach.call(document.querySelectorAll(".sidebar-mode-btn"), function (b) {
+        b.classList.toggle("is-active", b === btn);
       });
-      btn.classList.add("is-active");
-      els.workspace.setAttribute("data-mode", btn.getAttribute("data-view"));
+      if (mode === "outline") {
+        hideEl(els.fileList);
+        showEl(els.outlineList);
+        renderOutlinePanel();
+      } else {
+        hideEl(els.outlineList);
+        showEl(els.fileList);
+      }
     });
   });
 
-  Array.prototype.forEach.call(document.querySelectorAll("[data-md]"), function (btn) {
+  Array.prototype.forEach.call(document.querySelectorAll(".view-btn"), function (btn) {
     btn.addEventListener("click", function () {
-      applyMdShortcut(btn.getAttribute("data-md"));
+      setEditMode(btn.getAttribute("data-view"));
     });
   });
 
@@ -627,9 +1072,16 @@
   els.saveBtn.addEventListener("click", saveCurrentFile);
   els.deleteFileBtn.addEventListener("click", deleteCurrentFile);
 
+  els.docTitleInput.addEventListener("input", function () {
+    if (!state.currentPath || isYamlFile(state.currentPath)) return;
+    setDirty(getFullDocumentContent() !== state.originalContent || state.isNewFile);
+    if (state.sidebarMode === "outline") renderOutlinePanel();
+  });
+
   els.editor.addEventListener("input", function () {
     setDirty(els.editor.value !== state.originalContent || state.isNewFile);
-    renderPreview();
+    var body = isYamlFile(state.currentPath) ? els.editor.value : splitFrontmatter(els.editor.value).body;
+    updateWordCountAndOutline(body);
   });
 
   els.editor.addEventListener("paste", function (e) {
@@ -641,16 +1093,6 @@
         uploadImageFile(items[i].getAsFile());
         return;
       }
-    }
-  });
-
-  els.uploadImgBtn.addEventListener("click", function () {
-    els.imgFileInput.click();
-  });
-  els.imgFileInput.addEventListener("change", function () {
-    if (els.imgFileInput.files && els.imgFileInput.files[0]) {
-      uploadImageFile(els.imgFileInput.files[0]);
-      els.imgFileInput.value = "";
     }
   });
 
