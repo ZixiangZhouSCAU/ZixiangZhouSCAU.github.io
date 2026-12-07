@@ -440,16 +440,60 @@
     }
   }
 
-  function buildHeadingTreeList(headings) {
+  function getChapterPrefixForPath(path) {
+    var book = window.LMX_BOOK_DATA;
+    if (!book || !Array.isArray(book.parts) || !path) return "";
+    var slug = path.replace(/^_longmenxia\//, "").replace(/\.md$/i, "");
+    for (var p = 0; p < book.parts.length; p++) {
+      var chs = book.parts[p].chapters || [];
+      for (var c = 0; c < chs.length; c++) {
+        if (chs[c].slug === slug) {
+          return (p + 1) + "." + (c + 1);
+        }
+      }
+    }
+    return "";
+  }
+
+  function numberHeadings(headings, basePrefix) {
+    if (!headings || !headings.length) return [];
+    var minLevel = headings.reduce(function (m, h) {
+      return Math.min(m, h.level);
+    }, 6);
+    var counters = [0, 0, 0, 0, 0, 0];
+    return headings.map(function (h) {
+      var depth = Math.max(0, Math.min(4, h.level - minLevel));
+      counters[depth] += 1;
+      for (var d = depth + 1; d < counters.length; d++) {
+        counters[d] = 0;
+      }
+      var parts = [];
+      if (basePrefix) parts.push(basePrefix);
+      for (var k = 0; k <= depth; k++) {
+        parts.push(counters[k] || 1);
+      }
+      var cleanLabel = (h.text || "").replace(/^\d+(?:\.\d+)*\.?\s+/, "").trim() || h.text;
+      return {
+        level: h.level,
+        text: h.text,
+        label: cleanLabel,
+        num: parts.join("."),
+        line: h.line
+      };
+    });
+  }
+
+  function buildHeadingTreeList(headings, basePrefix) {
     var ul = document.createElement("ul");
     ul.className = "tree-headings";
-    headings.forEach(function (h, idx) {
+    var numbered = numberHeadings(headings, basePrefix);
+    numbered.forEach(function (h, idx) {
       var li = document.createElement("li");
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "tree-heading tree-heading--h" + h.level;
-      btn.textContent = h.text;
-      btn.title = "H" + h.level + " · " + h.text;
+      btn.textContent = h.num + " " + h.label;
+      btn.title = h.num + " " + h.label;
       btn.addEventListener("click", function (e) {
         e.stopPropagation();
         scrollToHeading(idx, h);
@@ -471,11 +515,12 @@
       return;
     }
 
+    var basePrefix = getChapterPrefixForPath(state.currentPath);
     var docTitle = (els.docTitleInput && els.docTitleInput.value.trim()) || state.titleCache[state.currentPath] || state.currentPath;
     var headerLi = document.createElement("li");
     headerLi.className = "outline-doc-title";
     headerLi.innerHTML = '<i class="fas fa-book-open" aria-hidden="true"></i> <span></span>';
-    headerLi.querySelector("span").textContent = docTitle;
+    headerLi.querySelector("span").textContent = (basePrefix ? basePrefix + " " : "") + docTitle;
     els.outlineList.appendChild(headerLi);
 
     if (!state.currentHeadings.length) {
@@ -486,7 +531,8 @@
       return;
     }
 
-    state.currentHeadings.forEach(function (h, idx) {
+    var numbered = numberHeadings(state.currentHeadings, basePrefix);
+    numbered.forEach(function (h, idx) {
       var li = document.createElement("li");
       var btn = document.createElement("button");
       btn.type = "button";
@@ -494,11 +540,11 @@
 
       var badge = document.createElement("span");
       badge.className = "outline-item__lvl";
-      badge.textContent = "H" + h.level;
+      badge.textContent = h.num;
 
       var txt = document.createElement("span");
       txt.className = "outline-item__text";
-      txt.textContent = h.text;
+      txt.textContent = h.label;
 
       btn.appendChild(badge);
       btn.appendChild(txt);
@@ -606,7 +652,7 @@
     li.appendChild(btn);
 
     if (isActive && state.currentHeadings.length > 0 && !isYamlFile(file.path)) {
-      li.appendChild(buildHeadingTreeList(state.currentHeadings));
+      li.appendChild(buildHeadingTreeList(state.currentHeadings, numPrefix));
     }
 
     return li;
@@ -628,19 +674,14 @@
     });
 
     var used = {};
-    book.parts.forEach(function (part) {
+    book.parts.forEach(function (part, pIdx) {
       var partChapters = [];
-      (part.chapters || []).forEach(function (ch) {
+      (part.chapters || []).forEach(function (ch, cIdx) {
         if (bySlug[ch.slug]) {
-          var chTitle = state.titleCache[bySlug[ch.slug].path] || ch.title;
-          var slugMatch = ch.slug.match(/^(\d+)-/);
-          var chNum = slugMatch ? parseInt(slugMatch[1], 10) : 0;
-          var hasOwnPrefix = /^(前言|附录|后记|序)/.test(chTitle);
-          var numPrefix = (!hasOwnPrefix && chNum > 0) ? (chNum + ".") : "";
           partChapters.push({
             file: bySlug[ch.slug],
-            title: chTitle,
-            num: numPrefix
+            title: state.titleCache[bySlug[ch.slug].path] || ch.title,
+            num: (pIdx + 1) + "." + (cIdx + 1)
           });
           used[ch.slug] = true;
         }
@@ -656,9 +697,8 @@
       headBtn.className = "tree-part__head" + (isCollapsed ? " is-collapsed" : "");
       headBtn.innerHTML =
         '<i class="fas fa-chevron-down tree-part__arrow" aria-hidden="true"></i>' +
-        '<span class="tree-part__num"></span>' +
+        '<span class="tree-part__num">' + (pIdx + 1) + '</span>' +
         '<span class="tree-part__title"></span>';
-      headBtn.querySelector(".tree-part__num").textContent = part.label || "";
       headBtn.querySelector(".tree-part__title").textContent = part.title;
       headBtn.addEventListener("click", function () {
         state.collapsedParts[part.id] = !state.collapsedParts[part.id];
