@@ -628,14 +628,19 @@
     });
 
     var used = {};
-    book.parts.forEach(function (part, pIdx) {
+    book.parts.forEach(function (part) {
       var partChapters = [];
-      (part.chapters || []).forEach(function (ch, cIdx) {
+      (part.chapters || []).forEach(function (ch) {
         if (bySlug[ch.slug]) {
+          var chTitle = state.titleCache[bySlug[ch.slug].path] || ch.title;
+          var slugMatch = ch.slug.match(/^(\d+)-/);
+          var chNum = slugMatch ? parseInt(slugMatch[1], 10) : 0;
+          var hasOwnPrefix = /^(前言|附录|后记|序)/.test(chTitle);
+          var numPrefix = (!hasOwnPrefix && chNum > 0) ? (chNum + ".") : "";
           partChapters.push({
             file: bySlug[ch.slug],
-            title: state.titleCache[bySlug[ch.slug].path] || ch.title,
-            num: (pIdx + 1) + "." + (cIdx + 1)
+            title: chTitle,
+            num: numPrefix
           });
           used[ch.slug] = true;
         }
@@ -651,8 +656,9 @@
       headBtn.className = "tree-part__head" + (isCollapsed ? " is-collapsed" : "");
       headBtn.innerHTML =
         '<i class="fas fa-chevron-down tree-part__arrow" aria-hidden="true"></i>' +
-        '<span class="tree-part__num">' + (pIdx + 1) + '</span>' +
+        '<span class="tree-part__num"></span>' +
         '<span class="tree-part__title"></span>';
+      headBtn.querySelector(".tree-part__num").textContent = part.label || "";
       headBtn.querySelector(".tree-part__title").textContent = part.title;
       headBtn.addEventListener("click", function () {
         state.collapsedParts[part.id] = !state.collapsedParts[part.id];
