@@ -30,5 +30,10 @@
 <!-- busuanzi visitor counter -->
 <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
+{% if site.umami and site.umami.website_id and site.umami.website_id != "" %}
+<!-- Umami web analytics -->
+<script defer src="{{ site.umami.script_url | default: 'https://cloud.umami.is/script.js' }}" data-website-id="{{ site.umami.website_id }}"></script>
+{% endif %}
+
 {% include analytics.html %}
 {% include fetch_google_scholar_stats.html %}

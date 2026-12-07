@@ -76,7 +76,32 @@
     newSlug: $("new-slug"),
     modalClose: $("modal-close"),
     modalCancel: $("modal-cancel"),
-    toast: $("toast")
+    toast: $("toast"),
+    editorMain: $("editor-main"),
+    analyticsView: $("analytics-view"),
+    analyticsRefreshBtn: $("analytics-refresh-btn"),
+    analyticsConfigToggle: $("analytics-config-toggle"),
+    umamiConfigCard: $("umami-config-card"),
+    umamiConfigForm: $("umami-config-form"),
+    umamiWebsiteId: $("umami-website-id"),
+    umamiShareUrl: $("umami-share-url"),
+    umamiSaveBtn: $("umami-save-btn"),
+    umamiSetupCta: $("umami-setup-cta"),
+    umamiEmbedEmpty: $("umami-embed-empty"),
+    umamiIframeWrap: $("umami-iframe-wrap"),
+    umamiIframe: $("umami-iframe"),
+    umamiOpenExt: $("umami-open-ext"),
+    kpiDepth: $("kpi-depth"),
+    kpiContent: $("kpi-content"),
+    kpiContentSub: $("kpi-content-sub"),
+    bookProgressPct: $("book-progress-pct"),
+    barDone: $("bar-done"),
+    barWip: $("bar-wip"),
+    bookProgressLegend: $("book-progress-legend"),
+    partProgressList: $("part-progress-list"),
+    ghTrafficSummary: $("gh-traffic-summary"),
+    ghTrafficChart: $("gh-traffic-chart"),
+    commitFeed: $("commit-feed")
   };
 
   /* ---------- UTF-8 Safe Base64 ---------- */
@@ -1048,7 +1073,281 @@
     renderOutlinePanel();
   }
 
+  /* ---------- Visitor Analytics Dashboard ---------- */
+  var analyticsLoaded = false;
+
+  function updateDepthFromBusuanzi() {
+    var pvEl = $("busuanzi_value_site_pv");
+    var uvEl = $("busuanzi_value_site_uv");
+    if (!pvEl || !uvEl || !els.kpiDepth) return;
+    var pv = parseInt((pvEl.textContent || "").replace(/,/g, ""), 10);
+    var uv = parseInt((uvEl.textContent || "").replace(/,/g, ""), 10);
+    if (pv > 0 && uv > 0) {
+      els.kpiDepth.textContent = (pv / uv).toFixed(2);
+    }
+  }
+
+  function observeBusuanzi() {
+    updateDepthFromBusuanzi();
+    ["busuanzi_value_site_pv", "busuanzi_value_site_uv"].forEach(function (id) {
+      var node = $(id);
+      if (node && typeof MutationObserver === "function") {
+        var obs = new MutationObserver(updateDepthFromBusuanzi);
+        obs.observe(node, { childList: true, characterData: true, subtree: true });
+      }
+    });
+  }
+
+  function renderBookProgress() {
+    var cfg = window.SITE_ANALYTICS_CONFIG || {};
+    var artCount = cfg.articleCount || 0;
+    var chCount = cfg.chapterCount || 0;
+    if (els.kpiContent) els.kpiContent.textContent = (artCount + chCount) + " 篇";
+    if (els.kpiContentSub) els.kpiContentSub.textContent = "《龙门下》 " + chCount + " 章 · 博客随笔 " + artCount + " 篇";
+
+    var book = window.LMX_BOOK_DATA;
+    if (!book || !Array.isArray(book.parts) || !els.partProgressList) return;
+
+    var total = 0, done = 0, wip = 0, open = 0;
+    els.partProgressList.innerHTML = "";
+
+    book.parts.forEach(function (part) {
+      var chs = part.chapters || [];
+      var pTotal = chs.length;
+      var pDone = 0, pWip = 0, pOpen = 0;
+      chs.forEach(function (c) {
+        if (c.status === "done") pDone++;
+        else if (c.status === "wip") pWip++;
+        else pOpen++;
+      });
+      total += pTotal; done += pDone; wip += pWip; open += pOpen;
+
+      var li = document.createElement("li");
+      li.className = "part-progress-item";
+      var pct = pTotal ? Math.round((pDone / pTotal) * 100) : 0;
+      li.innerHTML =
+        '<div class="part-progress-item__head">' +
+          '<span class="part-progress-item__name"></span>' +
+          '<span class="part-progress-item__stat">' + pDone + '/' + pTotal + ' 已定稿</span>' +
+        '</div>' +
+        '<div class="mini-track"><div class="mini-fill" style="width:' + pct + '%"></div></div>';
+      li.querySelector(".part-progress-item__name").textContent = (part.label ? part.label + " · " : "") + part.title;
+      els.partProgressList.appendChild(li);
+    });
+
+    var donePct = total ? Math.round((done / total) * 100) : 0;
+    var wipPct = total ? Math.round((wip / total) * 100) : 0;
+    if (els.bookProgressPct) els.bookProgressPct.textContent = donePct + "% 已定稿";
+    if (els.barDone) els.barDone.style.width = donePct + "%";
+    if (els.barWip) els.barWip.style.width = wipPct + "%";
+    if (els.bookProgressLegend) {
+      els.bookProgressLegend.innerHTML =
+        '<span><i class="legend-dot legend-dot--done"></i> 已定稿 ' + done + '</span>' +
+        '<span><i class="legend-dot legend-dot--wip"></i> 持续更新 ' + wip + '</span>' +
+        '<span><i class="legend-dot legend-dot--open"></i> 征稿/待写 ' + open + '</span>';
+    }
+  }
+
+  function renderUmamiSection(umamiCfg) {
+    var cfg = umamiCfg || (window.SITE_ANALYTICS_CONFIG && window.SITE_ANALYTICS_CONFIG.umami) || {};
+    var websiteId = (cfg.website_id || "").trim();
+    var shareUrl = (cfg.share_url || "").trim();
+
+    if (els.umamiWebsiteId && !els.umamiWebsiteId.value) els.umamiWebsiteId.value = websiteId;
+    if (els.umamiShareUrl && !els.umamiShareUrl.value) els.umamiShareUrl.value = shareUrl;
+
+    if (shareUrl) {
+      hideEl(els.umamiEmbedEmpty);
+      showEl(els.umamiIframeWrap);
+      if (els.umamiIframe.getAttribute("src") !== shareUrl) {
+        els.umamiIframe.setAttribute("src", shareUrl);
+      }
+      els.umamiOpenExt.setAttribute("href", shareUrl);
+      showEl(els.umamiOpenExt);
+    } else {
+      showEl(els.umamiEmbedEmpty);
+      hideEl(els.umamiIframeWrap);
+      hideEl(els.umamiOpenExt);
+    }
+  }
+
+  function renderTrafficChart(viewsData) {
+    var views = (viewsData && Array.isArray(viewsData.views)) ? viewsData.views : [];
+    var totalCount = viewsData && typeof viewsData.count === "number" ? viewsData.count : 0;
+    var totalUniques = viewsData && typeof viewsData.uniques === "number" ? viewsData.uniques : 0;
+    els.ghTrafficSummary.textContent = "14 天 " + totalCount + " 次 · " + totalUniques + " 访客";
+
+    if (!views.length) {
+      els.ghTrafficChart.innerHTML = '<div class="gh-traffic-note">近 14 天暂无仓库访问记录</div>';
+      return;
+    }
+
+    var maxVal = views.reduce(function (m, v) { return Math.max(m, v.count || 0); }, 1);
+    var w = 420, h = 110, padX = 10, padY = 14;
+    var barW = Math.max(8, Math.floor((w - padX * 2) / views.length) - 6);
+    var svgParts = ['<svg viewBox="0 0 ' + w + ' ' + h + '" class="traffic-svg" role="img" aria-label="近 14 天访问趋势">'];
+    views.forEach(function (v, idx) {
+      var x = padX + idx * ((w - padX * 2) / views.length) + 3;
+      var barH = Math.max(3, Math.round(((v.count || 0) / maxVal) * (h - padY * 2 - 14)));
+      var y = h - 18 - barH;
+      var dateStr = (v.timestamp || "").slice(5, 10);
+      svgParts.push(
+        '<g><title>' + dateStr + ': ' + (v.count || 0) + ' 次浏览 / ' + (v.uniques || 0) + ' 独立访客</title>' +
+        '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + barW + '" height="' + barH + '" rx="3" class="traffic-bar"/>' +
+        (idx === 0 || idx === views.length - 1 || idx === Math.floor(views.length / 2)
+          ? '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (h - 4) + '" text-anchor="middle" class="traffic-label">' + dateStr + '</text>'
+          : "") +
+        '</g>'
+      );
+    });
+    svgParts.push("</svg>");
+    els.ghTrafficChart.innerHTML = svgParts.join("");
+  }
+
+  function loadAnalyticsDashboard() {
+    analyticsLoaded = true;
+    observeBusuanzi();
+    renderBookProgress();
+    renderUmamiSection();
+
+    if (!state.token) return;
+
+    // 1. Recent commits
+    els.commitFeed.innerHTML = '<li class="file-list__empty"><i class="fas fa-spinner fa-spin"></i> 加载最近提交...</li>';
+    ghFetch("/repos/" + OWNER + "/" + REPO + "/commits?per_page=8")
+      .then(function (commits) {
+        if (!Array.isArray(commits) || !commits.length) {
+          els.commitFeed.innerHTML = '<li class="file-list__empty">暂无提交记录</li>';
+          return;
+        }
+        els.commitFeed.innerHTML = "";
+        commits.forEach(function (c) {
+          var li = document.createElement("li");
+          li.className = "commit-item";
+          var msg = (c.commit && c.commit.message ? c.commit.message.split("\n")[0] : "").trim();
+          var dt = c.commit && c.commit.author && c.commit.author.date ? c.commit.author.date.slice(0, 10) : "";
+          var sha = (c.sha || "").slice(0, 7);
+          var url = c.html_url || "#";
+          li.innerHTML =
+            '<a href="' + url + '" target="_blank" rel="noopener" class="commit-item__msg"></a>' +
+            '<span class="commit-item__meta">' + dt + ' · <code>' + sha + '</code></span>';
+          li.querySelector(".commit-item__msg").textContent = msg;
+          els.commitFeed.appendChild(li);
+        });
+      })
+      .catch(function (err) {
+        els.commitFeed.innerHTML = '<li class="file-list__empty">加载提交失败：' + err.message + "</li>";
+      });
+
+    // 2. GitHub repo 14-day traffic (requires Administration: Read on Fine-grained PAT)
+    els.ghTrafficSummary.textContent = "加载中...";
+    ghFetch("/repos/" + OWNER + "/" + REPO + "/traffic/views")
+      .then(function (data) {
+        renderTrafficChart(data);
+      })
+      .catch(function () {
+        els.ghTrafficSummary.textContent = "需开启令牌读取权限";
+        els.ghTrafficChart.innerHTML =
+          '<div class="gh-traffic-note">当前 GitHub Token 未授予 <code>Administration: Read</code> 权限，因此无法拉取仓库 14 天流量图（不影响不蒜子与 Umami 访客统计）。</div>';
+      });
+  }
+
+  function saveUmamiConfig(e) {
+    e.preventDefault();
+    var websiteId = (els.umamiWebsiteId.value || "").trim();
+    var shareUrl = (els.umamiShareUrl.value || "").trim();
+    if (!websiteId && !shareUrl) {
+      showToast("请至少填写 Website ID 或 Share URL。", true);
+      return;
+    }
+
+    els.umamiSaveBtn.disabled = true;
+    els.umamiSaveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 正在写入 _config.yml...';
+
+    ghFetch("/repos/" + OWNER + "/" + REPO + "/contents/_config.yml?ref=" + BRANCH)
+      .then(function (data) {
+        var text = base64ToUtf8(data.content || "");
+        var updated = text
+          .replace(/(website_id\s*:\s*)".*?"/, '$1"' + websiteId.replace(/"/g, "") + '"')
+          .replace(/(share_url\s*:\s*)".*?"/, '$1"' + shareUrl.replace(/"/g, "") + '"');
+
+        if (updated === text && text.indexOf("umami:") === -1) {
+          updated = text + '\n\numami:\n  website_id             : "' + websiteId + '"\n  script_url             : "https://cloud.umami.is/script.js"\n  share_url              : "' + shareUrl + '"\n';
+        }
+
+        return ghFetch("/repos/" + OWNER + "/" + REPO + "/contents/_config.yml", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: "chore: 更新 Umami 访客统计配置",
+            content: utf8ToBase64(updated),
+            sha: data.sha,
+            branch: BRANCH
+          })
+        });
+      })
+      .then(function () {
+        renderUmamiSection({ website_id: websiteId, share_url: shareUrl });
+        hideEl(els.umamiConfigCard);
+        showToast("Umami 配置已写入 _config.yml 并推送！约 1 分钟后全站统计探针生效。");
+      })
+      .catch(function (err) {
+        showToast("保存 Umami 配置失败：" + err.message, true);
+      })
+      .finally(function () {
+        els.umamiSaveBtn.disabled = false;
+        els.umamiSaveBtn.innerHTML = '<i class="fas fa-save"></i> 一键写入 _config.yml 并发布';
+      });
+  }
+
+  function switchAppTab(tab) {
+    Array.prototype.forEach.call(document.querySelectorAll(".app-nav-btn"), function (b) {
+      b.classList.toggle("is-active", b.getAttribute("data-app-tab") === tab);
+    });
+    var isAnalytics = tab === "analytics";
+    var editorControls = [els.sidebarToggleBtn, els.currentFilepath, els.commitMsg, els.saveBtn, document.querySelector(".view-switch")];
+    editorControls.forEach(function (el) {
+      if (!el) return;
+      if (isAnalytics) hideEl(el);
+      else showEl(el);
+    });
+    if (isAnalytics) {
+      hideEl(els.dirtyBadge);
+      hideEl(els.editorMain);
+      showEl(els.analyticsView);
+      if (!analyticsLoaded) loadAnalyticsDashboard();
+    } else {
+      hideEl(els.analyticsView);
+      showEl(els.editorMain);
+      if (state.isDirty) showEl(els.dirtyBadge);
+    }
+  }
+
   /* ---------- Event Bindings ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll(".app-nav-btn"), function (btn) {
+    btn.addEventListener("click", function () {
+      switchAppTab(btn.getAttribute("data-app-tab"));
+    });
+  });
+
+  if (els.analyticsRefreshBtn) {
+    els.analyticsRefreshBtn.addEventListener("click", loadAnalyticsDashboard);
+  }
+  if (els.analyticsConfigToggle) {
+    els.analyticsConfigToggle.addEventListener("click", function () {
+      if (els.umamiConfigCard.hidden) showEl(els.umamiConfigCard);
+      else hideEl(els.umamiConfigCard);
+    });
+  }
+  if (els.umamiSetupCta) {
+    els.umamiSetupCta.addEventListener("click", function () {
+      showEl(els.umamiConfigCard);
+      els.umamiWebsiteId.focus();
+    });
+  }
+  if (els.umamiConfigForm) {
+    els.umamiConfigForm.addEventListener("submit", saveUmamiConfig);
+  }
   els.loginForm.addEventListener("submit", function (e) {
     e.preventDefault();
     var token = els.tokenInput.value.trim();
