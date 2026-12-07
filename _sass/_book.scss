@@ -859,7 +859,7 @@ html[data-theme="dark"] {
 
   .lmx-locked-notice {
     background: #1b242c !important;
-    border-left-color: #6bb5c9 !important;
+    border-color: #26323d !important;
     color: #d6e0e9 !important;
   }
 
@@ -879,20 +879,24 @@ html[data-theme="dark"] {
 }
 
 /* ---------- Locked / Coming-Soon Gate ---------- */
-.lmx-locked-shell {
+#main.lmx-locked-shell {
   min-height: calc(100vh - 56px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  padding: 64px 20px 24px;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 64px 20px 24px !important;
+  box-sizing: border-box;
 }
 
 .lmx-locked-card {
   width: 100%;
-  max-width: 680px;
+  max-width: 720px;
   margin: auto 0;
-  padding: 40px 42px;
+  padding: 40px 44px;
   background: #ffffff;
   border: 1px solid #eaecef;
   border-radius: 16px;
@@ -930,8 +934,8 @@ html[data-theme="dark"] {
   padding: 14px 18px;
   margin-bottom: 20px;
   background: #f6f8fa;
-  border-left: 3px solid #2b7a8e;
-  border-radius: 0 8px 8px 0;
+  border: 1px solid #eaecef;
+  border-radius: 10px;
   color: #24292f;
   font-size: 0.96rem;
   line-height: 1.7;
