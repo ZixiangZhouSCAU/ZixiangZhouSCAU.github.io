@@ -230,12 +230,13 @@ body.home-dash {
     font-family: "FZXiaoBiaoSong-B05S", "方正小标宋简体", "方正小标宋_GBK", "STSong", "Songti SC", "SimSun", serif;
     font-size: 1.36rem;
     font-weight: 400;
-    letter-spacing: .04em;
+    letter-spacing: .02em;
+    white-space: nowrap;
     color: $ed-ink;
   }
 
   .hx-me__tagline {
-    margin: 0 0 14px;
+    margin: 0 0 6px;
     font-size: .82rem;
     line-height: 1.5;
     color: $ed-muted;
@@ -276,7 +277,8 @@ body.home-dash {
   }
 
   .hx-me__about-link {
-    margin-bottom: 10px;
+    margin: 0 0 14px;
+    text-align: center;
   }
 
   .hx-about-plain {

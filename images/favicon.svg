@@ -1,0 +1,12 @@
+<svg viewBox="0 0 40 40" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .wing { fill: #1f2937; }
+    @media (prefers-color-scheme: dark) {
+      .wing { fill: #f1f5f9; }
+    }
+  </style>
+  <g transform="translate(0, 4)">
+    <path class="wing" d="M3.2 27.4C10.4 23.6 18.2 16.2 25.4 7.6C28.3 4.2 32.3 2.1 37.4 2.4C33.5 4.7 30.6 7.8 27.9 11.5C22.2 19.3 14.6 25.6 5.0 29.1C3.9 29.5 2.5 28.0 3.2 27.4Z"/>
+    <path class="wing" opacity="0.72" d="M12.4 26.8C18.7 24.3 24.6 20.0 30.0 14.4C32.0 12.3 34.6 10.8 37.2 10.6C34.1 12.5 31.8 15.0 29.5 17.8C24.9 23.1 19.3 26.6 13.1 28.2C12.1 28.4 11.6 27.1 12.4 26.8Z"/>
+  </g>
+</svg>
