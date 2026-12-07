@@ -33,9 +33,9 @@ hero_quote               : "Cogito, ergo sum."
 
 # Umami 访客统计（免费开源、无需 Cookie 横幅；可在 /admin/ 访客仪表盘中一键配置）
 umami:
-  website_id             : ""
+  website_id             : "9fc83aca-d3c5-4d95-b19b-436bc2dc0d23"
   script_url             : "https://cloud.umami.is/script.js"
-  share_url              : ""
+  share_url              : "https://cloud.umami.is/share/BTAIMDSNLeSXY52Q"
 
 # google analytics
 google_analytics_id      :  # get google_analytics_id from https://analytics.google.com/analytics/
