@@ -46,16 +46,9 @@ layout: compress
               <img src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }}">
             </div>
             <div class="hx-me__body">
-              <h2 class="hx-me__name">{% if is_zh %}Zixiang Zhou（周子翔）{% else %}{{ site.author.name }}{% endif %}</h2>
+              <h2 class="hx-me__name">{% if is_zh %}Zixiang Zhou(周子翔){% else %}{{ site.author.name }}{% endif %}</h2>
               <p class="hx-me__tagline">
                 <span>Seek truth from facts.</span>
-              </p>
-              <p class="hx-me__about-link">
-                {% if is_zh %}
-                <a class="hx-about-plain" href="{{ '/zh/about/' | relative_url }}" target="_self">关于我</a>
-                {% else %}
-                <a class="hx-about-plain" href="{{ '/en/about/' | relative_url }}" target="_self">About</a>
-                {% endif %}
               </p>
 
               <div class="hx-socials">
