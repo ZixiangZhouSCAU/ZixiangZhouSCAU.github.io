@@ -47,17 +47,20 @@
           {% assign first_char = link_href | slice: 0, 1 %}
           {% if first_char == "/" %}{% assign is_internal = true %}{% endif %}
           <a class="ed-friend-card" href="{% if is_internal %}{{ link_href | relative_url }}{% else %}{{ link_href }}{% endif %}" target="{% if is_internal %}_self{% else %}_blank{% endif %}"{% unless is_internal %} rel="noopener"{% endunless %}>
-            <div class="ed-friend-card__avatar">
-              {% if item.avatar and item.avatar != "" %}
-              <img src="{{ item.avatar }}" alt="{{ item.name }}" loading="lazy">
-              {% else %}
-              <span>{{ item.name | slice: 0, 1 }}</span>
-              {% endif %}
+            <div class="ed-friend-card__main">
+              <div class="ed-friend-card__avatar">
+                {% if item.avatar and item.avatar != "" %}
+                <img src="{{ item.avatar }}" alt="{{ item.name }}" loading="lazy">
+                {% else %}
+                <span>{{ item.name | slice: 0, 1 }}</span>
+                {% endif %}
+              </div>
+              <div class="ed-friend-card__body">
+                <div class="ed-friend-card__name">{% if is_zh %}{{ item.name }}{% else %}{{ item.name_en | default: item.name }}{% endif %}</div>
+                <p class="ed-friend-card__desc">{% if is_zh %}{{ item.desc_zh }}{% else %}{{ item.desc_en }}{% endif %}</p>
+              </div>
             </div>
-            <div class="ed-friend-card__body">
-              <div class="ed-friend-card__name">{% if is_zh %}{{ item.name }}{% else %}{{ item.name_en | default: item.name }}{% endif %}</div>
-              <p class="ed-friend-card__desc">{% if is_zh %}{{ item.desc_zh }}{% else %}{{ item.desc_en }}{% endif %}</p>
-            </div>
+            <div class="ed-friend-card__url">{{ link_href }}</div>
           </a>
           {% endfor %}
         </div>
