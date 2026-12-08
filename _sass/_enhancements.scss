@@ -328,7 +328,6 @@ html[data-theme="dark"] .theme-toggle__state--dark {
 .giscus-section {
   margin-top: 2.2rem;
   padding-top: 1.6rem;
-  border-top: 1px solid #e4e8e3;
 }
 
 .giscus-section__header {
@@ -390,8 +389,7 @@ html[data-theme="dark"] .theme-toggle__state--dark {
 
 .ed-extra-hero {
   margin-bottom: 2rem;
-  padding-bottom: 1.2rem;
-  border-bottom: 1px solid #e4e8e3;
+  padding-bottom: 0.6rem;
 
   h1 {
     margin: 6px 0 10px;
@@ -430,7 +428,6 @@ html[data-theme="dark"] .theme-toggle__state--dark {
   gap: 8px;
   margin: 0 0 1rem;
   padding: 0 0 6px;
-  border-bottom: 1px solid #e4e8e3;
   font-size: 1.12rem;
   font-weight: 700;
   color: #161b22;
