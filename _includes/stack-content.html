@@ -3,48 +3,69 @@
 {% assign stack = site.data.stack %}
 
 <div class="ed-extra-page">
-  <header class="ed-extra-hero">
-    <span class="ed-extra-kicker">/stack</span>
-    <h1>{% if is_zh %}我的技术栈{% else %}Tech Stack{% endif %}</h1>
-    <p class="ed-extra-lead">
-      {% if is_zh %}
-      这里记录我日常在 GIS、遥感、三维重建科研与开发中用到的软件、开源库与工具栈。最后更新于 {{ stack.updated }}。
-      {% else %}
-      A living list of the geospatial software, 3D reconstruction libraries, and development tools I use every day. Last updated {{ stack.updated }}.
-      {% endif %}
-    </p>
-  </header>
-
-  {% for group in stack.groups %}
-  <section class="ed-extra-section" id="{{ group.id }}">
-    <h2 class="ed-extra-section__title">
-      {% if group.icon %}<i class="{{ group.icon }}" aria-hidden="true"></i>{% endif %}
-      {% if is_zh %}{{ group.title_zh }}{% else %}{{ group.title_en }}{% endif %}
-    </h2>
-    <div class="ed-uses-grid">
-      {% for item in group.items %}
-      <div class="ed-uses-card">
-        <div class="ed-uses-card__top">
-          <h3 class="ed-uses-card__name">
-            {% if item.url %}
-            <a href="{{ item.url }}" target="_blank" rel="noopener">
-              {% if is_zh %}{{ item.name }}{% else %}{{ item.name_en | default: item.name }}{% endif %}
-              <i class="fas fa-external-link-alt ed-uses-card__ext" aria-hidden="true"></i>
+  <div class="ed-extra-layout">
+    <aside class="ed-extra-toc" aria-label="{% if is_zh %}页面目录{% else %}Page Contents{% endif %}">
+      <div class="ed-rail-card">
+        <div class="ed-extra-toc__title">{% if is_zh %}目录{% else %}Contents{% endif %}</div>
+        <ul class="ed-extra-toc__list">
+          <li><a href="#top"><i class="fas fa-layer-group" aria-hidden="true"></i><span>{% if is_zh %}技术栈概览{% else %}Overview{% endif %}</span></a></li>
+          {% for group in stack.groups %}
+          <li>
+            <a href="#{{ group.id }}">
+              {% if group.icon %}<i class="{{ group.icon }}" aria-hidden="true"></i>{% endif %}
+              <span>{% if is_zh %}{{ group.title_zh }}{% else %}{{ group.title_en }}{% endif %}</span>
             </a>
-            {% else %}
-              {% if is_zh %}{{ item.name }}{% else %}{{ item.name_en | default: item.name }}{% endif %}
-            {% endif %}
-          </h3>
-          {% assign tag_label = item.tag_en %}
-          {% if is_zh %}{% assign tag_label = item.tag_zh %}{% endif %}
-          {% if tag_label %}
-          <span class="ed-pill">{{ tag_label }}</span>
-          {% endif %}
-        </div>
-        <p class="ed-uses-card__desc">{% if is_zh %}{{ item.desc_zh }}{% else %}{{ item.desc_en }}{% endif %}</p>
+          </li>
+          {% endfor %}
+        </ul>
       </div>
+    </aside>
+
+    <div class="ed-extra-main">
+      <header class="ed-extra-hero" id="top">
+        <span class="ed-extra-kicker">/stack</span>
+        <h1>{% if is_zh %}我的技术栈{% else %}Tech Stack{% endif %}</h1>
+        <p class="ed-extra-lead">
+          {% if is_zh %}
+          这里记录我日常在 GIS、遥感、三维重建科研与开发中用到的软件、开源库与工具栈。最后更新于 {{ stack.updated }}。
+          {% else %}
+          A living list of the geospatial software, 3D reconstruction libraries, and development tools I use every day. Last updated {{ stack.updated }}.
+          {% endif %}
+        </p>
+      </header>
+
+      {% for group in stack.groups %}
+      <section class="ed-extra-section" id="{{ group.id }}">
+        <h2 class="ed-extra-section__title">
+          {% if group.icon %}<i class="{{ group.icon }}" aria-hidden="true"></i>{% endif %}
+          {% if is_zh %}{{ group.title_zh }}{% else %}{{ group.title_en }}{% endif %}
+        </h2>
+        <div class="ed-uses-grid">
+          {% for item in group.items %}
+          <div class="ed-uses-card">
+            <div class="ed-uses-card__top">
+              <h3 class="ed-uses-card__name">
+                {% if item.url %}
+                <a href="{{ item.url }}" target="_blank" rel="noopener">
+                  {% if is_zh %}{{ item.name }}{% else %}{{ item.name_en | default: item.name }}{% endif %}
+                  <i class="fas fa-external-link-alt ed-uses-card__ext" aria-hidden="true"></i>
+                </a>
+                {% else %}
+                  {% if is_zh %}{{ item.name }}{% else %}{{ item.name_en | default: item.name }}{% endif %}
+                {% endif %}
+              </h3>
+              {% assign tag_label = item.tag_en %}
+              {% if is_zh %}{% assign tag_label = item.tag_zh %}{% endif %}
+              {% if tag_label %}
+              <span class="ed-pill">{{ tag_label }}</span>
+              {% endif %}
+            </div>
+            <p class="ed-uses-card__desc">{% if is_zh %}{{ item.desc_zh }}{% else %}{{ item.desc_en }}{% endif %}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
       {% endfor %}
     </div>
-  </section>
-  {% endfor %}
+  </div>
 </div>

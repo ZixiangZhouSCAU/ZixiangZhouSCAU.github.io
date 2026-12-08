@@ -3,55 +3,76 @@
 {% assign uses = site.data.uses %}
 
 <div class="ed-extra-page">
-  <header class="ed-extra-hero">
-    <span class="ed-extra-kicker">/uses</span>
-    <h1>{% if is_zh %}我的硬件装备{% else %}Hardware &amp; Gear{% endif %}</h1>
-    <p class="ed-extra-lead">
-      {% if is_zh %}
-      这里主要记录我日常科研、开发与生活中用到的硬件装备。最后更新于 {{ uses.updated }}。
-      {% else %}
-      A living list of the hardware and gear I use for research, development, and daily life. Last updated {{ uses.updated }}.
-      {% endif %}
-    </p>
-  </header>
-
-  {% for group in uses.groups %}
-  <section class="ed-extra-section" id="{{ group.id }}">
-    <h2 class="ed-extra-section__title">
-      {% if group.icon %}<i class="{{ group.icon }}" aria-hidden="true"></i>{% endif %}
-      {% if is_zh %}{{ group.title_zh }}{% else %}{{ group.title_en }}{% endif %}
-    </h2>
-    <div class="ed-uses-grid">
-      {% for item in group.items %}
-      <div class="ed-uses-card{% if item.image %} ed-uses-card--has-img{% endif %}">
-        {% if item.image %}
-        <div class="ed-uses-card__media">
-          <img src="{{ item.image | relative_url }}" alt="{% if is_zh %}{{ item.name }}{% else %}{{ item.name_en | default: item.name }}{% endif %}" loading="lazy">
-        </div>
-        {% endif %}
-        <div class="ed-uses-card__body">
-          <div class="ed-uses-card__top">
-            <h3 class="ed-uses-card__name">
-              {% if item.url %}
-              <a href="{{ item.url }}" target="_blank" rel="noopener">
-                {% if is_zh %}{{ item.name }}{% else %}{{ item.name_en | default: item.name }}{% endif %}
-                <i class="fas fa-external-link-alt ed-uses-card__ext" aria-hidden="true"></i>
-              </a>
-              {% else %}
-                {% if is_zh %}{{ item.name }}{% else %}{{ item.name_en | default: item.name }}{% endif %}
-              {% endif %}
-            </h3>
-            {% assign tag_label = item.tag_en %}
-            {% if is_zh %}{% assign tag_label = item.tag_zh %}{% endif %}
-            {% if tag_label %}
-            <span class="ed-pill">{{ tag_label }}</span>
-            {% endif %}
-          </div>
-          <p class="ed-uses-card__desc">{% if is_zh %}{{ item.desc_zh }}{% else %}{{ item.desc_en }}{% endif %}</p>
-        </div>
+  <div class="ed-extra-layout">
+    <aside class="ed-extra-toc" aria-label="{% if is_zh %}页面目录{% else %}Page Contents{% endif %}">
+      <div class="ed-rail-card">
+        <div class="ed-extra-toc__title">{% if is_zh %}目录{% else %}Contents{% endif %}</div>
+        <ul class="ed-extra-toc__list">
+          <li><a href="#top"><i class="fas fa-toolbox" aria-hidden="true"></i><span>{% if is_zh %}硬件装备概览{% else %}Overview{% endif %}</span></a></li>
+          {% for group in uses.groups %}
+          <li>
+            <a href="#{{ group.id }}">
+              {% if group.icon %}<i class="{{ group.icon }}" aria-hidden="true"></i>{% endif %}
+              <span>{% if is_zh %}{{ group.title_zh }}{% else %}{{ group.title_en }}{% endif %}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
       </div>
+    </aside>
+
+    <div class="ed-extra-main">
+      <header class="ed-extra-hero" id="top">
+        <span class="ed-extra-kicker">/uses</span>
+        <h1>{% if is_zh %}我的硬件装备{% else %}Hardware &amp; Gear{% endif %}</h1>
+        <p class="ed-extra-lead">
+          {% if is_zh %}
+          这里主要记录我日常科研、开发与生活中用到的硬件装备。最后更新于 {{ uses.updated }}。
+          {% else %}
+          A living list of the hardware and gear I use for research, development, and daily life. Last updated {{ uses.updated }}.
+          {% endif %}
+        </p>
+      </header>
+
+      {% for group in uses.groups %}
+      <section class="ed-extra-section" id="{{ group.id }}">
+        <h2 class="ed-extra-section__title">
+          {% if group.icon %}<i class="{{ group.icon }}" aria-hidden="true"></i>{% endif %}
+          {% if is_zh %}{{ group.title_zh }}{% else %}{{ group.title_en }}{% endif %}
+        </h2>
+        <div class="ed-uses-grid">
+          {% for item in group.items %}
+          <div class="ed-uses-card{% if item.image %} ed-uses-card--has-img{% endif %}">
+            {% if item.image %}
+            <div class="ed-uses-card__media">
+              <img src="{{ item.image | relative_url }}" alt="{% if is_zh %}{{ item.name }}{% else %}{{ item.name_en | default: item.name }}{% endif %}" loading="lazy">
+            </div>
+            {% endif %}
+            <div class="ed-uses-card__body">
+              <div class="ed-uses-card__top">
+                <h3 class="ed-uses-card__name">
+                  {% if item.url %}
+                  <a href="{{ item.url }}" target="_blank" rel="noopener">
+                    {% if is_zh %}{{ item.name }}{% else %}{{ item.name_en | default: item.name }}{% endif %}
+                    <i class="fas fa-external-link-alt ed-uses-card__ext" aria-hidden="true"></i>
+                  </a>
+                  {% else %}
+                    {% if is_zh %}{{ item.name }}{% else %}{{ item.name_en | default: item.name }}{% endif %}
+                  {% endif %}
+                </h3>
+                {% assign tag_label = item.tag_en %}
+                {% if is_zh %}{% assign tag_label = item.tag_zh %}{% endif %}
+                {% if tag_label %}
+                <span class="ed-pill">{{ tag_label }}</span>
+                {% endif %}
+              </div>
+              <p class="ed-uses-card__desc">{% if is_zh %}{{ item.desc_zh }}{% else %}{{ item.desc_en }}{% endif %}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
       {% endfor %}
     </div>
-  </section>
-  {% endfor %}
+  </div>
 </div>

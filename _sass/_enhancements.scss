@@ -384,7 +384,92 @@ html[data-theme="dark"] .theme-toggle__state--dark {
 
 /* ---------- Extra Pages: Uses, Friends, Guestbook ---------- */
 .ed-extra-page {
-  max-width: 860px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.ed-extra-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.ed-extra-toc {
+  position: sticky;
+  top: 84px;
+}
+
+.ed-extra-toc__title {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #161b22;
+}
+
+.ed-extra-toc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    color: #4f5b66;
+    text-decoration: none;
+    transition: color 0.16s ease, background-color 0.16s ease;
+
+    i {
+      width: 14px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #636e7b;
+      flex-shrink: 0;
+    }
+
+    &:hover {
+      color: #1f4e5f;
+      background: #eaf1f2;
+
+      i {
+        color: #1f4e5f;
+      }
+    }
+  }
+}
+
+.ed-extra-main {
+  min-width: 0;
+}
+
+.ed-extra-hero,
+.ed-extra-section,
+.giscus-section {
+  scroll-margin-top: 84px;
+}
+
+@media (max-width: 960px) {
+  .ed-extra-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .ed-extra-toc {
+    position: static;
+  }
+
+  .ed-extra-toc__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
 }
 
 .ed-extra-hero {
@@ -679,6 +764,27 @@ html[data-theme="dark"] {
   .ed-uses-card__media {
     background: #10161c !important;
     border-bottom-color: #26323d !important;
+  }
+
+  .ed-extra-toc__title {
+    color: #eef2f6 !important;
+  }
+
+  .ed-extra-toc__list a {
+    color: #9aa5b1 !important;
+
+    i {
+      color: #7d8a97 !important;
+    }
+
+    &:hover {
+      color: #84cde0 !important;
+      background: #1d2d36 !important;
+
+      i {
+        color: #84cde0 !important;
+      }
+    }
   }
 
   .ed-copyright-card,
