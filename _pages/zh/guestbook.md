@@ -1,7 +1,7 @@
 ---
 permalink: /zh/guestbook/
 title: "留言板"
-author_profile: true
+author_profile: false
 lang: zh
 ---
 

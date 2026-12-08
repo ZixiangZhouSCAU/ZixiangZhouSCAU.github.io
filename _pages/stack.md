@@ -1,7 +1,7 @@
 ---
 permalink: /en/stack/
 title: "Tech Stack"
-author_profile: true
+author_profile: false
 lang: en
 redirect_from:
   - /stack/

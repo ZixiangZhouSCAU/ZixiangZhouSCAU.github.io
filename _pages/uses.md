@@ -1,7 +1,7 @@
 ---
 permalink: /en/uses/
 title: "Uses"
-author_profile: true
+author_profile: false
 lang: en
 redirect_from:
   - /uses/

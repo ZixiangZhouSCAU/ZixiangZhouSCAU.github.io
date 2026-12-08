@@ -1,7 +1,7 @@
 ---
 permalink: /zh/stack/
 title: "技术栈"
-author_profile: true
+author_profile: false
 lang: zh
 ---
 
