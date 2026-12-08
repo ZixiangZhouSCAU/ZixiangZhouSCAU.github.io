@@ -93,29 +93,61 @@ html[data-theme="dark"] .theme-toggle__state--dark {
   }
 }
 
-/* ---------- Footer Quick Links ---------- */
-.footer_links {
-  display: flex;
+/* ---------- Masthead Quick Links ---------- */
+.masthead__quick-links {
+  display: inline-flex;
   flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
-  gap: 8px 18px;
-  margin: 0.75rem 0 0.65rem;
-  font-size: 0.84rem;
+  gap: 2px 6px;
+  margin-left: 0.35rem;
+  font-size: 0.82rem;
 
   a {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     color: #4f5b66;
     text-decoration: none;
-    padding: 3px 8px;
+    padding: 4px 8px;
     border-radius: 6px;
+    white-space: nowrap;
     transition: color 0.18s ease, background-color 0.18s ease;
 
     &:hover {
       color: #1f4e5f;
       background: #eaf1f2;
+    }
+  }
+}
+
+.home-dash .masthead:not(.is-solid) .masthead__quick-links a {
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
+
+  &:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.16);
+  }
+}
+
+.home-dash .masthead.is-solid .masthead__quick-links a {
+  color: #4f5b66;
+  text-shadow: none;
+
+  &:hover {
+    color: #1f4e5f;
+    background: #eaf1f2;
+  }
+}
+
+@media (max-width: 640px) {
+  .masthead__quick-links {
+    margin-left: 0;
+    gap: 2px 4px;
+    font-size: 0.76rem;
+
+    a {
+      padding: 3px 6px;
     }
   }
 }
@@ -191,6 +223,10 @@ html[data-theme="dark"] .theme-toggle__state--dark {
   border-left: 3px solid #1f4e5f;
   border-radius: 10px;
   background: #f9faf8;
+}
+
+.ed-exchange-card {
+  border-left: 1px solid #e4e8e3;
 }
 
 .ed-copyright-card__head,
@@ -621,11 +657,16 @@ html[data-theme="dark"] {
   }
 
   .ed-copyright-card,
-  .ed-exchange-card,
   .giscus-placeholder {
     background: #141b22 !important;
     border-color: #26323d !important;
     border-left-color: #6bb5c9 !important;
+    color: #c9d1d9 !important;
+  }
+
+  .ed-exchange-card {
+    background: #141b22 !important;
+    border-color: #26323d !important;
     color: #c9d1d9 !important;
   }
 
@@ -688,14 +729,14 @@ html[data-theme="dark"] {
   .giscus-section__hint,
   .ed-exchange-card__cta,
   .footer_copyright,
-  .footer_links a,
+  .masthead__quick-links a,
   .author__bio,
   .flat-lead,
   .awards-detail {
     color: #8b98a5 !important;
   }
 
-  .footer_links a:hover {
+  .masthead__quick-links a:hover {
     color: #84cde0 !important;
     background: #1b2731;
   }
