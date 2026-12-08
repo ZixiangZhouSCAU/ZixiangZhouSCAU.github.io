@@ -13,14 +13,14 @@
       <nav class="masthead__quick-links" aria-label="{% if is_zh %}更多页面{% else %}More pages{% endif %}">
         {% if is_zh %}
         <a href="{{ '/zh/uses/' | relative_url }}" target="_self"><i class="fas fa-toolbox" aria-hidden="true"></i> 装备栈</a>
+        <a href="{{ '/zh/stack/' | relative_url }}" target="_self"><i class="fas fa-layer-group" aria-hidden="true"></i> 技术栈</a>
         <a href="{{ '/zh/friends/' | relative_url }}" target="_self"><i class="fas fa-user-friends" aria-hidden="true"></i> 友链</a>
         <a href="{{ '/zh/guestbook/' | relative_url }}" target="_self"><i class="fas fa-comments" aria-hidden="true"></i> 留言板</a>
-        <a href="{{ '/rss.xml' | relative_url }}" target="_blank" rel="noopener"><i class="fas fa-rss" aria-hidden="true"></i> RSS</a>
         {% else %}
         <a href="{{ '/en/uses/' | relative_url }}" target="_self"><i class="fas fa-toolbox" aria-hidden="true"></i> Uses</a>
+        <a href="{{ '/en/stack/' | relative_url }}" target="_self"><i class="fas fa-layer-group" aria-hidden="true"></i> Tech Stack</a>
         <a href="{{ '/en/friends/' | relative_url }}" target="_self"><i class="fas fa-user-friends" aria-hidden="true"></i> Friends</a>
         <a href="{{ '/en/guestbook/' | relative_url }}" target="_self"><i class="fas fa-comments" aria-hidden="true"></i> Guestbook</a>
-        <a href="{{ '/rss.xml' | relative_url }}" target="_blank" rel="noopener"><i class="fas fa-rss" aria-hidden="true"></i> RSS</a>
         {% endif %}
       </nav>
       {% comment %}Strip language prefix only (not root /) to get base path for nav matching{% endcomment %}
