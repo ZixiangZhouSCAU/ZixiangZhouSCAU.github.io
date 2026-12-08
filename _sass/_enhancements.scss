@@ -462,6 +462,29 @@ html[data-theme="dark"] .theme-toggle__state--dark {
   }
 }
 
+.ed-uses-card--has-img {
+  padding: 0;
+  overflow: hidden;
+
+  .ed-uses-card__body {
+    padding: 16px 18px;
+  }
+}
+
+.ed-uses-card__media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #f2f4f2;
+  border-bottom: 1px solid #e4e8e3;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
 .ed-uses-card__top {
   display: flex;
   justify-content: space-between;
@@ -654,6 +677,11 @@ html[data-theme="dark"] {
     background: #161d24 !important;
     border-color: #26323d !important;
     color: #d0d7de !important;
+  }
+
+  .ed-uses-card__media {
+    background: #10161c !important;
+    border-bottom-color: #26323d !important;
   }
 
   .ed-copyright-card,

@@ -23,25 +23,32 @@
     </h2>
     <div class="ed-uses-grid">
       {% for item in group.items %}
-      <div class="ed-uses-card">
-        <div class="ed-uses-card__top">
-          <h3 class="ed-uses-card__name">
-            {% if item.url %}
-            <a href="{{ item.url }}" target="_blank" rel="noopener">
-              {% if is_zh %}{{ item.name }}{% else %}{{ item.name_en | default: item.name }}{% endif %}
-              <i class="fas fa-external-link-alt ed-uses-card__ext" aria-hidden="true"></i>
-            </a>
-            {% else %}
-              {% if is_zh %}{{ item.name }}{% else %}{{ item.name_en | default: item.name }}{% endif %}
-            {% endif %}
-          </h3>
-          {% assign tag_label = item.tag_en %}
-          {% if is_zh %}{% assign tag_label = item.tag_zh %}{% endif %}
-          {% if tag_label %}
-          <span class="ed-pill">{{ tag_label }}</span>
-          {% endif %}
+      <div class="ed-uses-card{% if item.image %} ed-uses-card--has-img{% endif %}">
+        {% if item.image %}
+        <div class="ed-uses-card__media">
+          <img src="{{ item.image | relative_url }}" alt="{% if is_zh %}{{ item.name }}{% else %}{{ item.name_en | default: item.name }}{% endif %}" loading="lazy">
         </div>
-        <p class="ed-uses-card__desc">{% if is_zh %}{{ item.desc_zh }}{% else %}{{ item.desc_en }}{% endif %}</p>
+        {% endif %}
+        <div class="ed-uses-card__body">
+          <div class="ed-uses-card__top">
+            <h3 class="ed-uses-card__name">
+              {% if item.url %}
+              <a href="{{ item.url }}" target="_blank" rel="noopener">
+                {% if is_zh %}{{ item.name }}{% else %}{{ item.name_en | default: item.name }}{% endif %}
+                <i class="fas fa-external-link-alt ed-uses-card__ext" aria-hidden="true"></i>
+              </a>
+              {% else %}
+                {% if is_zh %}{{ item.name }}{% else %}{{ item.name_en | default: item.name }}{% endif %}
+              {% endif %}
+            </h3>
+            {% assign tag_label = item.tag_en %}
+            {% if is_zh %}{% assign tag_label = item.tag_zh %}{% endif %}
+            {% if tag_label %}
+            <span class="ed-pill">{{ tag_label }}</span>
+            {% endif %}
+          </div>
+          <p class="ed-uses-card__desc">{% if is_zh %}{{ item.desc_zh }}{% else %}{{ item.desc_en }}{% endif %}</p>
+        </div>
       </div>
       {% endfor %}
     </div>
