@@ -325,8 +325,6 @@ body.lmx-sidebar-collapsed {
   h2 {
     position: relative;
     margin: 2.2rem 0 1rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef0f2;
     font-size: 1.38rem;
     font-weight: 700;
     color: #1f2328;
@@ -765,7 +763,6 @@ html[data-theme="dark"] {
 
   .lmx-brand,
   .lmx-doc-header,
-  .lmx-body h2,
   .lmx-toc-popover__head {
     border-color: #25303b !important;
   }

@@ -626,7 +626,6 @@ html, body {
 .md-preview h1,
 .md-preview h2,
 .md-preview h3 { color: var(--st-ink); }
-.md-preview h2 { padding-bottom: 6px; border-bottom: 1px solid var(--st-border); }
 .md-preview img { max-width: 100%; border-radius: 8px; }
 .md-preview pre {
   background: var(--st-surface-2);
@@ -1139,8 +1138,8 @@ html, body {
 
 .vditor-host .vditor-reset h2 {
   font-size: 1.42rem;
-  border-bottom: 1px solid var(--st-border);
-  padding-bottom: 0.3em;
+  border-bottom: 0;
+  padding-bottom: 0;
   margin-top: 1.8em;
 }
 
