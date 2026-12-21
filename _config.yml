@@ -118,6 +118,16 @@ exclude:
   - package.json
   - tmp
   - vendor
+  - _local
+  - _plan
+  - images-backup
+  - images/archive
+  - site-deploy.zip
+  - preview_server.bat
+  - run_server.bat
+  - run_server.sh
+  - 周子翔-个人简历.pdf
+  - 周子翔-华南农业大学-地理信息科学-个人简历.pdf
 keep_files:
   - .git
   - .svn

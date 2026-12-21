@@ -4,9 +4,6 @@
 <link rel="icon" type="image/png" sizes="16x16" href="{{ "/images/favicon-16x16.png" | relative_url }}?v=2">
 <link rel="manifest" href="{{ "/images/site.webmanifest" | relative_url }}">
 
-<meta name="msapplication-TileColor" content="#000000">
-<meta name="msapplication-TileImage" content="images/mstile-144x144.png?v=M44lzPylqQ">
-<meta name="msapplication-config" content="images/browserconfig.xml?v=M44lzPylqQ">
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="{{ "/assets/css/academicons.css" | relative_url }}"/>
 
@@ -15,7 +12,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
 
-<!-- MathJax 3 for LaTeX math rendering -->
+{% if page.math or page.collection == "articles" or page.articles_index %}
+<!-- MathJax 3 for LaTeX math rendering (loaded on demand) -->
 <script>
 window.MathJax = {
   tex: {
@@ -24,17 +22,10 @@ window.MathJax = {
     processEscapes: true
   },
   svg: { fontCache: 'global' },
-  options: { processHtmlClass: 'articles-content|article-content|page__content' },
-  startup: {
-    ready: function() {
-      MathJax.startup.defaultReady();
-      MathJax.startup.promise.then(function() {
-        console.log('MathJax loaded and typeset complete');
-      });
-    }
-  }
+  options: { processHtmlClass: 'articles-content|article-content|ed-article-body|lmx-body|page__content' }
 };
 </script>
 <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+{% endif %}
 
 <!-- end custom head snippets -->

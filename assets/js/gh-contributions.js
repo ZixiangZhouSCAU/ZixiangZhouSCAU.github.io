@@ -66,8 +66,14 @@
     var list = (data && data.contributions) || [];
     if (!list.length) return;
 
-    var start = box.getAttribute("data-start") || "2026-04-01";
-    var end = box.getAttribute("data-end") || "2026-09-30";
+    var isZh = (document.documentElement.lang || "").indexOf("zh") === 0;
+    var now = new Date();
+    var defaultEnd = fmt(now);
+    var sixMonthsAgo = new Date(now.getFullYear(), now.getMonth() - 6, now.getDate());
+    var defaultStart = fmt(sixMonthsAgo);
+
+    var start = box.getAttribute("data-start") || defaultStart;
+    var end = box.getAttribute("data-end") || defaultEnd;
 
     // Keep only the days inside the configured window and sum them.
     var byDate = {};
@@ -182,7 +188,7 @@
   function init(box) {
     var user = box.getAttribute("data-github-user");
     if (!user) return;
-    var year = box.getAttribute("data-year") || "2026";
+    var year = box.getAttribute("data-year") || "last";
 
     fetch(API + encodeURIComponent(user) + "?y=" + encodeURIComponent(year), {
       headers: { "cache-control": "no-cache" }

@@ -1,10 +1,43 @@
 /* ============================================================
-   《龙门下》Clean Documentation Book Layout (VuePress / 小林风格)
-   Left full-height sidebar + Spacious white reading canvas + Slim right dock
+   《龙门下》Docsify / Hello-Agents Book Layout
+   Inspired by https://hello-agents.datawhale.cc/#/ (Docsify vue.css)
+   - Left fixed 300px sidebar with dark-mode toggle & right-border active state
+   - Bottom-left 3-bar green hamburger toggle
+   - Spacious white reading canvas with Docsify typography & code copy
+   - Docsify-pagination prev/next footer + collapsible Giscus discussion
    ============================================================ */
 
+:root {
+  --lmx-theme: #42b983;
+  --lmx-theme-hover: #33a06f;
+  --lmx-bg: #ffffff;
+  --lmx-text: #34495e;
+  --lmx-heading: #2c3e50;
+  --lmx-sidebar-bg: #ffffff;
+  --lmx-sidebar-text: #364149;
+  --lmx-sidebar-link: #505d6b;
+  --lmx-border: rgba(0, 0, 0, 0.07);
+  --lmx-code-bg: #f8f8f8;
+  --lmx-code-inline: #e96900;
+  --lmx-muted: #858585;
+
+  /* Hello-Agents dark mode palette */
+  --lmx-dark-bg: #1a1a1a;
+  --lmx-dark-text: #c4c4c4;
+  --lmx-dark-sidebar: #141414;
+  --lmx-dark-code-bg: #2b2b2b;
+  --lmx-dark-border: #333333;
+}
+
 body.lmx-book-page {
-  background: #ffffff;
+  background: var(--lmx-bg);
+  color: var(--lmx-text);
+  font-family: "Source Sans Pro", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+
+  .reading-progress {
+    height: 2px;
+    background: var(--lmx-theme);
+  }
 }
 
 #main.lmx-doc-shell {
@@ -13,113 +46,182 @@ body.lmx-book-page {
   width: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
+  position: relative;
+  animation: none !important;
+  opacity: 1 !important;
 }
 
-/* ---------- Left Fixed Full-Height Sidebar ---------- */
+/* ---------- Docsify GitHub Corner Ribbon ---------- */
+.lmx-github-corner {
+  position: fixed;
+  top: 56px;
+  right: 0;
+  border-bottom: 0;
+  text-decoration: none;
+  z-index: 12;
+
+  svg {
+    color: #ffffff;
+    fill: var(--lmx-theme);
+    height: 68px;
+    width: 68px;
+    display: block;
+    transition: fill 0.2s ease;
+  }
+
+  &:hover {
+    svg {
+      fill: var(--lmx-theme-hover);
+    }
+    .octo-arm {
+      animation: lmx-octocat-wave 0.56s ease-in-out;
+    }
+  }
+}
+
+@keyframes lmx-octocat-wave {
+  0%, 100% { transform: rotate(0); }
+  20%, 60% { transform: rotate(-25deg); }
+  40%, 80% { transform: rotate(10deg); }
+}
+
+/* ---------- Left Fixed Docsify Sidebar (300px) ---------- */
 .lmx-sidebar {
   position: fixed;
   top: 56px;
   left: 0;
   bottom: 0;
-  width: 276px;
-  background: #ffffff;
-  border-right: 1px solid #eaecef;
+  width: 300px;
+  background: var(--lmx-sidebar-bg);
+  color: var(--lmx-sidebar-text);
+  border-right: 1px solid var(--lmx-border);
   overflow-y: auto;
-  z-index: 15;
-  transition: transform 0.24s ease;
+  z-index: 20;
+  transition: transform 0.25s ease-out;
 
   &::-webkit-scrollbar {
-    width: 5px;
+    width: 4px;
   }
   &::-webkit-scrollbar-thumb {
-    background: #d8dee4;
-    border-radius: 999px;
+    background: transparent;
+    border-radius: 4px;
+  }
+  &:hover::-webkit-scrollbar-thumb {
+    background: rgba(136, 136, 136, 0.4);
+  }
+  &:hover::-webkit-scrollbar-track {
+    background: rgba(136, 136, 136, 0.08);
   }
 }
 
 .lmx-sidebar__inner {
-  padding: 20px 16px 40px 20px;
+  padding: 28px 0 64px;
 }
 
 .lmx-brand {
+  margin: 0 auto 1rem;
+  padding: 0 16px;
+  font-size: 1.45rem;
+  font-weight: 300;
+  text-align: center;
+  line-height: 1.35;
+  border: none;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 8px;
-  text-decoration: none;
-  padding-bottom: 14px;
-  margin-bottom: 16px;
-  border-bottom: 1px solid #eef0f2;
+
+  &:before {
+    display: none;
+  }
 }
 
-.lmx-brand__title {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: #1f2328;
+.lmx-brand__link {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+
+  &:hover {
+    color: var(--lmx-theme);
+    text-decoration: none;
+  }
 }
 
 .lmx-ver {
   font-size: 0.7rem;
-  font-weight: 700;
-  padding: 1px 7px;
+  font-weight: 600;
+  padding: 2px 7px;
   border-radius: 999px;
-  background: #eaf1f2;
-  color: #1f4e5f;
+  background: rgba(66, 185, 131, 0.12);
+  color: var(--lmx-theme);
+  vertical-align: middle;
+}
+
+.lmx-sidebar-nav {
+  line-height: 2em;
+  padding-bottom: 24px;
+}
+
+/* Hello-Agents style Dark/Light Mode Switch Button */
+.lmx-theme-toggle-btn {
+  cursor: pointer;
+  display: block;
+  width: calc(100% - 30px);
+  text-align: center;
+  padding: 9px 12px;
+  margin: 0 15px 14px 15px;
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1.4;
+  border-radius: 4px;
+  background-color: rgba(0, 0, 0, 0.05);
+  color: #505d6b;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.25s ease;
+
+  &:hover {
+    background-color: var(--lmx-theme);
+    border-color: var(--lmx-theme);
+    color: #ffffff;
+  }
+}
+
+/* Sidebar Navigation Tree */
+.lmx-tree {
+  padding: 0;
 }
 
 .lmx-part {
-  margin-bottom: 20px;
+  margin: 12px 0 14px;
 }
 
 .lmx-part__head {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 8px;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #1f2328;
-}
+  margin: 0 0 4px 15px;
+  padding: 4px 12px 2px 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--lmx-sidebar-text);
 
-.lmx-part__num {
-  font-variant-numeric: tabular-nums;
-  font-weight: 800;
-  color: #1f4e5f;
-  margin-right: 2px;
-}
-
-.lmx-num {
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  opacity: 0.78;
-  margin-right: 4px;
-}
-
-.lmx-part__sep {
-  color: #c8d0d8;
-  font-weight: 400;
+  strong {
+    font-weight: 700;
+  }
 }
 
 .lmx-part__list {
   list-style: none;
-  margin: 0;
-  padding: 0;
+  margin: 0 0 0 15px;
+  padding: 0 0 0 12px;
 
   > li {
-    margin: 2px 0;
+    margin: 4px 0;
   }
 }
 
 .lmx-ch-row {
   display: flex;
   align-items: center;
-  gap: 2px;
-  border-radius: 6px;
-  transition: background-color 0.15s ease;
-
-  &:hover {
-    background: #f6f8fa;
-  }
+  position: relative;
 }
 
 .lmx-ch-link {
@@ -129,33 +231,44 @@ body.lmx-book-page {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding: 6px 8px;
-  font-size: 0.84rem;
-  line-height: 1.5;
-  color: #424a53;
+  padding: 3px 14px 3px 4px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--lmx-sidebar-link);
   text-decoration: none;
-  transition: color 0.15s ease;
+  border-right: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+
+  .lmx-ch-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 
   &:hover {
-    color: #2563eb;
+    text-decoration: underline;
+    color: var(--lmx-theme);
   }
 }
 
+/* Iconic Docsify active chapter right-edge green indicator */
 .lmx-ch-item.is-active > .lmx-ch-row > .lmx-ch-link {
-  color: #2563eb;
-  font-weight: 700;
+  color: var(--lmx-theme);
+  font-weight: 600;
+  border-right: 2px solid var(--lmx-theme);
 }
 
 .lmx-ch-toggle {
   flex: 0 0 auto;
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
   padding: 0;
-  margin-right: 2px;
+  margin-right: 8px;
   border: none;
-  border-radius: 5px;
+  border-radius: 4px;
   background: transparent;
-  color: #8b949e;
+  color: #9aa5b1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -163,13 +276,13 @@ body.lmx-book-page {
   transition: color 0.18s ease, background-color 0.18s ease;
 
   i {
-    font-size: 0.68rem;
-    transition: transform 0.26s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 0.62rem;
+    transition: transform 0.22s ease;
   }
 
   &:hover {
-    color: #2563eb;
-    background: rgba(37, 99, 235, 0.08);
+    color: var(--lmx-theme);
+    background: rgba(66, 185, 131, 0.1);
   }
 }
 
@@ -177,13 +290,12 @@ body.lmx-book-page {
   transform: rotate(90deg);
 }
 
-/* Smooth grid-row accordion animation for level-3 sub-sections */
+/* Smooth accordion for sub-sections (Docsify app-sub-sidebar style) */
 .lmx-inline-toc-wrap {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
-  transition: grid-template-rows 0.28s cubic-bezier(0.4, 0, 0.2, 1),
-              opacity 0.22s ease;
+  transition: grid-template-rows 0.24s ease, opacity 0.2s ease;
 }
 
 .lmx-ch-item[data-expanded="true"] > .lmx-inline-toc-wrap {
@@ -193,9 +305,7 @@ body.lmx-book-page {
 
 .lmx-inline-toc {
   overflow: hidden;
-  margin: 0 0 0 10px;
-  padding: 0 0 0 10px;
-  border-left: 1.5px solid #e5e9f0;
+  padding-left: 14px;
 
   ul {
     list-style: none;
@@ -204,42 +314,42 @@ body.lmx-book-page {
   }
 
   li {
-    margin: 0;
+    margin: 3px 0;
+    position: relative;
+
+    &:before {
+      content: "-";
+      padding-right: 5px;
+      float: left;
+      color: #a0aab4;
+      font-size: 13px;
+      line-height: 1.75;
+    }
   }
 
   a {
     display: block;
-    padding: 3px 8px;
-    font-size: 0.78rem;
-    line-height: 1.45;
-    color: #6e7781;
+    padding: 1px 14px 1px 0;
+    font-size: 13px;
+    line-height: 1.75;
+    color: #64748b;
     text-decoration: none;
-    border-radius: 5px;
-    transition: color 0.15s ease, background-color 0.15s ease;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border-right: 2px solid transparent;
+    transition: color 0.15s ease;
 
     &:hover {
-      color: #2563eb;
+      text-decoration: underline;
+      color: var(--lmx-theme);
     }
 
     &.is-active {
-      color: #2563eb;
+      color: var(--lmx-theme);
       font-weight: 600;
-      background: rgba(37, 99, 235, 0.06);
+      border-right: 2px solid var(--lmx-theme);
     }
-  }
-
-  &.is-current {
-    border-left-color: #93b4f5;
-
-    a {
-      color: #424a53;
-    }
-  }
-
-  .lmx-toc-sub a {
-    padding-left: 18px;
-    font-size: 0.75rem;
-    color: #6e7781;
   }
 }
 
@@ -249,47 +359,111 @@ body.lmx-book-page {
   border-radius: 50%;
   flex-shrink: 0;
 }
-.lmx-dot--wip { background: #d9822b; }
-.lmx-dot--open { background: #2f855a; }
+.lmx-dot--wip { background: #e6a23c; }
+.lmx-dot--open { background: var(--lmx-theme); }
 
-/* Sidebar collapsed state */
+/* ---------- Docsify Bottom-Left Hamburger Toggle ---------- */
+.lmx-sidebar-toggle {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 284px;
+  padding: 12px 14px;
+  background-color: rgba(255, 255, 255, 0.88);
+  border: 0;
+  outline: none;
+  text-align: left;
+  cursor: pointer;
+  z-index: 30;
+  transition: opacity 0.25s ease, width 0.25s ease, background-color 0.25s ease;
+
+  &:hover .lmx-sidebar-toggle-button {
+    opacity: 0.45;
+  }
+}
+
+.lmx-sidebar-toggle-button {
+  display: inline-block;
+  transition: opacity 0.25s ease;
+
+  span {
+    background-color: var(--lmx-theme);
+    display: block;
+    margin-bottom: 4px;
+    width: 16px;
+    height: 2px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+/* Desktop sidebar collapsed state (Docsify body.close) */
 body.lmx-sidebar-collapsed {
   .lmx-sidebar {
-    transform: translateX(-100%);
+    transform: translateX(-300px);
+  }
+  .lmx-sidebar-toggle {
+    width: auto;
+    background-color: transparent;
   }
   .lmx-main {
     margin-left: 0;
   }
 }
 
-/* ---------- Spacious Center Reading Area ---------- */
+.lmx-sidebar-backdrop {
+  display: none;
+}
+
+/* ---------- Spacious Docsify Reading Canvas ---------- */
 .lmx-main {
-  margin-left: 276px;
-  margin-right: 58px;
+  margin-left: 300px;
   min-height: calc(100vh - 56px);
-  transition: margin-left 0.24s ease;
+  transition: margin-left 0.25s ease;
 }
 
 .lmx-content {
-  max-width: 820px;
+  max-width: 82%;
+  width: 100%;
+  max-width: 860px;
   margin: 0 auto;
-  padding: 40px 44px 48px;
+  padding: 34px 28px 56px;
+  position: relative;
+}
+
+/* Docsify-count style word count bar */
+.lmx-doc-count {
+  font-size: 0.85rem;
+  color: #5a5a5a;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lmx-doc-count__sep {
+  opacity: 0.5;
 }
 
 .lmx-doc-header {
-  margin-bottom: 28px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid #eef0f2;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eeeeee;
 
   h1 {
     margin: 0 0 12px;
     font-size: 2rem;
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1.3;
-    color: #1f2328;
-    letter-spacing: -0.01em;
+    color: var(--lmx-heading);
     border: none;
     padding: 0;
+
+    &:before {
+      display: none;
+    }
   }
 }
 
@@ -298,15 +472,15 @@ body.lmx-sidebar-collapsed {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 14px;
-  font-size: 0.8rem;
-  color: #656d76;
+  font-size: 0.82rem;
+  color: #667380;
 }
 
 .lmx-meta-tag {
-  padding: 2px 8px;
-  border-radius: 5px;
-  background: #f0f4f8;
-  color: #1f4e5f;
+  padding: 2px 9px;
+  border-radius: 4px;
+  background: rgba(66, 185, 131, 0.12);
+  color: #2c8a5e;
   font-weight: 600;
 }
 
@@ -316,198 +490,235 @@ body.lmx-sidebar-collapsed {
   gap: 5px;
 }
 
-/* Crisp typography & `#` heading marker like reference */
+.lmx-meta-action {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  background: transparent;
+  color: #64748b;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: var(--lmx-theme);
+    color: var(--lmx-theme);
+  }
+}
+
+/* ---------- Docsify vue.css Markdown Typography ---------- */
 .lmx-body {
-  font-size: 1rem;
-  line-height: 1.85;
-  color: #24292f;
+  font-size: 0.96rem;
+  line-height: 1.8;
+  color: var(--lmx-text);
+  word-spacing: 0.05rem;
+
+  h1, h2, h3, h4, h5, strong {
+    color: var(--lmx-heading);
+    font-weight: 600;
+  }
 
   h2 {
-    position: relative;
-    margin: 2.2rem 0 1rem;
-    font-size: 1.38rem;
-    font-weight: 700;
-    color: #1f2328;
+    font-size: 1.6rem;
+    margin: 42px 0 0.85rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid #f0f0f0;
   }
 
   h3 {
-    margin: 1.6rem 0 0.75rem;
-    font-size: 1.12rem;
-    font-weight: 700;
-    color: #1f2328;
+    font-size: 1.3rem;
+    margin: 34px 0 0.65rem;
+  }
+
+  h4 {
+    font-size: 1.1rem;
+    margin: 26px 0 0.5rem;
+  }
+
+  a {
+    color: var(--lmx-theme);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 
   p {
-    margin: 0 0 1.05rem;
+    margin: 1.15em 0;
   }
 
   ul, ol {
-    margin: 0 0 1.1rem;
+    margin: 0.9em 0 1.15em;
     padding-left: 1.5rem;
 
     li {
-      margin: 0.35rem 0;
+      margin: 0.35em 0;
     }
   }
 
+  em {
+    color: #7f8c8d;
+  }
+
+  hr {
+    border: none;
+    border-bottom: 1px solid #eeeeee;
+    margin: 2em 0;
+  }
+
+  /* Signature Docsify left green bar blockquote */
   blockquote {
-    margin: 1.2rem 0;
-    padding: 13px 18px;
-    border: 1px solid #eaecef !important;
-    border-left: 1px solid #eaecef !important;
-    background: #f8fafc;
-    border-radius: 8px;
-    color: #424a53;
+    margin: 1.8em 0;
+    padding: 4px 0 4px 20px;
+    border: none !important;
+    border-left: 4px solid var(--lmx-theme) !important;
+    background: transparent;
+    border-radius: 0;
+    color: var(--lmx-muted);
     font-style: normal;
 
-    p:last-child {
-      margin-bottom: 0;
+    p {
+      font-weight: 500;
+      margin: 0.4em 0;
     }
   }
 
+  /* Docsify inline code & code blocks */
+  code {
+    font-family: "Roboto Mono", Monaco, Menlo, Consolas, "Courier New", monospace;
+    background-color: var(--lmx-code-bg);
+    color: var(--lmx-code-inline);
+    border-radius: 2px;
+    margin: 0 2px;
+    padding: 2px 5px;
+    font-size: 0.84em;
+    white-space: pre-wrap;
+  }
+
+  pre {
+    position: relative;
+    font-family: "Roboto Mono", Monaco, Menlo, Consolas, "Courier New", monospace;
+    background-color: var(--lmx-code-bg);
+    border-radius: 4px;
+    padding: 1.2rem 1.4rem;
+    margin: 1.2em 0;
+    line-height: 1.55;
+    overflow-x: auto;
+
+    code {
+      background: transparent;
+      color: #525252;
+      padding: 0;
+      margin: 0;
+      font-size: 0.84rem;
+      white-space: pre;
+    }
+  }
+
+  /* Docsify tables with zebra striping */
   table {
     width: 100%;
     border-collapse: collapse;
-    margin: 1.3rem 0;
+    border-spacing: 0;
+    margin: 1.4rem 0;
     font-size: 0.88rem;
     display: block;
     overflow-x: auto;
 
+    tr {
+      border-top: 1px solid #cccccc;
+
+      &:nth-child(2n) {
+        background-color: #f8f8f8;
+      }
+    }
+
     th, td {
-      padding: 10px 13px;
-      border: 1px solid #e5e9f0;
+      padding: 8px 13px;
+      border: 1px solid #dddddd;
       text-align: left;
       vertical-align: top;
     }
 
     th {
-      background: #f6f8fa;
       font-weight: 700;
-      color: #1f2328;
+      color: var(--lmx-heading);
       white-space: nowrap;
     }
   }
+
+  img {
+    max-width: 100%;
+    border-radius: 4px;
+    cursor: zoom-in;
+    transition: opacity 0.2s ease;
+  }
 }
 
-/* ---------- Right Slim Fixed Utility Dock ---------- */
-.lmx-dock {
+/* Docsify-copy-code button */
+.lmx-copy-code-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 9px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #505d6b;
+  font-size: 0.72rem;
+  font-family: inherit;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+
+  pre:hover &,
+  &:focus,
+  &.is-copied {
+    opacity: 1;
+  }
+
+  &:hover,
+  &.is-copied {
+    background: var(--lmx-theme);
+    border-color: var(--lmx-theme);
+    color: #ffffff;
+  }
+}
+
+/* Image Zoom Lightbox (Docsify zoom-image style) */
+.lmx-img-lightbox {
   position: fixed;
-  top: 56px;
-  right: 0;
-  bottom: 0;
-  width: 56px;
-  background: #ffffff;
-  border-left: 1px solid #eaecef;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.94);
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 12px 4px;
-  gap: 6px;
-  z-index: 16;
-  overflow-y: auto;
-}
-
-.lmx-dock__btn {
-  display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  width: 46px;
-  padding: 7px 2px;
-  border: none;
-  border-radius: 8px;
-  background: transparent;
-  color: #57606a;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.16s ease, color 0.16s ease;
+  padding: 24px;
+  z-index: 9999;
+  cursor: zoom-out;
+  animation: lmx-fade-in 0.18s ease;
 
-  i {
-    font-size: 1rem;
-    line-height: 1;
-    color: #2563eb;
-  }
-
-  span {
-    font-size: 0.66rem;
-    line-height: 1.2;
-    font-weight: 500;
-  }
-
-  &:hover {
-    background: #f0f4ff;
-    color: #2563eb;
+  img {
+    max-width: 92vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14);
   }
 }
 
-.lmx-dock__sun { display: none; }
-html[data-theme="dark"] .lmx-dock__moon { display: none; }
-html[data-theme="dark"] .lmx-dock__sun { display: inline-block; color: #f0c674; }
-
-/* Floating TOC Popover */
-.lmx-toc-popover {
-  position: fixed;
-  top: 72px;
-  right: 68px;
-  width: 260px;
-  max-height: 68vh;
-  overflow-y: auto;
-  background: #ffffff;
-  border: 1px solid #e1e6ec;
-  border-radius: 10px;
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
-  padding: 14px 16px;
-  z-index: 25;
+@keyframes lmx-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-.lmx-toc-popover__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #1f2328;
-  padding-bottom: 8px;
-  margin-bottom: 8px;
-  border-bottom: 1px solid #eef0f2;
-}
-
-.lmx-toc-popover__close {
-  border: none;
-  background: transparent;
-  font-size: 1.2rem;
-  line-height: 1;
-  color: #656d76;
-  cursor: pointer;
-}
-
-.lmx-popover-toc {
-  ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  a {
-    display: block;
-    padding: 5px 8px;
-    font-size: 0.82rem;
-    color: #424a53;
-    text-decoration: none;
-    border-radius: 5px;
-
-    &:hover, &.is-active {
-      color: #2563eb;
-      background: #f0f4ff;
-    }
-  }
-  .lmx-toc-sub a {
-    padding-left: 18px;
-    font-size: 0.78rem;
-  }
-}
-
-/* ---------- Status Badges, Callouts, Pager ---------- */
+/* ---------- Status Badges & Callouts ---------- */
 .lmx-status {
   display: inline-flex;
   align-items: center;
@@ -516,9 +727,9 @@ html[data-theme="dark"] .lmx-dock__sun { display: inline-block; color: #f0c674; 
   font-size: 0.72rem;
   font-weight: 700;
 }
-.lmx-status--done { background: #e6f4ea; color: #1e6b3a; }
+.lmx-status--done { background: rgba(66, 185, 131, 0.14); color: #267c54; }
 .lmx-status--wip { background: #fef3e2; color: #a65c00; }
-.lmx-status--open { background: #e8f1fb; color: #1d5ca8; }
+.lmx-status--open { background: rgba(66, 185, 131, 0.12); color: #267c54; }
 
 .lmx-badge {
   display: inline-block;
@@ -533,57 +744,156 @@ html[data-theme="dark"] .lmx-dock__sun { display: inline-block; color: #f0c674; 
 .lmx-badge--offer { background: #fef3c7; color: #92400e; }
 
 .lmx-callout {
-  margin: 1.2rem 0;
-  padding: 14px 16px;
-  border-radius: 8px;
-  border: 1px solid #dbe4f0;
-  background: #f7faff;
+  margin: 1.4rem 0;
+  padding: 14px 18px;
+  border-radius: 4px;
+  border-left: 4px solid var(--lmx-theme);
+  background: rgba(66, 185, 131, 0.08);
   font-size: 0.92rem;
   line-height: 1.75;
 }
 
 .lmx-callout--warn {
-  background: #fdf8f0;
-  border-color: #f0dfc4;
+  border-left-color: #f66;
+  background: #fdf6f6;
 }
 
 .lmx-contrib-box {
-  margin-top: 2.2rem;
-  padding: 14px 16px;
-  border-radius: 8px;
-  border: 1px dashed #c8d3e0;
-  background: #f8fafc;
-  font-size: 0.86rem;
-  line-height: 1.65;
-  color: #424a53;
+  margin-top: 2.4rem;
+  padding: 14px 18px;
+  border-radius: 4px;
+  background: rgba(66, 185, 131, 0.08);
+  border-left: 4px solid var(--lmx-theme);
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--lmx-text);
+
+  a {
+    color: var(--lmx-theme);
+    font-weight: 600;
+  }
 }
 
+/* ---------- Docsify-pagination Prev / Next Footer ---------- */
 .lmx-pager {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 1.6rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #eeeeee;
 }
 
-.lmx-pager__card {
+.lmx-pager__item {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 14px 16px;
-  border: 1px solid #eaecef;
-  border-radius: 8px;
-  background: #ffffff;
+  max-width: 48%;
   text-decoration: none;
-  transition: border-color 0.18s ease, transform 0.18s ease;
+  transition: opacity 0.2s ease;
 
   &:hover {
-    border-color: #2563eb;
-    transform: translateY(-1px);
+    text-decoration: none;
+
+    .lmx-pager__title {
+      text-decoration: underline;
+    }
   }
 }
-.lmx-pager__card--next { text-align: right; }
-.lmx-pager__dir { font-size: 0.74rem; font-weight: 600; color: #656d76; }
-.lmx-pager__title { font-size: 0.9rem; font-weight: 700; color: #2563eb; }
+
+.lmx-pager__item--next {
+  text-align: right;
+  margin-left: auto;
+}
+
+.lmx-pager__label {
+  font-size: 0.8rem;
+  color: #888888;
+  font-weight: 400;
+}
+
+.lmx-pager__title {
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--lmx-theme);
+  line-height: 1.4;
+}
+
+/* ---------- Hello-Agents Collapsible Giscus Discussion ---------- */
+.lmx-giscus-wrap {
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid #eeeeee;
+
+  .giscus-section {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .giscus-section__header {
+    display: none;
+  }
+}
+
+.lmx-giscus-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  padding: 15px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 8px;
+  margin-bottom: 18px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+  user-select: none;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  }
+}
+
+.lmx-giscus-toggle-title {
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lmx-giscus-hint {
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+.lmx-giscus-toggle-icon {
+  font-size: 1.05rem;
+  color: #ffffff;
+  transition: transform 0.3s ease;
+
+  &.expanded {
+    transform: rotate(180deg);
+  }
+}
+
+.lmx-giscus-content {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.4s ease-out, opacity 0.3s ease;
+
+  &.expanded {
+    max-height: 2400px;
+    opacity: 1;
+    transition: max-height 0.5s ease-in, opacity 0.4s ease;
+  }
+}
 
 /* ---------- Cover / Overview Page (/zh/longmenxia/) ---------- */
 .lmx-cover {
@@ -592,15 +902,15 @@ html[data-theme="dark"] .lmx-dock__sun { display: inline-block; color: #f0c674; 
 
 .lmx-cover-hero {
   padding: 28px 30px;
-  border-radius: 14px;
-  border: 1px solid #dde6e4;
-  background: linear-gradient(135deg, #f3f8f8 0%, #ffffff 65%, #f7f9f4 100%);
+  border-radius: 10px;
+  border: 1px solid #e4ece8;
+  background: linear-gradient(135deg, #f3faf6 0%, #ffffff 65%, #f7fbf9 100%);
   margin-bottom: 2rem;
 
   h1 {
     margin: 10px 0 8px;
     font-size: 2.1rem;
-    color: #161b22;
+    color: var(--lmx-heading);
     border: none;
     padding: 0;
   }
@@ -612,8 +922,8 @@ html[data-theme="dark"] .lmx-dock__sun { display: inline-block; color: #f0c674; 
   gap: 8px;
   font-size: 0.78rem;
   font-weight: 700;
-  color: #1f4e5f;
-  background: #eaf1f2;
+  color: #267c54;
+  background: rgba(66, 185, 131, 0.12);
   padding: 3px 10px;
   border-radius: 999px;
 }
@@ -622,14 +932,14 @@ html[data-theme="dark"] .lmx-dock__sun { display: inline-block; color: #f0c674; 
   margin: 0 0 12px;
   font-style: italic;
   font-size: 0.98rem;
-  color: #1f4e5f;
+  color: #2c8a5e;
 }
 
 .lmx-cover-lead {
   margin: 0 0 18px;
   font-size: 0.95rem;
   line-height: 1.75;
-  color: #424c57;
+  color: var(--lmx-text);
 }
 
 .lmx-cover-actions {
@@ -643,26 +953,32 @@ html[data-theme="dark"] .lmx-dock__sun { display: inline-block; color: #f0c674; 
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 9px 18px;
+  padding: 9px 20px;
   border-radius: 999px;
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   transition: all 0.18s ease;
 }
 
 .lmx-btn-primary {
-  background: #1f4e5f;
+  background: var(--lmx-theme);
   color: #ffffff !important;
-  border: 1.5px solid #1f4e5f;
-  &:hover { background: #163a47; transform: translateY(-1px); }
+  border: 1.5px solid var(--lmx-theme);
+  &:hover {
+    background: var(--lmx-theme-hover);
+    border-color: var(--lmx-theme-hover);
+    transform: translateY(-1px);
+  }
 }
 
 .lmx-btn-ghost {
   background: #ffffff;
-  color: #1f4e5f !important;
-  border: 1.5px solid #c9d8d6;
-  &:hover { border-color: #1f4e5f; background: #eaf1f2; }
+  color: var(--lmx-theme) !important;
+  border: 1.5px solid var(--lmx-theme);
+  &:hover {
+    background: rgba(66, 185, 131, 0.08);
+  }
 }
 
 .lmx-parts-grid {
@@ -674,14 +990,14 @@ html[data-theme="dark"] .lmx-dock__sun { display: inline-block; color: #f0c674; 
 
 .lmx-part-card {
   padding: 18px 20px;
-  border: 1px solid #e4e8e3;
-  border-radius: 12px;
+  border: 1px solid #e6ece9;
+  border-radius: 8px;
   background: #ffffff;
   display: flex;
   flex-direction: column;
   gap: 10px;
 
-  h2 { margin: 0; padding: 0; border: none; font-size: 1.04rem; color: #161b22; }
+  h2 { margin: 0; padding: 0; border: none; font-size: 1.04rem; color: var(--lmx-heading); }
   p { margin: 0; font-size: 0.83rem; line-height: 1.6; color: #54606d; }
   ul {
     list-style: none;
@@ -699,7 +1015,7 @@ html[data-theme="dark"] .lmx-dock__sun { display: inline-block; color: #f0c674; 
     gap: 8px;
     font-size: 0.85rem;
     font-weight: 600;
-    color: #1f4e5f;
+    color: var(--lmx-theme);
     text-decoration: none;
     &:hover { text-decoration: underline; }
   }
@@ -710,36 +1026,78 @@ html[data-theme="dark"] .lmx-dock__sun { display: inline-block; color: #f0c674; 
   font-weight: 700;
   padding: 1px 6px;
   border-radius: 4px;
-  background: #eaf1f2;
-  color: #1f4e5f;
+  background: rgba(66, 185, 131, 0.12);
+  color: #267c54;
 }
 
-/* ---------- Responsive (Mobile & Tablet) ---------- */
-@media (max-width: 960px) {
+/* ---------- Responsive (Docsify <= 768px Mobile Drawer) ---------- */
+@media screen and (max-width: 768px) {
+  .lmx-github-corner {
+    display: none;
+  }
+
   .lmx-sidebar {
-    transform: translateX(-100%);
-    box-shadow: 8px 0 28px rgba(0, 0, 0, 0.12);
+    transform: translateX(-300px);
+    box-shadow: 6px 0 24px rgba(0, 0, 0, 0.12);
   }
-  body.lmx-sidebar-open .lmx-sidebar {
-    transform: translateX(0);
+
+  .lmx-sidebar-toggle {
+    width: auto;
+    padding: 14px 16px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-top-right-radius: 6px;
   }
+
   .lmx-main {
     margin-left: 0;
-    margin-right: 48px;
   }
+
   .lmx-content {
-    padding: 24px 20px 36px;
+    max-width: 100%;
+    padding: 22px 18px 44px;
   }
-  .lmx-dock {
-    width: 48px;
+
+  body.lmx-sidebar-open {
+    .lmx-sidebar {
+      transform: translateX(0);
+    }
+    .lmx-sidebar-toggle {
+      width: 284px;
+    }
+    .lmx-sidebar-backdrop {
+      display: block;
+      position: fixed;
+      inset: 56px 0 0 0;
+      background: rgba(0, 0, 0, 0.32);
+      z-index: 18;
+    }
   }
+
   .lmx-pager {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .lmx-pager__item {
+    max-width: 100%;
+  }
+
+  .lmx-pager__item--next {
+    text-align: left;
+    margin-left: 0;
   }
 }
 
 @media print {
-  .masthead, .lmx-sidebar, .lmx-dock, .lmx-toc-popover, .giscus-section, .lmx-pager, .back-to-top {
+  .masthead,
+  .lmx-sidebar,
+  .lmx-sidebar-toggle,
+  .lmx-github-corner,
+  .lmx-giscus-wrap,
+  .lmx-pager,
+  .lmx-meta-action,
+  .lmx-copy-code-btn,
+  .back-to-top {
     display: none !important;
   }
   .lmx-main {
@@ -751,98 +1109,186 @@ html[data-theme="dark"] .lmx-dock__sun { display: inline-block; color: #f0c674; 
   }
 }
 
-/* ---------- Dark Mode ---------- */
+/* ---------- Hello-Agents Dark Mode (html[data-theme="dark"]) ---------- */
 html[data-theme="dark"] {
-  body.lmx-book-page,
-  .lmx-sidebar,
-  .lmx-dock,
-  .lmx-toc-popover {
-    background: #0f1419 !important;
-    border-color: #25303b !important;
+  body.lmx-book-page {
+    background-color: var(--lmx-dark-bg) !important;
+    color: var(--lmx-dark-text) !important;
   }
 
-  .lmx-brand,
-  .lmx-doc-header,
-  .lmx-toc-popover__head {
-    border-color: #25303b !important;
+  .lmx-sidebar {
+    background-color: var(--lmx-dark-sidebar) !important;
+    border-right: 1px solid var(--lmx-dark-border) !important;
+    color: var(--lmx-dark-text) !important;
   }
 
-  .lmx-brand__title,
-  .lmx-part__head,
-  .lmx-part__num,
-  .lmx-doc-header h1,
-  .lmx-body h2,
-  .lmx-body h3,
-  .lmx-toc-popover__head,
-  .lmx-part-card h2 {
-    color: #eef2f6 !important;
+  .lmx-brand__link,
+  .lmx-part__head {
+    color: #e0e0e0 !important;
   }
 
-  .lmx-ch-link,
-  .lmx-inline-toc a,
-  .lmx-popover-toc a,
-  .lmx-dock__btn,
-  .lmx-body {
-    color: #c5cfd8 !important;
+  .lmx-ch-link {
+    color: #999999 !important;
+
+    &:hover {
+      color: var(--lmx-theme) !important;
+    }
   }
 
-  .lmx-ch-row:hover,
-  .lmx-dock__btn:hover,
-  .lmx-popover-toc a:hover {
-    background: #1a242e !important;
-    color: #6bb5c9 !important;
-  }
-
-  .lmx-ch-item.is-active > .lmx-ch-row > .lmx-ch-link,
-  .lmx-inline-toc a.is-active,
-  .lmx-popover-toc a.is-active,
-  .lmx-dock__btn i,
-  .lmx-pager__title {
-    color: #6bb5c9 !important;
+  .lmx-ch-item.is-active > .lmx-ch-row > .lmx-ch-link {
+    color: var(--lmx-theme) !important;
+    border-right-color: var(--lmx-theme) !important;
   }
 
   .lmx-inline-toc {
-    border-left-color: #25303b;
+    li:before {
+      color: #666666;
+    }
+    a {
+      color: #8f8f8f !important;
+
+      &:hover,
+      &.is-active {
+        color: var(--lmx-theme) !important;
+      }
+    }
+  }
+
+  .lmx-theme-toggle-btn {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: #cccccc !important;
+    border: 1px solid #444444 !important;
+
+    &:hover {
+      background-color: var(--lmx-theme) !important;
+      border-color: var(--lmx-theme) !important;
+      color: #ffffff !important;
+    }
+  }
+
+  /* Match Hello-Agents dark-mode fix for Docsify sidebar toggle */
+  .lmx-sidebar-toggle,
+  body.lmx-sidebar-collapsed .lmx-sidebar-toggle {
+    background-color: transparent !important;
+  }
+
+  .lmx-doc-count,
+  .lmx-doc-meta,
+  .lmx-pager__label {
+    color: #999999 !important;
+  }
+
+  .lmx-doc-header,
+  .lmx-pager,
+  .lmx-giscus-wrap,
+  .lmx-body h2,
+  .lmx-body hr {
+    border-color: var(--lmx-dark-border) !important;
+  }
+
+  .lmx-doc-header h1,
+  .lmx-body h1,
+  .lmx-body h2,
+  .lmx-body h3,
+  .lmx-body h4,
+  .lmx-body strong,
+  .lmx-body table th,
+  .lmx-part-card h2 {
+    color: #e0e0e0 !important;
+  }
+
+  .lmx-body {
+    color: var(--lmx-dark-text) !important;
+
+    blockquote {
+      color: #999999 !important;
+      background: rgba(255, 255, 255, 0.05) !important;
+      border-left-color: var(--lmx-theme) !important;
+    }
+
+    pre {
+      background-color: var(--lmx-dark-code-bg) !important;
+
+      code {
+        background-color: transparent !important;
+        color: #e0e0e0 !important;
+      }
+    }
+
+    code {
+      color: #f08d49 !important;
+      background-color: rgba(255, 255, 255, 0.1) !important;
+    }
+
+    table {
+      tr {
+        border-top-color: var(--lmx-dark-border) !important;
+
+        &:nth-child(2n) {
+          background-color: rgba(255, 255, 255, 0.03) !important;
+        }
+      }
+
+      td, th {
+        border-color: var(--lmx-dark-border) !important;
+      }
+    }
+  }
+
+  .lmx-copy-code-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #444444;
+    color: #cccccc;
+  }
+
+  .lmx-img-lightbox {
+    background: rgba(20, 20, 20, 0.94);
+  }
+
+  .lmx-meta-action {
+    border-color: #444444;
+    color: #aaaaaa;
+
+    &:hover {
+      border-color: var(--lmx-theme);
+      color: var(--lmx-theme);
+    }
   }
 
   .lmx-meta-tag,
   .lmx-ver,
   .lmx-cover-kicker,
   .lmx-part__label {
-    background: #1d2d36 !important;
-    color: #84cde0 !important;
-  }
-
-  .lmx-body blockquote {
-    background: #161d24 !important;
-    border-color: #26323d !important;
-    border-left-color: #26323d !important;
-    color: #c5cfd8 !important;
+    background: rgba(66, 185, 131, 0.16) !important;
+    color: #5cd49d !important;
   }
 
   .lmx-callout,
-  .lmx-contrib-box,
-  .lmx-pager__card,
+  .lmx-contrib-box {
+    background: rgba(66, 185, 131, 0.1) !important;
+    color: var(--lmx-dark-text) !important;
+  }
+
   .lmx-part-card {
-    background: #161d24 !important;
-    border-color: #26323d !important;
-    color: #c5cfd8 !important;
+    background: #141414 !important;
+    border-color: var(--lmx-dark-border) !important;
+    color: var(--lmx-dark-text) !important;
   }
 
   .lmx-cover-hero {
-    background: linear-gradient(135deg, #16232b 0%, #161d24 70%, #182124 100%) !important;
-    border-color: #26323d !important;
-    h1 { color: #eef2f6 !important; }
+    background: linear-gradient(135deg, #16221c 0%, #1a1a1a 70%, #161d1a 100%) !important;
+    border-color: var(--lmx-dark-border) !important;
+    h1 { color: #e0e0e0 !important; }
   }
 
   .lmx-locked-card {
-    background: #161d24 !important;
-    border-color: #26323d !important;
+    background: #141414 !important;
+    border-color: var(--lmx-dark-border) !important;
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35) !important;
   }
 
   .lmx-locked-title {
-    color: #eef2f6 !important;
+    color: #e0e0e0 !important;
   }
 
   .lmx-locked-subtitle {
@@ -850,27 +1296,27 @@ html[data-theme="dark"] {
   }
 
   .lmx-locked-badge {
-    background: #1d2d36 !important;
-    color: #84cde0 !important;
+    background: rgba(66, 185, 131, 0.16) !important;
+    color: #5cd49d !important;
   }
 
   .lmx-locked-notice {
-    background: #1b242c !important;
-    border-color: #26323d !important;
+    background: #1f1f1f !important;
+    border-color: var(--lmx-dark-border) !important;
     color: #d6e0e9 !important;
   }
 
   .lmx-locked-summary {
-    color: #c5cfd8 !important;
-    strong { color: #eef2f6 !important; }
+    color: var(--lmx-dark-text) !important;
+    strong { color: #e0e0e0 !important; }
   }
 
   .lmx-locked-btn--ghost {
-    border-color: #2b3744 !important;
-    color: #c5cfd8 !important;
+    border-color: #444444 !important;
+    color: #cccccc !important;
     &:hover {
-      background: #1e2832 !important;
-      color: #eef2f6 !important;
+      background: #242424 !important;
+      color: #ffffff !important;
     }
   }
 }
@@ -896,7 +1342,7 @@ html[data-theme="dark"] {
   padding: 40px 44px;
   background: #ffffff;
   border: 1px solid #eaecef;
-  border-radius: 16px;
+  border-radius: 12px;
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
 }
 
@@ -906,8 +1352,8 @@ html[data-theme="dark"] {
   gap: 7px;
   padding: 5px 12px;
   border-radius: 999px;
-  background: #eaf5f8;
-  color: #1f6f85;
+  background: rgba(66, 185, 131, 0.12);
+  color: #267c54;
   font-size: 0.82rem;
   font-weight: 600;
   margin-bottom: 14px;
@@ -916,9 +1362,9 @@ html[data-theme="dark"] {
 .lmx-locked-title {
   margin: 0 0 6px;
   font-size: 2rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
-  color: #1f2328;
+  color: var(--lmx-heading);
 }
 
 .lmx-locked-subtitle {
@@ -930,10 +1376,10 @@ html[data-theme="dark"] {
 .lmx-locked-notice {
   padding: 14px 18px;
   margin-bottom: 20px;
-  background: #f6f8fa;
-  border: 1px solid #eaecef;
-  border-radius: 10px;
-  color: #24292f;
+  background: #f8f8f8;
+  border-left: 4px solid var(--lmx-theme);
+  border-radius: 4px;
+  color: var(--lmx-text);
   font-size: 0.96rem;
   line-height: 1.7;
 
@@ -944,7 +1390,7 @@ html[data-theme="dark"] {
   margin: 0 0 28px;
   font-size: 0.96rem;
   line-height: 1.85;
-  color: #3b434b;
+  color: var(--lmx-text);
 }
 
 .lmx-locked-actions {
@@ -958,23 +1404,23 @@ html[data-theme="dark"] {
   align-items: center;
   gap: 8px;
   padding: 10px 18px;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 0.92rem;
   font-weight: 600;
   text-decoration: none !important;
   transition: all 0.16s ease;
 
   &--primary {
-    background: #2b7a8e;
+    background: var(--lmx-theme);
     color: #ffffff !important;
     &:hover {
-      background: #236576;
+      background: var(--lmx-theme-hover);
     }
   }
 
   &--ghost {
     border: 1px solid #d0d7de;
-    color: #24292f !important;
+    color: var(--lmx-text) !important;
     &:hover {
       background: #f6f8fa;
     }
@@ -984,7 +1430,7 @@ html[data-theme="dark"] {
 .lmx-locked-auth-hint {
   margin: 16px 0 0;
   font-size: 0.85rem;
-  color: #1f7a4c;
+  color: #267c54;
 }
 
 @media (max-width: 600px) {

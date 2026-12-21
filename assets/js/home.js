@@ -140,7 +140,13 @@
       banner.classList.remove("is-hover");
     });
 
+    var rafId = null;
+    var bannerVisible = true;
+
     function frame() {
+      rafId = null;
+      if (!bannerVisible || document.hidden) return;
+
       ctx.clearRect(0, 0, w, h);
 
       if (mouse.active) {
@@ -216,9 +222,27 @@
         ctx.fill();
       }
 
-      requestAnimationFrame(frame);
+      rafId = requestAnimationFrame(frame);
     }
 
-    requestAnimationFrame(frame);
+    function startLoop() {
+      if (!rafId && bannerVisible && !document.hidden) {
+        rafId = requestAnimationFrame(frame);
+      }
+    }
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        bannerVisible = !!(entries[0] && entries[0].isIntersecting);
+        if (bannerVisible) startLoop();
+      }, { threshold: 0 });
+      io.observe(banner);
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) startLoop();
+    });
+
+    startLoop();
   })();
 })();

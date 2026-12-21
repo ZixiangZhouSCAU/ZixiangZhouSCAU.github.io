@@ -24,11 +24,9 @@
 
 <script src="{{ "/assets/js/flat-ui.js" | relative_url }}"></script>
 <script src="{{ "/assets/js/theme-and-blog.js" | relative_url }}"></script>
-<script src="{{ "/assets/js/gh-contributions.js" | relative_url }}"></script>
-<script src="{{ "/assets/js/typewriter.js" | relative_url }}"></script>
 
 <!-- busuanzi visitor counter -->
-<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
 {% if site.umami and site.umami.website_id and site.umami.website_id != "" %}
 <!-- Umami web analytics -->
@@ -36,4 +34,3 @@
 {% endif %}
 
 {% include analytics.html %}
-{% include fetch_google_scholar_stats.html %}

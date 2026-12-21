@@ -16,10 +16,6 @@ main:
     title_zh: "《龙门下》"
     url: "/longmenxia/"
 
-  - title: "About"
-    title_zh: "关于"
-    url: "/about/"
-
   - title: "Moments"
     title_zh: "相册"
     url: "/album/"

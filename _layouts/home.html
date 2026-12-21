@@ -29,7 +29,7 @@ layout: compress
       <div class="hx-banner__inner">
         <h1 class="hx-banner__name">{{ site.hero_quote | default: site.author.name }}</h1>
       </div>
-      <a class="hx-banner__down" href="#hx-content" aria-label="{% if is_zh %}向下浏览{% else %}Scroll down{% endif %}">
+      <a class="hx-banner__down" href="#hx-content" target="_self" aria-label="{% if is_zh %}向下浏览{% else %}Scroll down{% endif %}">
         <i class="fas fa-chevron-down" aria-hidden="true"></i>
       </a>
     </section>
@@ -98,7 +98,7 @@ layout: compress
               </div>
               <a class="hx-card-more" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">↗</a>
             </div>
-            <div class="contrib-heatmap" data-github-user="{{ site.author.github }}" data-year="2026" data-start="2026-04-01" data-end="2026-09-30">
+            <div class="contrib-heatmap" data-github-user="{{ site.author.github }}" data-year="last">
               <div class="contrib-heatmap__grid-wrap">
                 <div class="contrib-heatmap__status">{% if is_zh %}正在加载贡献热力图…{% else %}Loading contributions…{% endif %}</div>
               </div>
@@ -112,10 +112,30 @@ layout: compress
 
         </aside>
 
-        <!-- ================= MIDDLE COLUMN: Papers -> Notes -> Blog ================= -->
+        <!-- ================= MIDDLE COLUMN: Intro -> Papers -> News -> Blog ================= -->
         <main class="hx-col hx-col--mid">
 
-          <!-- 1. Papers & Selected Research (First!) -->
+          <!-- 0. About / Personal Bio (Migrated from About page) -->
+          <section class="hx-bento hx-bento--pad hx-intro">
+            {% if is_zh %}
+            <h2 class="hx-intro__title">你好，我是<span class="hx-intro__accent">周子翔</span>。</h2>
+            <div class="hx-intro__body">
+              <p>我本科就读于<a href="https://www.scau.edu.cn" target="_blank" rel="noopener">华南农业大学</a><strong>地理信息科学（070504）</strong>专业，师从<a href="https://zyhjxy.scau.edu.cn/2021/1013/c18803a400637/page.htm" target="_blank" rel="noopener">陈永康副教授</a>，<strong>GPA 4.32/5.00（专业前 5%）</strong>，大学英语六级 <strong>517</strong> 分；2024 年 3 月由工程学院（农业机械化及其自动化，082302）转入资源环境学院，现已成功保研至<a href="https://www.cqu.edu.cn" target="_blank" rel="noopener">重庆大学</a><strong>自动化学院 085400 电子信息专硕</strong>。</p>
+              <p>目前，我比较感兴趣的研究方向有：<strong>三维重建</strong>、<strong>机器人</strong>与<strong>低空具身智能</strong>。以第一作者在 <em>Remote Sensing</em>（SCI Q1）发表森林三维重建相关论文，拥有实景三维建模、无人机航测外业采集、传感器数据数字化重建项目经历。学科竞赛方面，曾获数学建模竞赛、金砖国家技能大赛、易智瑞杯等多项国家级赛事奖项。</p>
+              <p>熟练使用 Python、Java、C++ 编程语言；掌握 SfM-MVS、3DGS、NeRF 等三维重建算法；熟悉 PCL、Open3D、OpenCV、NumPy、PyTorch 等计算机视觉与点云处理开源库；掌握 LiDAR 原始数据解析、点云配准、去噪、分割、特征提取；具备 SLAM 基础理论与工程实践经验，能够完成无人机航线规划、位姿解算；熟悉 ArcGIS Pro、Cesium 引擎，掌握 WebGIS 前端开发，可完成三维场景渲染、数字孪生可视化搭建；了解点云深度学习基础、目标检测、场景语义分割，能够独立完成从传感器原始数据预处理、几何重建、特征分析到三维场景可视化展示的完整工程链路开发。</p>
+              <p>业余爱好羽毛球、硬笔书法与阅读。</p>
+            </div>
+            {% else %}
+            <h2 class="hx-intro__title">Hello, I'm <span class="hx-intro__accent">Zixiang Zhou</span>.</h2>
+            <div class="hx-intro__body">
+              <p>I am an undergraduate student at <a href="https://www.scau.edu.cn" target="_blank" rel="noopener">South China Agricultural University</a>, majoring in <strong>Geographic Information Science</strong>, under the supervision of <a href="https://zyhjxy.scau.edu.cn/2021/1013/c18803a400637/page.htm" target="_blank" rel="noopener">Prof. Yongkang Chen</a>, with a <strong>GPA of 4.32/5.00 (top 5%)</strong> and a <strong>CET-6 score of 517</strong>. I transferred to the School of Resources and Environment in March 2024. Currently, I have been admitted to the M.S. program in <strong>Electronic Information (085400)</strong> at the <strong>College of Automation, Chongqing University (Jialing River Laboratory)</strong>.</p>
+              <p>My research focuses on <strong>3D reconstruction</strong>, <strong>robotics</strong>, and <strong>low-altitude embodied intelligence</strong>, dedicated to bridging remote sensing perception, geospatial modeling, and robot control. I published a first-author paper on forest 3D reconstruction in <em>Remote Sensing</em> (SCI Q1), with multiple real-scene 3D modeling project experiences. In academic competitions, I have won multiple awards including mathematical modeling contests, BRICS Skills Competition, and Esri Cup.</p>
+              <p>Proficient in Python and C++, with hands-on experience in ArcGIS Pro, Cesium, SfM-MVS, and point cloud processing. Hobbies: badminton, calligraphy, and reading.</p>
+            </div>
+            {% endif %}
+          </section>
+
+          <!-- 1. Papers & Selected Research -->
           <section class="hx-bento hx-bento--pad">
             <div class="hx-card-head">
               <div>
@@ -186,7 +206,7 @@ layout: compress
                 <span class="hx-card-sub">{% if is_zh %}近期动态{% else %}UPDATES{% endif %}</span>
                 <h3>{% if is_zh %}新闻{% else %}News{% endif %}</h3>
               </div>
-              <a class="hx-card-more" href="{% if is_zh %}{{ '/zh/about/' | relative_url }}{% else %}{{ '/en/about/' | relative_url }}{% endif %}" target="_self">→</a>
+              <a class="hx-card-more" href="{% if is_zh %}{{ '/zh/cv/' | relative_url }}{% else %}{{ '/en/cv/' | relative_url }}{% endif %}" target="_self">→</a>
             </div>
 
             <div class="hx-news-scroll">
@@ -330,6 +350,7 @@ layout: compress
     </div>
 
     {% include scripts.html %}
+    <script src="{{ '/assets/js/gh-contributions.js' | relative_url }}" defer></script>
     <script src="{{ '/assets/js/home.js' | relative_url }}" defer></script>
 
     {% include footer-site.html %}

@@ -44,6 +44,12 @@
     if (btn) {
       btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
     }
+    var lmxThemeBtn = document.getElementById("lmx-theme-toggle-btn");
+    if (lmxThemeBtn) {
+      lmxThemeBtn.textContent =
+        theme === "dark" ? "🌙 Switch to Light" : "☀️ Switch to Dark";
+      lmxThemeBtn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+    }
     syncGiscusTheme(theme);
   }
 
@@ -232,21 +238,70 @@
     } catch (e) {}
   }
 
-  /* ---------- Book Layout: Inline Left TOC + Right Dock Controls ---------- */
+  /* ---------- Book Layout: Docsify / Hello-Agents Interactions ---------- */
   function initBookLayout() {
     if (!document.body.classList.contains("lmx-book-page")) return;
 
     var body = document.querySelector(".lmx-body");
     var inlineToc = document.getElementById("lmx-inline-toc");
-    var popoverToc = document.getElementById("lmx-popover-toc");
-    var popover = document.getElementById("lmx-toc-popover");
-    var dockTocBtn = document.getElementById("lmx-dock-toc");
-    var tocCloseBtn = document.getElementById("lmx-toc-close");
-    var dockSidebarBtn = document.getElementById("lmx-dock-sidebar");
-    var dockThemeBtn = document.getElementById("lmx-dock-theme");
-    var dockPrintBtn = document.getElementById("lmx-dock-print");
+    var sidebarToggleBtn = document.getElementById("lmx-sidebar-toggle");
+    var sidebarBackdrop = document.getElementById("lmx-sidebar-backdrop");
+    var themeToggleBtn = document.getElementById("lmx-theme-toggle-btn");
+    var printBtn = document.getElementById("lmx-print-btn");
+    var giscusToggle = document.getElementById("lmx-giscus-toggle");
+    var giscusContent = document.getElementById("lmx-giscus-content");
+    var giscusIcon = document.getElementById("lmx-giscus-icon");
 
-    // Smooth collapsible toggle for level-2 chapters (showing/hiding level-3 sections)
+    // Sidebar dark/light mode switch (synced with masthead & Giscus)
+    if (themeToggleBtn) {
+      themeToggleBtn.textContent =
+        getTheme() === "dark" ? "🌙 Switch to Light" : "☀️ Switch to Dark";
+      themeToggleBtn.addEventListener("click", function () {
+        var next = getTheme() === "dark" ? "light" : "dark";
+        applyTheme(next, true);
+      });
+    }
+
+    // Docsify bottom-left hamburger toggle
+    if (sidebarToggleBtn) {
+      sidebarToggleBtn.addEventListener("click", function () {
+        if (window.innerWidth <= 768) {
+          document.body.classList.toggle("lmx-sidebar-open");
+        } else {
+          document.body.classList.toggle("lmx-sidebar-collapsed");
+        }
+      });
+    }
+
+    if (sidebarBackdrop) {
+      sidebarBackdrop.addEventListener("click", function () {
+        document.body.classList.remove("lmx-sidebar-open");
+      });
+    }
+
+    if (printBtn) {
+      printBtn.addEventListener("click", function () {
+        window.print();
+      });
+    }
+
+    // Hello-Agents collapsible Giscus discussion panel
+    if (giscusToggle && giscusContent) {
+      function toggleGiscus() {
+        var expanded = giscusContent.classList.toggle("expanded");
+        if (giscusIcon) giscusIcon.classList.toggle("expanded", expanded);
+        giscusToggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+      }
+      giscusToggle.addEventListener("click", toggleGiscus);
+      giscusToggle.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+          e.preventDefault();
+          toggleGiscus();
+        }
+      });
+    }
+
+    // Smooth collapsible toggle for chapters (showing/hiding sub-sections)
     var toggles = Array.prototype.slice.call(document.querySelectorAll(".lmx-ch-toggle"));
     toggles.forEach(function (btn) {
       btn.addEventListener("click", function (e) {
@@ -281,6 +336,9 @@
               e.preventDefault();
               var top = h.getBoundingClientRect().top + window.scrollY - 76;
               window.scrollTo({ top: top, behavior: "smooth" });
+              if (window.innerWidth <= 768) {
+                document.body.classList.remove("lmx-sidebar-open");
+              }
               if (history.replaceState) history.replaceState(null, "", "#sec-" + idx);
             });
             linkGroups.push({ heading: h, link: a });
@@ -296,35 +354,6 @@
               window.scrollTo({ top: top, behavior: "smooth" });
             }, 60);
           }
-        }
-
-        // Populate floating TOC popover
-        if (popoverToc) {
-          var ul = document.createElement("ul");
-          headings.forEach(function (h, idx) {
-            var id = h.getAttribute("id");
-            if (!id) {
-              id = "heading-" + idx;
-              h.setAttribute("id", id);
-            }
-            var li = document.createElement("li");
-            if (h.tagName.toLowerCase() === "h3") li.className = "lmx-toc-sub";
-            var a = document.createElement("a");
-            a.href = "#" + id;
-            a.textContent = h.textContent.trim();
-            a.setAttribute("target", "_self");
-            a.addEventListener("click", function (e) {
-              e.preventDefault();
-              var top = h.getBoundingClientRect().top + window.scrollY - 76;
-              window.scrollTo({ top: top, behavior: "smooth" });
-              if (popover) popover.hidden = true;
-            });
-            li.appendChild(a);
-            ul.appendChild(li);
-            linkGroups.push({ heading: h, link: a });
-          });
-          popoverToc.innerHTML = "";
-          popoverToc.appendChild(ul);
         }
 
         if ("IntersectionObserver" in window && linkGroups.length) {
@@ -343,36 +372,60 @@
           headings.forEach(function (h) { io.observe(h); });
         }
       }
-    }
 
-    if (dockTocBtn && popover) {
-      dockTocBtn.addEventListener("click", function () {
-        popover.hidden = !popover.hidden;
+      // Docsify-copy-code style copy button for code blocks
+      var preBlocks = Array.prototype.slice.call(body.querySelectorAll("pre"));
+      preBlocks.forEach(function (pre) {
+        if (pre.querySelector(".lmx-copy-code-btn")) return;
+        var copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "lmx-copy-code-btn";
+        copyBtn.textContent = "Copy";
+        copyBtn.addEventListener("click", function () {
+          var codeEl = pre.querySelector("code");
+          var text = codeEl ? codeEl.textContent : pre.textContent;
+          function markCopied() {
+            copyBtn.textContent = "Copied";
+            copyBtn.classList.add("is-copied");
+            setTimeout(function () {
+              copyBtn.textContent = "Copy";
+              copyBtn.classList.remove("is-copied");
+            }, 1500);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+              fallbackCopy(text, markCopied);
+            });
+          } else {
+            fallbackCopy(text, markCopied);
+          }
+        });
+        pre.appendChild(copyBtn);
       });
-    }
-    if (tocCloseBtn && popover) {
-      tocCloseBtn.addEventListener("click", function () {
-        popover.hidden = true;
-      });
-    }
-    if (dockSidebarBtn) {
-      dockSidebarBtn.addEventListener("click", function () {
-        if (window.innerWidth <= 960) {
-          document.body.classList.toggle("lmx-sidebar-open");
-        } else {
-          document.body.classList.toggle("lmx-sidebar-collapsed");
-        }
-      });
-    }
-    if (dockThemeBtn) {
-      dockThemeBtn.addEventListener("click", function () {
-        var next = getTheme() === "dark" ? "light" : "dark";
-        applyTheme(next, true);
-      });
-    }
-    if (dockPrintBtn) {
-      dockPrintBtn.addEventListener("click", function () {
-        window.print();
+
+      // Docsify zoom-image style click-to-zoom lightbox
+      var imgs = Array.prototype.slice.call(body.querySelectorAll("img"));
+      imgs.forEach(function (img) {
+        img.addEventListener("click", function () {
+          var overlay = document.createElement("div");
+          overlay.className = "lmx-img-lightbox";
+          overlay.setAttribute("role", "dialog");
+          overlay.setAttribute("aria-label", "放大预览图片");
+          var zoomImg = document.createElement("img");
+          zoomImg.src = img.currentSrc || img.src;
+          zoomImg.alt = img.alt || "";
+          overlay.appendChild(zoomImg);
+          function closeOverlay() {
+            if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+            document.removeEventListener("keydown", onEsc);
+          }
+          function onEsc(e) {
+            if (e.key === "Escape") closeOverlay();
+          }
+          overlay.addEventListener("click", closeOverlay);
+          document.addEventListener("keydown", onEsc);
+          document.body.appendChild(overlay);
+        });
       });
     }
   }
