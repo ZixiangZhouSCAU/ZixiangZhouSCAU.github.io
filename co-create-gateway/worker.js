@@ -236,39 +236,47 @@ async function handleGetQuestions(request, env, cfg, url) {
     `/repos/${cfg.owner}/${cfg.repo}/issues?labels=${encodeURIComponent(labels.join(","))}&state=${state}&per_page=30&sort=updated&direction=desc`
   );
 
-  const items = await Promise.all(
+  const items = (await Promise.all(
     (issues || [])
       .filter((it) => !it.pull_request)
       .map(async (it) => {
+        const labelNames = (it.labels || []).map((l) => l.name || "");
+        if (labelNames.includes("hidden")) return null;
         const kvVotes = parseInt((await env.LMX_KEYS.get(`qvotes:${it.number}`)) || "0", 10);
         const ghVotes = (it.reactions && it.reactions["+1"]) || 0;
-        const chLabel = (it.labels || []).find((l) => l.name && l.name.startsWith("ch:"));
+        const chLabel = labelNames.find((n) => n.startsWith("ch:"));
         const askerMatch = (it.body || "").match(/\*\*提问者\*\*：([^\n]+)/);
         const stageMatch = (it.body || "").match(/\*\*当前阶段\*\*：([^\n]+)/);
         const catMatch = (it.body || "").match(/\*\*问题分类\*\*：([^\n]+)/);
         const expectMatch = (it.body || "").match(/\*\*期待解答\*\*：([^\n]+)/);
         const themeMatch = (it.body || "").match(/\*\*便签纸色\*\*：([^\n]+)/);
-        const descMatch = (it.body || "").match(/### 现状与具体卡点\s*\r?\n([\s\S]*?)(?:\r?\n---|\s*$)/)
+        const replyMatch = (it.body || "").match(/### 主编回复\s*\r?\n([\s\S]*?)(?:\r?\n---|\s*$)/);
+        const descMatch = (it.body || "").match(/### 现状与具体卡点\s*\r?\n([\s\S]*?)(?:\r?\n### 主编回复|\r?\n---|\s*$)/)
           || (it.body || "").match(/### 问题描述\s*\r?\n([\s\S]*?)(?:\r?\n---|\s*$)/);
         return {
           number: it.number,
           title: it.title,
           detail: descMatch ? descMatch[1].trim() : "",
+          reply: replyMatch ? replyMatch[1].trim() : "",
           asker: askerMatch ? askerMatch[1].trim() : "匿名同学",
           stage: stageMatch ? stageMatch[1].trim() : "在校生",
           category: catMatch ? catMatch[1].trim() : "综合",
           expect: expectMatch ? expectMatch[1].trim() : "经验对比",
           theme: themeMatch && themeMatch[1].trim() === "cream" ? "cream" : "blue",
-          chapter: chLabel ? chLabel.name.slice(3) : "general",
+          pinned: labelNames.includes("pinned"),
+          chapter: chLabel ? chLabel.slice(3) : "general",
           state: it.state,
           votes: kvVotes + ghVotes,
           url: it.html_url,
           createdAt: it.created_at
         };
       })
-  );
+  )).filter(Boolean);
 
-  items.sort((a, b) => (b.votes - a.votes) || (new Date(b.createdAt) - new Date(a.createdAt)));
+  items.sort((a, b) => {
+    if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
+    return (b.votes - a.votes) || (new Date(b.createdAt) - new Date(a.createdAt));
+  });
   return jsonResponse({ ok: true, items }, 200, request, cfg);
 }
 

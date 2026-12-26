@@ -88,6 +88,7 @@
       if (tab === "keys") {
         hide(editorMain);
         hide(analyticsView);
+        hide($("notes-view"));
         show(keysView);
         var editorControls = [
           $("sidebar-toggle-btn"),

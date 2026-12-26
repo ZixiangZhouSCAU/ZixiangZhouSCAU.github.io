@@ -87,6 +87,7 @@ permalink: /admin/
         <div class="app-nav-switch" role="tablist" aria-label="后台模块">
           <button type="button" class="app-nav-btn is-active" data-app-tab="editor"><i class="fas fa-pen-nib"></i> 写作</button>
           <button type="button" class="app-nav-btn" data-app-tab="analytics"><i class="fas fa-chart-line"></i> 访客仪表盘</button>
+          <button type="button" class="app-nav-btn" data-app-tab="notes"><i class="fas fa-sticky-note"></i> 便签管理</button>
           <button type="button" class="app-nav-btn" data-app-tab="keys"><i class="fas fa-key"></i> 共创 Key</button>
         </div>
         <span class="studio-filepath" id="current-filepath">未选择文件</span>
@@ -406,6 +407,51 @@ permalink: /admin/
         </section>
       </div>
     </main>
+
+    <!-- ============ Sticky Notes Manager View ============ -->
+    <main class="analytics-view is-hidden" id="notes-view" hidden>
+      <div class="analytics-container">
+        <div class="analytics-header">
+          <div>
+            <h2>问题便签管理</h2>
+            <p id="notes-stats">正在统计全书便签...</p>
+          </div>
+          <div class="analytics-actions">
+            <span class="dash-badge" id="notes-count-badge">0 张</span>
+            <button type="button" id="notes-refresh-btn" class="btn-ghost">刷新</button>
+          </div>
+        </div>
+
+        <section class="dash-card">
+          <div class="umami-form__row" style="margin-bottom:16px;">
+            <label>
+              <span>状态筛选</span>
+              <select id="notes-filter-status">
+                <option value="active">全部公开与本机</option>
+                <option value="open">待解答</option>
+                <option value="closed">已写进正文</option>
+                <option value="local">仅本机暂存</option>
+                <option value="hidden">已隐藏</option>
+              </select>
+            </label>
+            <label>
+              <span>所属章节</span>
+              <select id="notes-filter-chapter">
+                <option value="all">全部章节</option>
+              </select>
+            </label>
+            <label>
+              <span>搜索内容</span>
+              <input type="search" id="notes-search" placeholder="搜索问题、分类或提问者">
+            </label>
+          </div>
+
+          <div id="notes-manage-list">
+            <div style="text-align:center;opacity:0.7;padding:24px;">切换到本页后自动加载全书便签</div>
+          </div>
+        </section>
+      </div>
+    </main>
   </div>
 
   <!-- New File Modal -->
@@ -451,5 +497,6 @@ permalink: /admin/
   <script src="https://cdn.jsdelivr.net/npm/vditor@3.10.7/dist/index.min.js"></script>
   <script src="{{ '/assets/js/admin-studio.js' | relative_url }}?v=8"></script>
   <script src="{{ '/assets/js/admin-keys.js' | relative_url }}?v=1"></script>
+  <script src="{{ '/assets/js/admin-notes.js' | relative_url }}?v=1"></script>
 </body>
 </html>
