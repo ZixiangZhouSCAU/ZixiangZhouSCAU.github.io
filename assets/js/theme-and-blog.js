@@ -47,7 +47,7 @@
     var lmxThemeBtn = document.getElementById("lmx-theme-toggle-btn");
     if (lmxThemeBtn) {
       lmxThemeBtn.textContent =
-        theme === "dark" ? "🌙 Switch to Light" : "☀️ Switch to Dark";
+        theme === "dark" ? "浅色模式" : "深色模式";
       lmxThemeBtn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
     }
     syncGiscusTheme(theme);
@@ -255,7 +255,7 @@
     // Sidebar dark/light mode switch (synced with masthead & Giscus)
     if (themeToggleBtn) {
       themeToggleBtn.textContent =
-        getTheme() === "dark" ? "🌙 Switch to Light" : "☀️ Switch to Dark";
+        getTheme() === "dark" ? "浅色模式" : "深色模式";
       themeToggleBtn.addEventListener("click", function () {
         var next = getTheme() === "dark" ? "light" : "dark";
         applyTheme(next, true);

@@ -12,18 +12,19 @@
     </span>
     {% if person.role and person.role != "" %}
     <span class="lmx-contrib-row__sep">·</span>
-    <span class="lmx-contrib-row__meta">{{ person.role }}</span>
+    <span>{{ person.role }}</span>
     {% endif %}
     {% if person.show_school and person.school and person.school != "" %}
     <span class="lmx-contrib-row__sep">·</span>
-    <span class="lmx-contrib-row__meta">{{ person.school }}</span>
+    <span>{{ person.school }}</span>
     {% endif %}
     {% if person.show_major and person.major and person.major != "" %}
     <span class="lmx-contrib-row__sep">·</span>
-    <span class="lmx-contrib-row__meta">{{ person.major }}</span>
+    <span>{{ person.major }}</span>
     {% endif %}
     {% if person.show_tag and person.tag and person.tag != "" %}
-    <span class="lmx-author-line__tag">{{ person.tag }}</span>
+    <span class="lmx-contrib-row__sep">·</span>
+    <span>{{ person.tag }}</span>
     {% endif %}
   </li>
   {% endfor %}

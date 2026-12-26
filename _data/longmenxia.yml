@@ -8,7 +8,7 @@ motto: "亦余心之所善兮，虽九死其犹未悔。"
 
 contributors:
   - name: "周子翔"
-    role: "发起人 · 主编（华南农业大学 2023 级 GIS → 重庆大学自动化学院）"
+    role: "发起人 · 主编"
 
 parts:
   - id: intro
@@ -20,7 +20,7 @@ parts:
         title: "前言：龙门之下的景观"
         status: "done"
         sections:
-          - { title: "本书架构（五卷全景体系）", id: "book-structure" }
+          - { title: "本书架构", id: "book-structure" }
           - { title: "致谢与共创寄语", id: "acknowledgements" }
 
   - id: part-1
@@ -72,7 +72,7 @@ parts:
 
   - id: part-3
     label: "卷三"
-    title: "推免（保研）与跨学科突围"
+    title: "推免与跨学科突围"
     desc: "从推免决策与心态调适，到规则解读、强校图谱、地信跨保新工科突围，再到选导师、套磁与复试破局。"
     chapters:
       - slug: "06-baoyan-decision-and-mindset"
@@ -103,7 +103,7 @@ parts:
         status: "wip"
         sections:
           - { title: "如何选择导师", id: "choose-advisor" }
-          - { title: "如何提前和导师 Touch（套磁）", id: "cold-email" }
+          - { title: "如何提前联系导师套磁", id: "cold-email" }
           - { title: "套磁情况汇总", id: "outreach-summary" }
           - { title: "复试与面试总结", id: "interview-prep" }
 
@@ -146,17 +146,17 @@ parts:
           - { title: "2026 届：预推免结果一览与真实面经", id: "pre-2026" }
           - { title: "2027 届及后续院校真题共创区", id: "future-years" }
       - slug: "14-alumni-destinations"
-        title: "附录 A：往届去向与校本数据档案（脱敏版）"
+        title: "附录 A：往届去向与校本数据档案"
         status: "wip"
         sections:
-          - { title: "华南农业大学 2022 级（部分推免去向）", id: "class-2022" }
+          - { title: "华南农业大学 2022 级", id: "class-2022" }
           - { title: "华南农业大学 2023 级及后续去向", id: "class-2023" }
           - { title: "跨校地信测绘去向档案", id: "other-schools" }
       - slug: "15-contributing"
         title: "附录 B：共创者名单与投稿指南"
         status: "done"
         sections:
-          - { title: "共创者名单（Contributors）", id: "contributors" }
+          - { title: "共创者名单", id: "contributors" }
           - { title: "投稿方式", id: "how-to-contribute" }
       - slug: "16-afterword"
         title: "后记：亦余心之所善兮"
