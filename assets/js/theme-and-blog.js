@@ -279,6 +279,49 @@
       });
     }
 
+    // Resizable sidebar drag handle (220px - 480px, persisted in localStorage)
+    var resizer = document.getElementById("lmx-sidebar-resizer");
+    var SIDEBAR_W_KEY = "lmx-sidebar-width";
+    function applySidebarWidth(px) {
+      var clamped = Math.max(220, Math.min(480, Math.round(px)));
+      document.documentElement.style.setProperty("--lmx-sidebar-width", clamped + "px");
+      return clamped;
+    }
+    try {
+      var savedW = parseInt(localStorage.getItem(SIDEBAR_W_KEY), 10);
+      if (savedW >= 220 && savedW <= 480) applySidebarWidth(savedW);
+    } catch (e) {}
+
+    if (resizer) {
+      var dragging = false;
+      resizer.addEventListener("mousedown", function (e) {
+        if (window.innerWidth <= 768) return;
+        dragging = true;
+        document.body.classList.add("lmx-sidebar-resizing");
+        e.preventDefault();
+      });
+      window.addEventListener("mousemove", function (e) {
+        if (!dragging) return;
+        applySidebarWidth(e.clientX);
+      });
+      window.addEventListener("mouseup", function () {
+        if (!dragging) return;
+        dragging = false;
+        document.body.classList.remove("lmx-sidebar-resizing");
+        var current = parseInt(
+          getComputedStyle(document.documentElement).getPropertyValue("--lmx-sidebar-width"),
+          10
+        );
+        if (current >= 220 && current <= 480) {
+          try { localStorage.setItem(SIDEBAR_W_KEY, String(current)); } catch (err) {}
+        }
+      });
+      resizer.addEventListener("dblclick", function () {
+        applySidebarWidth(280);
+        try { localStorage.removeItem(SIDEBAR_W_KEY); } catch (err) {}
+      });
+    }
+
     if (printBtn) {
       printBtn.addEventListener("click", function () {
         window.print();

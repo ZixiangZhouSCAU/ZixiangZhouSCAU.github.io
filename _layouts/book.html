@@ -177,6 +177,7 @@ layout: compress
             </nav>
           </div>
         </div>
+        <div class="lmx-sidebar-resizer" id="lmx-sidebar-resizer" title="拖拽调整目录宽度，双击恢复默认" aria-hidden="true"></div>
       </aside>
 
       <!-- Bottom-Left Sidebar Toggle Button -->
@@ -245,18 +246,6 @@ layout: compress
                   {{ person.name }}
                   {% endif %}
                 </span>
-                {% if person.show_school and person.school and person.school != "" %}
-                <span class="lmx-author-line__sep">·</span>
-                <span>{{ person.school }}</span>
-                {% endif %}
-                {% if person.show_major and person.major and person.major != "" %}
-                <span class="lmx-author-line__sep">·</span>
-                <span>{{ person.major }}</span>
-                {% endif %}
-                {% if person.show_tag and person.tag and person.tag != "" %}
-                <span class="lmx-author-line__sep">·</span>
-                <span>{{ person.tag }}</span>
-                {% endif %}
               </div>
               {% endfor %}
             </div>
@@ -267,33 +256,97 @@ layout: compress
             {{ rendered_content }}
           </section>
 
-          <!-- Reader Q&A -->
-          <section class="lmx-qa-box" id="lmx-qa-box" data-api-base="{{ site.longmenxia_api_base | default: '' }}" data-chapter="{{ active_chapter.slug | default: '00-preface' }}" data-repo="{{ site.repository }}" aria-label="本章提问">
-            <div class="lmx-qa-head">
-              <div class="lmx-qa-title">提问</div>
-              <div class="lmx-qa-head-right">
-                <span class="lmx-qa-count" id="lmx-qa-count"></span>
-                <button type="button" class="lmx-qa-ask-btn" id="lmx-qa-toggle-form" aria-expanded="false">+ 提一个问题</button>
+          <!-- Sticky-Note Reader Q&A Wall -->
+          <section class="lmx-note-section" id="lmx-qa-box" data-api-base="{{ site.longmenxia_api_base | default: '' }}" data-chapter="{{ active_chapter.slug | default: '00-preface' }}" data-chapter-title="{{ active_chapter.title | escape }}" data-repo="{{ site.repository }}" data-blue-img="{{ '/images/longmenxia/note-paper-blue.webp' | relative_url }}" data-cream-img="{{ '/images/longmenxia/note-paper-cream.webp' | relative_url }}" aria-label="读者便签提问墙">
+            <div class="lmx-note-header">
+              <div class="lmx-note-header__left">
+                <h2 class="lmx-note-heading">问题便签墙</h2>
+                <span class="lmx-note-count" id="lmx-qa-count"></span>
+              </div>
+              <button type="button" class="lmx-note-new-btn" id="lmx-qa-toggle-form" aria-expanded="false">
+                <span class="lmx-note-new-btn__plus">+</span>
+                <span>贴一张问题便签</span>
+              </button>
+            </div>
+
+            <!-- Collapsible Sticky-Note Composer -->
+            <div class="lmx-composer-drawer" id="lmx-composer-drawer" data-open="false">
+              <div class="lmx-composer-drawer__inner">
+                <form class="lmx-note-composer" id="lmx-qa-form" data-theme-paper="blue">
+                  <div class="lmx-composer-grid">
+                    <div class="lmx-field">
+                      <span class="lmx-field__label">当前阶段</span>
+                      <div class="lmx-pill-group" data-field="stage">
+                        <button type="button" class="lmx-pill" data-value="大一">大一</button>
+                        <button type="button" class="lmx-pill is-selected" data-value="大二">大二</button>
+                        <button type="button" class="lmx-pill" data-value="大三">大三</button>
+                        <button type="button" class="lmx-pill" data-value="大四">大四</button>
+                        <button type="button" class="lmx-pill" data-value="在读研究生">在读研究生</button>
+                        <button type="button" class="lmx-pill" data-value="已工作">已工作</button>
+                      </div>
+                    </div>
+
+                    <div class="lmx-field">
+                      <span class="lmx-field__label">问题分类</span>
+                      <div class="lmx-pill-group" data-field="category">
+                        <button type="button" class="lmx-pill is-selected" data-value="专业学习">专业学习</button>
+                        <button type="button" class="lmx-pill" data-value="技能路线">技能路线</button>
+                        <button type="button" class="lmx-pill" data-value="推免保研">推免保研</button>
+                        <button type="button" class="lmx-pill" data-value="考研留学">考研留学</button>
+                        <button type="button" class="lmx-pill" data-value="实习求职">实习求职</button>
+                        <button type="button" class="lmx-pill" data-value="考公体制">考公体制</button>
+                        <button type="button" class="lmx-pill" data-value="跨专业">跨专业</button>
+                      </div>
+                    </div>
+
+                    <div class="lmx-field">
+                      <label class="lmx-field__label" for="lmx-qa-title">核心问题</label>
+                      <input type="text" id="lmx-qa-title" class="lmx-field__input" maxlength="100" placeholder="用一句话写清楚你最想知道的问题" required>
+                    </div>
+
+                    <div class="lmx-field">
+                      <label class="lmx-field__label" for="lmx-qa-detail">现状与具体卡点</label>
+                      <textarea id="lmx-qa-detail" class="lmx-field__textarea" rows="3" maxlength="1200" placeholder="简述你的现有基础、目标方向或正在纠结的地方"></textarea>
+                    </div>
+
+                    <div class="lmx-field">
+                      <span class="lmx-field__label">希望得到的帮助</span>
+                      <div class="lmx-pill-group" data-field="expect">
+                        <button type="button" class="lmx-pill is-selected" data-value="经验对比">经验对比</button>
+                        <button type="button" class="lmx-pill" data-value="实操步骤">实操步骤</button>
+                        <button type="button" class="lmx-pill" data-value="避坑提醒">避坑提醒</button>
+                        <button type="button" class="lmx-pill" data-value="院校与岗位信息">院校与岗位信息</button>
+                      </div>
+                    </div>
+
+                    <div class="lmx-composer-foot">
+                      <input type="text" id="lmx-qa-asker" class="lmx-field__input lmx-field__input--asker" maxlength="24" placeholder="怎么称呼你，留空则匿名">
+                      <div class="lmx-paper-picker" role="group" aria-label="选择便签纸色">
+                        <button type="button" class="lmx-paper-swatch lmx-paper-swatch--blue is-selected" data-paper="blue" title="雾蓝便签"></button>
+                        <button type="button" class="lmx-paper-swatch lmx-paper-swatch--cream" data-paper="cream" title="暖米便签"></button>
+                      </div>
+                      <button type="submit" class="lmx-note-submit-btn" id="lmx-qa-submit">贴到墙上</button>
+                    </div>
+                  </div>
+                  <div class="lmx-qa-feedback" id="lmx-qa-feedback" hidden></div>
+                </form>
               </div>
             </div>
 
-            <form class="lmx-qa-form" id="lmx-qa-form" hidden>
-              <input type="text" id="lmx-qa-title" maxlength="120" placeholder="写下你想了解的问题" required>
-              <textarea id="lmx-qa-detail" rows="2" maxlength="1500" placeholder="补充背景"></textarea>
-              <div class="lmx-qa-form-row">
-                <input type="text" id="lmx-qa-asker" maxlength="32" placeholder="署名，留空匿名">
-                <button type="submit" class="lmx-qa-submit-btn" id="lmx-qa-submit">提交</button>
-              </div>
-              <div class="lmx-qa-feedback" id="lmx-qa-feedback" hidden></div>
-            </form>
-
-            <ul class="lmx-qa-list" id="lmx-qa-list">
-              <li class="lmx-qa-empty">加载中...</li>
-            </ul>
-
-            <div class="lmx-qa-fallback" id="lmx-qa-fallback" hidden>
-              <span>有想了解的问题可在下方讨论区留言{% if site.repository %}，或前往 <a href="https://github.com/{{ site.repository }}/issues/new?template=reader-question.yml" target="_blank" rel="noopener">GitHub 提问</a>{% endif %}；想补充内容请前往 <a href="{{ '/co-create/' | relative_url }}" target="_self">共创工作台</a>。</span>
+            <!-- Category Filter Bar -->
+            <div class="lmx-note-filters" id="lmx-note-filters" aria-label="按分类筛选便签">
+              <button type="button" class="lmx-filter-chip is-active" data-filter="all">全部</button>
+              <button type="button" class="lmx-filter-chip" data-filter="专业学习">专业学习</button>
+              <button type="button" class="lmx-filter-chip" data-filter="技能路线">技能路线</button>
+              <button type="button" class="lmx-filter-chip" data-filter="推免保研">推免保研</button>
+              <button type="button" class="lmx-filter-chip" data-filter="考研留学">考研留学</button>
+              <button type="button" class="lmx-filter-chip" data-filter="实习求职">实习求职</button>
+              <button type="button" class="lmx-filter-chip" data-filter="考公体制">考公体制</button>
+              <button type="button" class="lmx-filter-chip" data-filter="跨专业">跨专业</button>
             </div>
+
+            <!-- Sticky Notes Wall Grid -->
+            <div class="lmx-note-wall" id="lmx-qa-list"></div>
           </section>
 
           <!-- Prev / Next Bar -->
@@ -336,6 +389,6 @@ layout: compress
     {% endif %}
 
     {% include scripts.html %}
-    <script src="{{ '/assets/js/longmenxia-cocreate.js' | relative_url }}?v=1" defer></script>
+    <script src="{{ '/assets/js/longmenxia-cocreate.js' | relative_url }}?v=2" defer></script>
   </body>
 </html>

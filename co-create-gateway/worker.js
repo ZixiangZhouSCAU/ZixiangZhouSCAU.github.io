@@ -244,12 +244,21 @@ async function handleGetQuestions(request, env, cfg, url) {
         const ghVotes = (it.reactions && it.reactions["+1"]) || 0;
         const chLabel = (it.labels || []).find((l) => l.name && l.name.startsWith("ch:"));
         const askerMatch = (it.body || "").match(/\*\*提问者\*\*：([^\n]+)/);
-        const descMatch = (it.body || "").match(/### 问题描述\s*\r?\n([\s\S]*?)(?:\r?\n---|\s*$)/);
+        const stageMatch = (it.body || "").match(/\*\*当前阶段\*\*：([^\n]+)/);
+        const catMatch = (it.body || "").match(/\*\*问题分类\*\*：([^\n]+)/);
+        const expectMatch = (it.body || "").match(/\*\*期待解答\*\*：([^\n]+)/);
+        const themeMatch = (it.body || "").match(/\*\*便签纸色\*\*：([^\n]+)/);
+        const descMatch = (it.body || "").match(/### 现状与具体卡点\s*\r?\n([\s\S]*?)(?:\r?\n---|\s*$)/)
+          || (it.body || "").match(/### 问题描述\s*\r?\n([\s\S]*?)(?:\r?\n---|\s*$)/);
         return {
           number: it.number,
           title: it.title,
           detail: descMatch ? descMatch[1].trim() : "",
           asker: askerMatch ? askerMatch[1].trim() : "匿名同学",
+          stage: stageMatch ? stageMatch[1].trim() : "在校生",
+          category: catMatch ? catMatch[1].trim() : "综合",
+          expect: expectMatch ? expectMatch[1].trim() : "经验对比",
+          theme: themeMatch && themeMatch[1].trim() === "cream" ? "cream" : "blue",
           chapter: chLabel ? chLabel.name.slice(3) : "general",
           state: it.state,
           votes: kvVotes + ghVotes,
@@ -279,11 +288,15 @@ async function handlePostQuestion(request, env, cfg) {
 
   const title = sanitizeText(body.title, 120);
   const detail = sanitizeText(body.detail, 1500);
-  const asker = sanitizeText(body.asker, 32) || "匿名地信同学";
+  const asker = sanitizeText(body.asker, 32) || "匿名同学";
+  const stage = sanitizeText(body.stage, 24) || "在校生";
+  const category = sanitizeText(body.category, 24) || "综合";
+  const expect = sanitizeText(body.expect, 24) || "经验对比";
+  const theme = body.theme === "cream" ? "cream" : "blue";
   const chapter = sanitizeText(body.chapter, 64);
 
   if (title.length < 4) {
-    return jsonResponse({ ok: false, error: "请用一句话写清楚你的问题（至少 4 个字）" }, 400, request, cfg);
+    return jsonResponse({ ok: false, error: "请至少输入 4 个字的核心问题" }, 400, request, cfg);
   }
 
   const labels = ["reader-question"];
@@ -292,14 +305,18 @@ async function handlePostQuestion(request, env, cfg) {
   }
 
   const issueBody = [
+    `- **当前阶段**：${stage}`,
+    `- **问题分类**：${category}`,
+    `- **期待解答**：${expect}`,
     `- **提问者**：${asker}`,
+    `- **便签纸色**：${theme}`,
     `- **关联章节**：\`${chapter && SLUG_RE.test(chapter) ? chapter : "general"}\``,
     "",
-    "### 问题描述",
+    "### 现状与具体卡点",
     detail || title,
     "",
     "---",
-    "_来自《龙门下》读者提问入口 · 解答后可关闭此 Issue 并在对应章节致谢提问者_"
+    "_来自《龙门下》便签提问墙_"
   ].join("\n");
 
   const created = await ghFetch(env, cfg, `/repos/${cfg.owner}/${cfg.repo}/issues`, {
@@ -315,6 +332,10 @@ async function handlePostQuestion(request, env, cfg) {
         title: created.title,
         detail: detail || title,
         asker,
+        stage,
+        category,
+        expect,
+        theme,
         chapter: chapter && SLUG_RE.test(chapter) ? chapter : "general",
         state: "open",
         votes: 1,

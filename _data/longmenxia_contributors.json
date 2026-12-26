@@ -4,11 +4,11 @@
     "name": "周子翔",
     "role": "发起人 · 主编",
     "school": "华南农业大学 → 重庆大学",
-    "show_school": true,
+    "show_school": false,
     "major": "地理信息科学 → 电子信息",
-    "show_major": true,
+    "show_major": false,
     "tag": "2023 级 GIS · 三维重建",
-    "show_tag": true,
+    "show_tag": false,
     "link": "https://github.com/ZixiangZhouSCAU",
     "chapters": ["all"]
   }
