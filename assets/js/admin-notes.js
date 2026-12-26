@@ -435,47 +435,13 @@
       });
   }
 
-  function activateNotesTab() {
-    document.querySelectorAll(".app-nav-btn").forEach(function (b) {
-      b.classList.toggle("is-active", b.getAttribute("data-app-tab") === "notes");
-    });
-    hide(editorMain);
-    hide(analyticsView);
-    hide(keysView);
-    show(notesView);
-    [
-      $("sidebar-toggle-btn"),
-      $("current-filepath"),
-      $("commit-msg"),
-      $("save-btn"),
-      $("dirty-badge"),
-      document.querySelector(".view-switch")
-    ].forEach(function (el) { if (el) hide(el); });
-    loadNotes();
-  }
-
-  document.querySelectorAll(".app-nav-btn").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var tab = btn.getAttribute("data-app-tab");
-      if (tab === "notes") {
-        activateNotesTab();
-      } else {
-        hide(notesView);
-      }
-    });
-  });
-
   if (refreshBtn) refreshBtn.addEventListener("click", loadNotes);
   if (statusFilter) statusFilter.addEventListener("change", render);
   if (chapterFilter) chapterFilter.addEventListener("change", render);
   if (searchInput) searchInput.addEventListener("input", render);
 
   renderChapterOptions();
-
-  // 支持从文章页直接点击 /admin/#notes 跳转进入便签管理
-  if (window.location.hash === "#notes") {
-    setTimeout(function () {
-      if (getToken()) activateNotesTab();
-    }, 350);
-  }
+  document.addEventListener("DOMContentLoaded", function () {
+    window.ADMIN_CONSOLE.onTab("notes", loadNotes);
+  });
 })();

@@ -301,6 +301,7 @@
       .then(function (results) {
         var user = results[0];
         var repo = results[1];
+        if (!user.login || user.login.toLowerCase() !== OWNER.toLowerCase() || !user.id || !repo.owner || repo.owner.id !== user.id) throw new Error("仅限站主本人登录");
         if (!repo.permissions || !repo.permissions.push) {
           throw new Error("该令牌没有 " + OWNER + "/" + REPO + " 的写入权限（Contents: Read and write）。");
         }
@@ -308,7 +309,9 @@
         storeToken(state.token, remember);
         els.userBadge.innerHTML = '<i class="fab fa-github"></i> ' + user.login;
         hideEl(els.loginView);
+        els.tokenInput.value = "";
         showEl(els.studioView);
+        document.dispatchEvent(new Event("studio-ready"));
         loadFolder(state.folder);
       })
       .catch(function (err) {
@@ -1369,6 +1372,8 @@
     clearStoredToken();
     state.token = "";
     state.user = null;
+    localStorage.removeItem("lmx_admin_secret");
+    location.reload();
     els.tokenInput.value = "";
     hideEl(els.studioView);
     showEl(els.loginView);

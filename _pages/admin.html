@@ -8,7 +8,7 @@ permalink: /admin/
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>写作后台 · Zixiang Zhou Studio</title>
+  <title>写作后台 · </title>
   <link rel="icon" type="image/svg+xml" href="{{ '/images/favicon.svg' | relative_url }}?v=2">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/favicon-32x32.png' | relative_url }}?v=2">
   <script>
@@ -23,6 +23,7 @@ permalink: /admin/
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vditor@3.10.7/dist/index.css">
   <link rel="stylesheet" href="{{ '/assets/css/admin-studio.css' | relative_url }}?v=6">
+  <link rel="stylesheet" href="{{ '/assets/css/admin-console.css' | relative_url }}">
 </head>
 <body class="studio-body">
 
@@ -32,8 +33,8 @@ permalink: /admin/
       <div class="login-brand">
         <i class="fas fa-feather-alt" aria-hidden="true"></i>
         <div>
-          <h1>Zixiang Zhou Studio</h1>
-          <p>个人博客 &amp; 《龙门下》在线写作后台</p>
+          <h1></h1>
+          <p>个人博客 &amp; 《龙门下》</p>
         </div>
       </div>
 
@@ -47,7 +48,7 @@ permalink: /admin/
         </div>
 
         <label class="checkbox-row">
-          <input type="checkbox" id="remember-token" checked>
+          <input type="checkbox" id="remember-token">
           <span>在此浏览器记住登录（仅存本机 <code>localStorage</code>，不上传任何服务器）</span>
         </label>
 
@@ -84,12 +85,16 @@ permalink: /admin/
           <i class="fas fa-bars"></i>
         </button>
         <span class="studio-logo"><i class="fas fa-feather-alt"></i> Studio</span>
-        <div class="app-nav-switch" role="tablist" aria-label="后台模块">
-          <button type="button" class="app-nav-btn is-active" data-app-tab="editor"><i class="fas fa-pen-nib"></i> 写作</button>
-          <button type="button" class="app-nav-btn" data-app-tab="analytics"><i class="fas fa-chart-line"></i> 访客仪表盘</button>
-          <button type="button" class="app-nav-btn" data-app-tab="notes"><i class="fas fa-sticky-note"></i> 便签管理</button>
-          <button type="button" class="app-nav-btn" data-app-tab="keys"><i class="fas fa-key"></i> 共创 Key</button>
-        </div>
+        <nav class="app-nav-switch" aria-label="后台模块">
+          <button type="button" class="app-nav-btn" data-app-tab="overview">总览</button>
+          <button type="button" class="app-nav-btn" data-app-tab="editor">写作</button>
+          <button type="button" class="app-nav-btn" data-app-tab="site">站点</button>
+          <button type="button" class="app-nav-btn" data-app-tab="notes">便签</button>
+          <button type="button" class="app-nav-btn" data-app-tab="cocreate">审稿与作者</button>
+          <button type="button" class="app-nav-btn" data-app-tab="data">资料</button>
+          <button type="button" class="app-nav-btn" data-app-tab="media">图库与部署</button>
+          <button type="button" class="app-nav-btn" data-app-tab="keys">共创密钥</button>
+        </nav>
         <span class="studio-filepath" id="current-filepath">未选择文件</span>
         <span class="dirty-badge is-hidden" id="dirty-badge" hidden>未保存</span>
       </div>
@@ -119,6 +124,12 @@ permalink: /admin/
         </button>
       </div>
     </header>
+    <main class="con-panel is-hidden" id="panel-overview" hidden></main>
+    <main class="con-panel is-hidden" id="panel-site" hidden></main>
+    <main class="con-panel is-hidden" id="panel-cocreate" hidden></main>
+    <main class="con-panel is-hidden" id="panel-data" hidden></main>
+    <main class="con-panel is-hidden" id="panel-media" hidden></main>
+
 
     <div class="studio-main" id="editor-main">
       <aside class="studio-sidebar" id="studio-sidebar">
@@ -495,8 +506,13 @@ permalink: /admin/
   </script>
   <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/vditor@3.10.7/dist/index.min.js"></script>
-  <script src="{{ '/assets/js/admin-studio.js' | relative_url }}?v=8"></script>
-  <script src="{{ '/assets/js/admin-keys.js' | relative_url }}?v=1"></script>
-  <script src="{{ '/assets/js/admin-notes.js' | relative_url }}?v=1"></script>
-</body>
+  <script src="{{ '/assets/js/admin-studio.js' | relative_url }}?v=9"></script>
+  <script src="{{ '/assets/js/admin-keys.js' | relative_url }}?v=2"></script>
+  <script src="{{ '/assets/js/admin-notes.js' | relative_url }}?v=2"></script>
+  <script src="{{ '/assets/js/admin-console-core.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/admin-site-control.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/admin-cocreate-hub.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/admin-data-manager.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/admin-media-ops.js' | relative_url }}"></script>
+<script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.1/dist/js-yaml.min.js"></script></body>
 </html>
