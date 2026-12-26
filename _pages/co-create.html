@@ -8,7 +8,7 @@ permalink: /co-create/
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>《龙门下》共创工作台 · Co-Create Studio</title>
+  <title>《龙门下》共创工作台</title>
   <link rel="icon" type="image/svg+xml" href="{{ '/images/favicon.svg' | relative_url }}?v=2">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/favicon-32x32.png' | relative_url }}?v=2">
   <script>
@@ -23,7 +23,7 @@ permalink: /co-create/
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vditor@3.10.7/dist/index.css">
   <link rel="stylesheet" href="{{ '/assets/css/admin-studio.css' | relative_url }}?v=6">
-  <link rel="stylesheet" href="{{ '/assets/css/co-create-studio.css' | relative_url }}?v=1">
+  <link rel="stylesheet" href="{{ '/assets/css/co-create-studio.css' | relative_url }}?v=2">
 </head>
 <body class="studio-body cc-body">
 
@@ -31,61 +31,47 @@ permalink: /co-create/
   <main id="cc-login-view" class="login-view">
     <div class="login-card cc-login-card">
       <div class="login-brand">
-        <i class="fas fa-seedling" aria-hidden="true"></i>
         <div>
-          <h1>《龙门下》共创工作台</h1>
-          <p>免 GitHub · 所见即所得写作 · 提交后由主编审稿合入</p>
+          <h1>《龙门下》共创</h1>
+          <p>输入主编发放的共创 Key 进入编辑</p>
         </div>
       </div>
 
       <form id="cc-login-form" class="login-form" autocomplete="off">
-        <label for="cc-key-input">请输入主编发放的共创 Key</label>
+        <label for="cc-key-input">共创 Key</label>
         <div class="token-input-wrap">
-          <input type="text" id="cc-key-input" placeholder="例如：LMX-ABCD-2345" required spellcheck="false" autocomplete="off">
+          <input type="text" id="cc-key-input" placeholder="LMX-XXXX-XXXX" required spellcheck="false" autocomplete="off">
         </div>
 
         <label class="checkbox-row">
           <input type="checkbox" id="cc-remember-key" checked>
-          <span>在此浏览器记住当前共创 Key（仅存本机）</span>
+          <span>在此浏览器记住 Key</span>
         </label>
 
         <div id="cc-login-error" class="login-error is-hidden" hidden></div>
 
-        <button type="submit" id="cc-login-btn" class="btn-primary btn-full">
-          <i class="fas fa-key"></i> 验证共创 Key 并进入工作台
-        </button>
+        <button type="submit" id="cc-login-btn" class="btn-primary btn-full">进入工作台</button>
       </form>
 
-      <div class="cc-apply-box">
-        <div class="cc-apply-box__head">
-          <strong><i class="fas fa-paper-plane" aria-hidden="true"></i> 还没有共创 Key？1 分钟向主编申请</strong>
-        </div>
-        <p>无论你走的是保研、跨保、考研、留学、企业求职还是考公，只要愿意分享真实的一手经历或解答学弟学妹的提问，都可以向主编申领专属共创 Key。</p>
-        <div class="cc-apply-actions">
-          <button type="button" id="cc-copy-apply-btn" class="btn-ghost btn-sm">
-            <i class="fas fa-copy"></i> 复制申请模板
-          </button>
-          <a class="btn-ghost btn-sm" href="mailto:{{ site.author.email }}?subject=%E7%94%B3%E8%AF%B7%E3%80%8A%E9%BE%99%E9%97%A8%E4%B8%8B%E3%80%8B%E5%85%B1%E5%88%9BKey&body=%E4%BD%A0%E5%A5%BD%EF%BC%81%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%E3%80%8A%E9%BE%99%E9%97%A8%E4%B8%8B%E3%80%8B%E5%85%B1%E5%88%9BKey%EF%BC%9A%0A-%20%E7%BD%B2%E5%90%8D%2F%E6%98%B5%E7%A7%B0%EF%BC%9A%0A-%20%E6%83%B3%E5%8F%82%E4%B8%8E%E7%9A%84%E7%AB%A0%E8%8A%82%E6%88%96%E4%B8%BB%E9%A2%98%EF%BC%9A%0A-%20%E4%B8%AA%E4%BA%BA%E7%BB%8F%E5%8E%86%E7%AE%80%E4%BB%8B%EF%BC%9A">
-            <i class="fas fa-envelope"></i> 邮件申请
-          </a>
-          <a class="btn-ghost btn-sm" href="https://github.com/{{ site.repository }}/issues/new?template=co-create-apply.yml" target="_blank" rel="noopener">
-            <i class="fab fa-github"></i> Issue 申请
-          </a>
-        </div>
+      <div class="cc-apply-line">
+        <span>还没有 Key？</span>
+        <button type="button" id="cc-copy-apply-btn" class="link-btn">复制申请模板</button>
+        <span>·</span>
+        <a href="mailto:{{ site.author.email }}?subject=%E7%94%B3%E8%AF%B7%E3%80%8A%E9%BE%99%E9%97%A8%E4%B8%8B%E3%80%8B%E5%85%B1%E5%88%9BKey">邮件申请</a>
+        <span>·</span>
+        <a href="https://github.com/{{ site.repository }}/issues/new?template=co-create-apply.yml" target="_blank" rel="noopener">GitHub 申请</a>
       </div>
 
-      <details class="token-guide" id="cc-api-details">
-        <summary><i class="fas fa-server"></i> 网关配置说明（仅调试或自定义网关时需要）</summary>
+      <details class="cc-api-details" id="cc-api-details">
+        <summary>自定义网关地址</summary>
         <div class="cc-api-config">
-          <label for="cc-api-base-input">共创网关 API 地址</label>
           <input type="url" id="cc-api-base-input" placeholder="https://api.yourdomain.com">
-          <p class="cc-api-hint">默认读取全站 <code>_config.yml</code> 的 <code>longmenxia_api_base</code>；未部署网关时无法验证 Key，请参考仓库 <code>co-create-gateway/README.md</code> 3 分钟免费部署。</p>
         </div>
       </details>
 
       <div class="login-footer">
-        <a href="{{ '/zh/longmenxia/' | relative_url }}"><i class="fas fa-arrow-left"></i> 返回《龙门下》</a>
-        <button type="button" class="link-btn" id="cc-login-theme-btn"><i class="fas fa-adjust"></i> 切换深浅色</button>
+        <a href="{{ '/zh/longmenxia/' | relative_url }}">返回《龙门下》</a>
+        <button type="button" class="link-btn" id="cc-login-theme-btn">切换深浅色</button>
       </div>
     </div>
   </main>
@@ -97,30 +83,26 @@ permalink: /co-create/
         <button type="button" id="cc-sidebar-toggle" class="icon-btn" title="展开/收起侧边栏">
           <i class="fas fa-bars"></i>
         </button>
-        <span class="studio-logo"><i class="fas fa-seedling"></i> 《龙门下》共创</span>
-        <span class="studio-filepath" id="cc-current-chapter">请选择左侧已授权章节</span>
-        <span class="dirty-badge is-hidden" id="cc-dirty-badge" hidden>有未提交修改</span>
+        <span class="studio-logo">《龙门下》共创</span>
+        <span class="studio-filepath" id="cc-current-chapter">选择章节</span>
+        <span class="dirty-badge is-hidden" id="cc-dirty-badge" hidden>未提交</span>
       </div>
 
       <div class="studio-topbar__right">
         <div class="view-switch" role="group" aria-label="编辑模式">
-          <button type="button" class="view-btn is-active" data-view="wysiwyg">所见即所得</button>
+          <button type="button" class="view-btn is-active" data-view="wysiwyg">预览编辑</button>
           <button type="button" class="view-btn" data-view="source">源码</button>
         </div>
 
-        <button type="button" id="cc-profile-btn" class="btn-ghost btn-sm" title="设置公开展示的学校、专业与自定义标签">
-          <i class="fas fa-id-card"></i> <span>我的名片</span>
-        </button>
+        <button type="button" id="cc-profile-btn" class="btn-ghost btn-sm">名片设置</button>
 
-        <button type="button" id="cc-submit-open-btn" class="btn-primary" disabled>
-          <i class="fas fa-paper-plane"></i> <span>提交主编审核</span>
-        </button>
+        <button type="button" id="cc-submit-open-btn" class="btn-primary" disabled>提交审核</button>
 
         <button type="button" id="cc-theme-btn" class="icon-btn" title="切换深浅色">
           <i class="fas fa-moon"></i>
         </button>
 
-        <button type="button" id="cc-logout-btn" class="icon-btn icon-btn--danger" title="退出共创工作台">
+        <button type="button" id="cc-logout-btn" class="icon-btn icon-btn--danger" title="退出">
           <i class="fas fa-sign-out-alt"></i>
         </button>
       </div>
@@ -130,32 +112,30 @@ permalink: /co-create/
       <aside class="studio-sidebar" id="cc-sidebar">
         <div class="sidebar-controls">
           <div class="cc-identity-pill" id="cc-identity-pill">
-            <div class="cc-identity-pill__name" id="cc-pill-name">共创者</div>
-            <div class="cc-identity-pill__badges" id="cc-pill-badges"></div>
-            <button type="button" class="cc-identity-pill__edit" id="cc-pill-edit-btn">编辑名片与隐私开关</button>
+            <div class="cc-identity-pill__row">
+              <span class="cc-identity-pill__name" id="cc-pill-name">共创者</span>
+              <button type="button" class="cc-identity-pill__edit" id="cc-pill-edit-btn">名片</button>
+            </div>
+            <div class="cc-identity-pill__meta" id="cc-pill-badges"></div>
           </div>
 
           <div class="sidebar-mode-tabs" role="tablist">
-            <button type="button" class="sidebar-mode-btn is-active" data-side-tab="chapters">
-              <i class="fas fa-book"></i> 授权章节
-            </button>
-            <button type="button" class="sidebar-mode-btn" data-side-tab="questions">
-              <i class="fas fa-question-circle"></i> 读者提问
-            </button>
+            <button type="button" class="sidebar-mode-btn is-active" data-side-tab="chapters">章节</button>
+            <button type="button" class="sidebar-mode-btn" data-side-tab="questions">提问</button>
           </div>
         </div>
 
         <ul id="cc-chapter-list" class="file-list">
-          <li class="file-list__empty">正在加载已授权章节...</li>
+          <li class="file-list__empty">加载中...</li>
         </ul>
 
         <div id="cc-question-panel" class="cc-question-panel is-hidden" hidden>
           <div class="cc-question-panel__bar">
-            <span>点「引用」可将读者问题插入正文</span>
-            <button type="button" id="cc-refresh-q-btn" class="icon-btn" title="刷新问题列表"><i class="fas fa-sync-alt"></i></button>
+            <span>读者提问</span>
+            <button type="button" id="cc-refresh-q-btn" class="icon-btn" title="刷新"><i class="fas fa-sync-alt"></i></button>
           </div>
           <ul id="cc-question-list" class="cc-question-list">
-            <li class="file-list__empty">加载读者提问中...</li>
+            <li class="file-list__empty">加载中...</li>
           </ul>
         </div>
 
@@ -165,93 +145,73 @@ permalink: /co-create/
       </aside>
 
       <section class="studio-workspace" id="cc-editor-workspace" data-mode="wysiwyg">
-        <div class="cc-notice-strip">
-          <i class="fas fa-shield-alt" aria-hidden="true"></i>
-          <span>请用自己的真实经历手写内容，谢绝 AI 模板代写；提交后将自动生成审稿单，主编核对后合入上线。</span>
-        </div>
-
         <div class="editor-panes">
           <div class="pane pane--wysiwyg" id="cc-wysiwyg-pane">
             <div class="wysiwyg-empty" id="cc-wysiwyg-empty">
-              <i class="fas fa-pen-fancy" aria-hidden="true"></i>
-              <p>从左侧选择一篇已授权的《龙门下》章节开始共创</p>
-              <span>支持所见即所得排版与本地草稿防丢；也可随时点击右上角「我的名片」自定义是否公开学校、专业与标签。</span>
+              <p>从左侧选择一个章节开始编辑</p>
             </div>
             <div id="cc-vditor-host" class="vditor-host"></div>
           </div>
 
           <div class="pane pane--editor is-hidden" id="cc-source-pane" hidden>
-            <textarea id="cc-md-editor" class="md-editor" placeholder="请选择左侧章节开始编辑..." spellcheck="false" disabled></textarea>
+            <textarea id="cc-md-editor" class="md-editor" placeholder="选择章节..." spellcheck="false" disabled></textarea>
           </div>
         </div>
 
         <div class="editor-statusbar">
           <span id="cc-word-count">0 字</span>
-          <span id="cc-draft-hint">本地草稿自动保存</span>
-          <span>提交前可自由配置公开名片</span>
+          <span id="cc-draft-hint">草稿自动暂存</span>
         </div>
       </section>
     </div>
   </div>
 
-  <!-- ============ Creator Profile Modal (School / Major / Custom Tag Toggles) ============ -->
+  <!-- ============ Creator Profile Modal ============ -->
   <div id="cc-profile-modal" class="modal-backdrop is-hidden" hidden>
     <div class="modal-card cc-profile-modal-card">
       <div class="modal-head">
-        <h3><i class="fas fa-id-card" aria-hidden="true"></i> 我的共创者名片与隐私设置</h3>
+        <h3>名片与展示设置</h3>
         <button type="button" id="cc-profile-close" class="icon-btn">&times;</button>
       </div>
       <form id="cc-profile-form" class="modal-body">
-        <div class="cc-preview-card">
-          <div class="cc-preview-card__label">书内公开展示预览</div>
-          <div class="cc-preview-card__row">
-            <strong id="cc-prev-name">共创作者</strong>
-            <div class="cc-preview-card__badges" id="cc-prev-badges"></div>
-          </div>
+        <div class="cc-preview-line">
+          <strong id="cc-prev-name">共创者</strong>
+          <span id="cc-prev-badges"></span>
         </div>
 
-        <label for="cc-prof-name">署名 / 昵称（公开展示，可填实名、昵称或匿名代号）</label>
-        <input type="text" id="cc-prof-name" maxlength="32" placeholder="例如：林同学 / Echo" required>
+        <label for="cc-prof-name">署名</label>
+        <input type="text" id="cc-prof-name" maxlength="32" placeholder="实名、昵称或匿名代号" required>
 
         <div class="cc-field-toggle-group">
           <div class="cc-field-toggle-head">
             <label for="cc-prof-school">学校</label>
-            <label class="cc-switch">
-              <input type="checkbox" id="cc-prof-show-school">
-              <span>公开展示学校</span>
-            </label>
+            <label class="cc-switch"><input type="checkbox" id="cc-prof-show-school"><span>展示</span></label>
           </div>
-          <input type="text" id="cc-prof-school" maxlength="48" placeholder="例如：华南农业大学 / 华农 → 武大（不勾开关则对外隐藏）">
+          <input type="text" id="cc-prof-school" maxlength="48" placeholder="选填">
         </div>
 
         <div class="cc-field-toggle-group">
           <div class="cc-field-toggle-head">
             <label for="cc-prof-major">专业</label>
-            <label class="cc-switch">
-              <input type="checkbox" id="cc-prof-show-major">
-              <span>公开展示专业</span>
-            </label>
+            <label class="cc-switch"><input type="checkbox" id="cc-prof-show-major"><span>展示</span></label>
           </div>
-          <input type="text" id="cc-prof-major" maxlength="48" placeholder="例如：地理信息科学 / 测绘工程（不勾开关则对外隐藏）">
+          <input type="text" id="cc-prof-major" maxlength="48" placeholder="选填">
         </div>
 
         <div class="cc-field-toggle-group">
           <div class="cc-field-toggle-head">
             <label for="cc-prof-tag">自定义标签</label>
-            <label class="cc-switch">
-              <input type="checkbox" id="cc-prof-show-tag">
-              <span>公开展示自定义标签</span>
-            </label>
+            <label class="cc-switch"><input type="checkbox" id="cc-prof-show-tag"><span>展示</span></label>
           </div>
-          <input type="text" id="cc-prof-tag" maxlength="36" placeholder="例如：23级考研上岸 / WebGIS全栈 / 自然资源局上岸">
+          <input type="text" id="cc-prof-tag" maxlength="36" placeholder="如：23级考研 / WebGIS">
         </div>
 
-        <label for="cc-prof-link">个人主页 / GitHub / 小红书链接（选填）</label>
-        <input type="url" id="cc-prof-link" maxlength="200" placeholder="https://...">
+        <label for="cc-prof-link">个人链接（选填）</label>
+        <input type="url" id="cc-prof-link" maxlength="200" placeholder="https://">
 
         <div class="modal-actions">
           <button type="button" id="cc-profile-cancel" class="btn-ghost">取消</button>
-          <button type="submit" class="btn-primary">保存名片设置</button>
+          <button type="submit" class="btn-primary">保存</button>
         </div>
       </form>
     </div>
@@ -261,28 +221,26 @@ permalink: /co-create/
   <div id="cc-submit-modal" class="modal-backdrop is-hidden" hidden>
     <div class="modal-card">
       <div class="modal-head">
-        <h3><i class="fas fa-paper-plane" aria-hidden="true"></i> 提交给主编审核</h3>
+        <h3>提交审核</h3>
         <button type="button" id="cc-submit-close" class="icon-btn">&times;</button>
       </div>
       <form id="cc-submit-form" class="modal-body">
         <div class="cc-submit-summary-box">
-          <div>当前章节：<strong id="cc-submit-chapter-name">—</strong></div>
-          <div>名片预览：<span id="cc-submit-profile-line">—</span> <button type="button" id="cc-submit-edit-profile" class="link-btn">修改</button></div>
+          <div>章节：<strong id="cc-submit-chapter-name">—</strong></div>
+          <div>名片：<span id="cc-submit-profile-line">—</span> <button type="button" id="cc-submit-edit-profile" class="link-btn">修改</button></div>
         </div>
 
-        <label for="cc-submit-summary">一句话说明你本次补充或修改了什么</label>
-        <input type="text" id="cc-submit-summary" maxlength="160" placeholder="例如：补充 2026 届中大考研专业课复习与复试真题" required>
+        <label for="cc-submit-summary">修改说明</label>
+        <input type="text" id="cc-submit-summary" maxlength="160" placeholder="简述本次补充的内容" required>
 
-        <label for="cc-submit-issue">本次内容是否解答了某条读者提问？（选填）</label>
+        <label for="cc-submit-issue">关联读者提问（选填）</label>
         <select id="cc-submit-issue">
-          <option value="">未关联特定读者提问</option>
+          <option value="">不关联</option>
         </select>
 
         <div class="modal-actions">
-          <button type="button" id="cc-submit-cancel" class="btn-ghost">继续修改</button>
-          <button type="submit" id="cc-submit-confirm-btn" class="btn-primary">
-            <i class="fas fa-check"></i> 确认提交审核
-          </button>
+          <button type="button" id="cc-submit-cancel" class="btn-ghost">取消</button>
+          <button type="submit" id="cc-submit-confirm-btn" class="btn-primary">提交</button>
         </div>
       </form>
     </div>
@@ -292,16 +250,14 @@ permalink: /co-create/
   <div id="cc-success-modal" class="modal-backdrop is-hidden" hidden>
     <div class="modal-card">
       <div class="modal-head">
-        <h3><i class="fas fa-check-circle" style="color:#42b983;" aria-hidden="true"></i> 提交成功！感谢你的共创</h3>
+        <h3>已提交审核</h3>
         <button type="button" id="cc-success-close" class="icon-btn">&times;</button>
       </div>
       <div class="modal-body">
-        <p id="cc-success-msg">你的内容已生成审稿单，主编审核通过后将自动合入《龙门下》，你的名片也会同步更新到对应章节和共创者荣誉墙。</p>
+        <p id="cc-success-msg">已生成审稿单，主编审核后合并上线。</p>
         <div class="modal-actions">
-          <a id="cc-success-pr-link" class="btn-ghost" href="#" target="_blank" rel="noopener">
-            <i class="fab fa-github"></i> 查看审稿单状态
-          </a>
-          <button type="button" id="cc-success-ok" class="btn-primary">继续写作</button>
+          <a id="cc-success-pr-link" class="btn-ghost" href="#" target="_blank" rel="noopener">查看审稿单</a>
+          <button type="button" id="cc-success-ok" class="btn-primary">继续</button>
         </div>
       </div>
     </div>
@@ -318,6 +274,6 @@ permalink: /co-create/
     };
   </script>
   <script src="https://cdn.jsdelivr.net/npm/vditor@3.10.7/dist/index.min.js"></script>
-  <script src="{{ '/assets/js/co-create-studio.js' | relative_url }}?v=1"></script>
+  <script src="{{ '/assets/js/co-create-studio.js' | relative_url }}?v=2"></script>
 </body>
 </html>

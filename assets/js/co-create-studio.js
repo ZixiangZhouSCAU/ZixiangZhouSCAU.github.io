@@ -185,38 +185,11 @@
 
   /* ---------- Profile Rendering ---------- */
   function buildBadgeNodes(container, p) {
-    container.innerHTML = "";
-    var count = 0;
-    if (p.show_school && p.school) {
-      var s = document.createElement("span");
-      s.className = "cc-badge cc-badge--school";
-      s.innerHTML = '<i class="fas fa-university"></i> ';
-      s.appendChild(document.createTextNode(p.school));
-      container.appendChild(s);
-      count++;
-    }
-    if (p.show_major && p.major) {
-      var m = document.createElement("span");
-      m.className = "cc-badge cc-badge--major";
-      m.innerHTML = '<i class="fas fa-compass"></i> ';
-      m.appendChild(document.createTextNode(p.major));
-      container.appendChild(m);
-      count++;
-    }
-    if (p.show_tag && p.tag) {
-      var t = document.createElement("span");
-      t.className = "cc-badge cc-badge--tag";
-      t.innerHTML = '<i class="fas fa-tag"></i> ';
-      t.appendChild(document.createTextNode(p.tag));
-      container.appendChild(t);
-      count++;
-    }
-    if (!count) {
-      var n = document.createElement("span");
-      n.className = "cc-badge";
-      n.textContent = "仅公开署名（学校/专业/标签均隐藏）";
-      container.appendChild(n);
-    }
+    var parts = [];
+    if (p.show_school && p.school) parts.push(p.school);
+    if (p.show_major && p.major) parts.push(p.major);
+    if (p.show_tag && p.tag) parts.push(p.tag);
+    container.textContent = parts.length ? ("· " + parts.join(" · ")) : "仅展示署名";
   }
 
   function renderProfilePill() {

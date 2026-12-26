@@ -325,91 +325,81 @@ permalink: /admin/
       <div class="analytics-container">
         <div class="analytics-header">
           <div>
-            <h2><i class="fas fa-key" aria-hidden="true"></i> 《龙门下》共创 Key 管理</h2>
-            <p>向愿意共创的同学发放专属 Key；对方凭 Key 进入 <a href="{{ '/co-create/' | relative_url }}" target="_blank">/co-create/</a> 在线写作并自动生成 PR 供你审核。</p>
+            <h2>共创 Key 管理</h2>
+            <p>共创入口：<a href="{{ '/co-create/' | relative_url }}" target="_blank">/co-create/</a></p>
           </div>
           <div class="analytics-actions">
-            <span class="dash-badge" id="keys-status-badge">等待连接网关</span>
-            <button type="button" id="keys-refresh-btn" class="btn-ghost"><i class="fas fa-sync-alt"></i> 刷新列表</button>
+            <span class="dash-badge" id="keys-status-badge">未连接</span>
+            <button type="button" id="keys-refresh-btn" class="btn-ghost">刷新</button>
           </div>
         </div>
 
         <section class="dash-card">
-          <div class="dash-card__head">
-            <h3><i class="fas fa-plug" aria-hidden="true"></i> 1. 连接共创网关（凭证仅存本机浏览器）</h3>
-          </div>
+          <div class="dash-card__head"><h3>网关连接</h3></div>
           <div class="umami-form__row" style="margin-bottom:12px;">
             <label>
-              <span>共创网关地址（部署 co-create-gateway 后获得）</span>
-              <input type="url" id="keys-api-base" placeholder="例如：https://api.yourdomain.com">
+              <span>网关地址</span>
+              <input type="url" id="keys-api-base" placeholder="https://api.yourdomain.com">
             </label>
             <label>
-              <span>Admin Secret（你在 Worker 中配置的 ADMIN_SECRET）</span>
-              <input type="password" id="keys-admin-secret" placeholder="输入主编管理密钥">
+              <span>Admin Secret</span>
+              <input type="password" id="keys-admin-secret" placeholder="ADMIN_SECRET">
             </label>
           </div>
-          <button type="button" id="keys-connect-btn" class="btn-primary">
-            <i class="fas fa-link"></i> 保存并连接网关
-          </button>
+          <button type="button" id="keys-connect-btn" class="btn-primary">连接</button>
         </section>
 
         <section class="dash-card">
-          <div class="dash-card__head">
-            <h3><i class="fas fa-plus-circle" aria-hidden="true"></i> 2. 签发新的共创 Key</h3>
-          </div>
+          <div class="dash-card__head"><h3>签发 Key</h3></div>
           <form id="keys-create-form" class="umami-form">
             <div class="umami-form__row">
               <label>
-                <span>共创同学备注 / 默认署名</span>
-                <input type="text" id="keys-new-label" placeholder="例如：林同学（23级考研）" required>
+                <span>备注 / 署名</span>
+                <input type="text" id="keys-new-label" placeholder="如：林同学" required>
               </label>
               <label>
-                <span>有效期（天）</span>
+                <span>有效天数</span>
                 <input type="number" id="keys-new-days" value="30" min="1" max="365" required>
               </label>
               <label>
-                <span>授权范围</span>
+                <span>范围</span>
                 <select id="keys-scope-mode">
-                  <option value="all">《龙门下》全书章节</option>
-                  <option value="custom">仅限指定章节（下方勾选）</option>
+                  <option value="all">全书</option>
+                  <option value="custom">指定章节</option>
                 </select>
               </label>
             </div>
             <div id="keys-chapter-checks" class="is-hidden" hidden style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;"></div>
             <div class="umami-form__actions">
-              <button type="submit" id="keys-create-btn" class="btn-primary">
-                <i class="fas fa-key"></i> 生成专属共创 Key
-              </button>
+              <button type="submit" id="keys-create-btn" class="btn-primary">生成 Key</button>
             </div>
           </form>
 
-          <div id="keys-invite-result" class="is-hidden" hidden style="margin-top:14px;padding:12px;border-radius:8px;background:rgba(66,185,131,0.08);border:1px solid rgba(66,185,131,0.3);">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <strong>已生成邀请文案（直接发给同学即可）</strong>
-              <button type="button" id="keys-invite-copy-btn" class="btn-primary" style="padding:5px 12px;font-size:0.8rem;"><i class="fas fa-copy"></i> 一键复制</button>
+          <div id="keys-invite-result" class="is-hidden" hidden style="margin-top:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span>邀请信息</span>
+              <button type="button" id="keys-invite-copy-btn" class="btn-ghost" style="padding:4px 10px;font-size:0.8rem;">复制</button>
             </div>
-            <textarea id="keys-invite-text" rows="5" readonly style="width:100%;font-family:inherit;font-size:0.84rem;padding:8px;border-radius:6px;border:1px solid #d0d7de;"></textarea>
+            <textarea id="keys-invite-text" rows="5" readonly style="width:100%;font-family:inherit;font-size:0.84rem;padding:8px;border-radius:4px;border:1px solid #d0d7de;"></textarea>
           </div>
         </section>
 
         <section class="dash-card">
-          <div class="dash-card__head">
-            <h3><i class="fas fa-list" aria-hidden="true"></i> 3. 已签发共创 Key 列表</h3>
-          </div>
+          <div class="dash-card__head"><h3>Key 列表</h3></div>
           <div style="overflow-x:auto;">
             <table style="width:100%;border-collapse:collapse;font-size:0.84rem;">
               <thead>
                 <tr style="text-align:left;border-bottom:1px solid var(--studio-border,#e5e7eb);">
                   <th style="padding:8px 6px;">Key</th>
-                  <th style="padding:8px 6px;">名片设置（公开项）</th>
-                  <th style="padding:8px 6px;">授权范围</th>
-                  <th style="padding:8px 6px;">提交 / 有效期</th>
+                  <th style="padding:8px 6px;">名片</th>
+                  <th style="padding:8px 6px;">范围</th>
+                  <th style="padding:8px 6px;">使用 / 到期</th>
                   <th style="padding:8px 6px;">状态</th>
                   <th style="padding:8px 6px;">操作</th>
                 </tr>
               </thead>
               <tbody id="keys-table-body">
-                <tr><td colspan="6" style="text-align:center;opacity:0.7;padding:18px;">请先在上方连接共创网关</td></tr>
+                <tr><td colspan="6" style="text-align:center;opacity:0.7;padding:16px;">未连接网关</td></tr>
               </tbody>
             </table>
           </div>

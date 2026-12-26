@@ -230,21 +230,12 @@ layout: compress
               <span class="lmx-meta-tag">{{ active_chapter.part_label }}</span>
               {% endif %}
               {% if active_chapter.status == "wip" %}
-              <span class="lmx-status lmx-status--wip">持续更新中</span>
+              <span class="lmx-status lmx-status--wip">更新中</span>
               {% elsif active_chapter.status == "open" %}
-              <span class="lmx-status lmx-status--open">虚位以待 · 招募共创</span>
+              <span class="lmx-status lmx-status--open">待撰写</span>
               {% endif %}
-              <a class="lmx-meta-action" href="{{ '/co-create/' | relative_url }}" target="_self" title="输入主编发放的共创 Key 在线编辑本章">
-                <i class="fas fa-seedling" aria-hidden="true"></i> 共创 Key 编辑
-              </a>
-              {% if site.repository and active_chapter.slug %}
-              <a class="lmx-meta-action" href="https://github.com/{{ site.repository }}/edit/main/_longmenxia/{{ active_chapter.slug }}.md" target="_blank" rel="noopener" title="在 GitHub 上直接提交修改">
-                <i class="fab fa-github" aria-hidden="true"></i> GitHub 编辑
-              </a>
-              {% endif %}
-              <button type="button" class="lmx-meta-action" id="lmx-print-btn" title="打印或另存为 PDF">
-                <i class="fas fa-print" aria-hidden="true"></i> 打印 / 存PDF
-              </button>
+              <a class="lmx-meta-action" href="{{ '/co-create/' | relative_url }}" target="_self">参与共创</a>
+              <button type="button" class="lmx-meta-action" id="lmx-print-btn" title="打印或另存为 PDF">打印</button>
             </div>
 
             {% assign all_contribs = site.data.longmenxia_contributors %}
@@ -265,11 +256,10 @@ layout: compress
               {% endfor %}
             {% endif %}
             {% if matched_contribs.size > 0 %}
-            <div class="lmx-author-strip" aria-label="本章创作者">
+            <div class="lmx-author-strip" aria-label="本章作者">
               {% for person in matched_contribs %}
-              <div class="lmx-author-chip">
-                <span class="lmx-author-chip__name">
-                  <i class="fas fa-user-edit" aria-hidden="true"></i>
+              <div class="lmx-author-line">
+                <span class="lmx-author-line__name">
                   {% if person.link and person.link != "" %}
                   <a href="{{ person.link }}" target="_blank" rel="noopener">{{ person.name }}</a>
                   {% else %}
@@ -277,13 +267,15 @@ layout: compress
                   {% endif %}
                 </span>
                 {% if person.show_school and person.school and person.school != "" %}
-                <span class="lmx-profile-badge lmx-profile-badge--school"><i class="fas fa-university" aria-hidden="true"></i> {{ person.school }}</span>
+                <span class="lmx-author-line__sep">·</span>
+                <span class="lmx-author-line__meta">{{ person.school }}</span>
                 {% endif %}
                 {% if person.show_major and person.major and person.major != "" %}
-                <span class="lmx-profile-badge lmx-profile-badge--major"><i class="fas fa-compass" aria-hidden="true"></i> {{ person.major }}</span>
+                <span class="lmx-author-line__sep">·</span>
+                <span class="lmx-author-line__meta">{{ person.major }}</span>
                 {% endif %}
                 {% if person.show_tag and person.tag and person.tag != "" %}
-                <span class="lmx-profile-badge lmx-profile-badge--tag"><i class="fas fa-tag" aria-hidden="true"></i> {{ person.tag }}</span>
+                <span class="lmx-author-line__tag">{{ person.tag }}</span>
                 {% endif %}
               </div>
               {% endfor %}
@@ -291,66 +283,38 @@ layout: compress
             {% endif %}
           </header>
 
-          {% if active_chapter.status == "open" %}
-          <aside class="lmx-claim-card" aria-label="本章招募共创">
-            <div class="lmx-claim-card__title"><i class="fas fa-hands-helping" aria-hidden="true"></i> 本章虚位以待 · 欢迎地信同窗认领共创</div>
-            <p>本章坚持真人一手手写、拒绝 AI 模板填充。如果你有这一赛道的亲身经历，欢迎向主编申领<strong>共创 Key</strong>直接在线写作（可自由选择是否公开展示学校、专业与自定义标签）；如果你是读者，也欢迎在下方提出你最想了解的问题，由我们来创作解答。</p>
-            <div class="lmx-claim-card__actions">
-              <a class="lmx-claim-btn lmx-claim-btn--primary" href="{{ '/co-create/' | relative_url }}" target="_self"><i class="fas fa-key" aria-hidden="true"></i> 凭共创 Key 认领写作</a>
-              <a class="lmx-claim-btn lmx-claim-btn--ghost" href="#lmx-qa-box" target="_self"><i class="fas fa-question-circle" aria-hidden="true"></i> 向本章提一个问题</a>
-            </div>
-          </aside>
-          {% endif %}
-
           <section class="lmx-body ed-article-body" itemprop="text">
             {{ rendered_content }}
           </section>
 
-          <!-- Reader Q&A: Questions Drive Co-Creation -->
-          <section class="lmx-qa-box" id="lmx-qa-box" data-api-base="{{ site.longmenxia_api_base | default: '' }}" data-chapter="{{ active_chapter.slug | default: '00-preface' }}" data-repo="{{ site.repository }}" aria-label="读者提问与选题共创">
+          <!-- Reader Q&A -->
+          <section class="lmx-qa-box" id="lmx-qa-box" data-api-base="{{ site.longmenxia_api_base | default: '' }}" data-chapter="{{ active_chapter.slug | default: '00-preface' }}" data-repo="{{ site.repository }}" aria-label="本章提问">
             <div class="lmx-qa-head">
-              <div>
-                <div class="lmx-qa-title"><i class="fas fa-lightbulb" aria-hidden="true"></i> 读者提问 · 你来出题，我们来写</div>
-                <p class="lmx-qa-subtitle">读者也是《龙门下》创造的一部分。写下你在本章最困惑的问题，或给感兴趣的问题点「同问 +1」，高呼声问题将优先写入正文并致谢提问者。</p>
-              </div>
+              <div class="lmx-qa-title">提问</div>
               <div class="lmx-qa-head-right">
                 <span class="lmx-qa-count" id="lmx-qa-count"></span>
-                <button type="button" class="lmx-qa-ask-btn" id="lmx-qa-toggle-form" aria-expanded="false">
-                  <i class="fas fa-plus" aria-hidden="true"></i> 提一个问题
-                </button>
+                <button type="button" class="lmx-qa-ask-btn" id="lmx-qa-toggle-form" aria-expanded="false">+ 提一个问题</button>
               </div>
             </div>
 
             <form class="lmx-qa-form" id="lmx-qa-form" hidden>
-              <input type="text" id="lmx-qa-title" maxlength="120" placeholder="一句话写下你的问题（例如：双非 GIS 想走 WebGIS 开发，大二应该先学什么？）" required>
-              <textarea id="lmx-qa-detail" rows="3" maxlength="1500" placeholder="补充你的年级、背景或具体困惑（选填）"></textarea>
+              <input type="text" id="lmx-qa-title" maxlength="120" placeholder="写下你想了解的问题" required>
+              <textarea id="lmx-qa-detail" rows="2" maxlength="1500" placeholder="补充背景（选填）"></textarea>
               <div class="lmx-qa-form-row">
-                <input type="text" id="lmx-qa-asker" maxlength="32" placeholder="你的署名 / 年级（选填，留空则匿名）">
-                <button type="submit" class="lmx-qa-submit-btn" id="lmx-qa-submit">提交问题（无需登录）</button>
+                <input type="text" id="lmx-qa-asker" maxlength="32" placeholder="署名（选填，留空匿名）">
+                <button type="submit" class="lmx-qa-submit-btn" id="lmx-qa-submit">提交</button>
               </div>
               <div class="lmx-qa-feedback" id="lmx-qa-feedback" hidden></div>
             </form>
 
             <ul class="lmx-qa-list" id="lmx-qa-list">
-              <li class="lmx-qa-empty">正在加载本章读者提问...</li>
+              <li class="lmx-qa-empty">加载中...</li>
             </ul>
 
             <div class="lmx-qa-fallback" id="lmx-qa-fallback" hidden>
-              <span>免登录提问网关尚未开启（在 <code>_config.yml</code> 填入 <code>longmenxia_api_base</code> 后自动激活）。现在你也可以直接：</span>
-              <div class="lmx-qa-fallback-links">
-                {% if site.repository %}
-                <a href="https://github.com/{{ site.repository }}/issues/new?template=reader-question.yml" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> 通过 GitHub 提交问题</a>
-                {% endif %}
-                <a href="#comments" target="_self"><i class="fas fa-comments" aria-hidden="true"></i> 在下方评论区留言</a>
-                <a href="{{ '/co-create/' | relative_url }}" target="_self"><i class="fas fa-seedling" aria-hidden="true"></i> 申请共创 Key 参与写作</a>
-              </div>
+              <span>有想了解的问题？可在下方评论区留言{% if site.repository %}，或前往 <a href="https://github.com/{{ site.repository }}/issues/new?template=reader-question.yml" target="_blank" rel="noopener">GitHub 提问</a>{% endif %}；想补充内容请前往 <a href="{{ '/co-create/' | relative_url }}" target="_self">共创工作台</a>。</span>
             </div>
           </section>
-
-          <!-- Co-creation Callout -->
-          <aside class="lmx-contrib-box">
-            <strong>一起打磨《龙门下》：</strong>想亲自补充某节实战经验？欢迎前往 <a href="{{ '/co-create/' | relative_url }}" target="_self">共创工作台</a> 凭主编发放的<strong>共创 Key</strong>在线写作（可自定义是否展示学校、专业与标签），或查看 <a href="{{ '/longmenxia/15-contributing/' | relative_url }}" target="_self">共创者荣誉墙与投稿指南</a>。
-          </aside>
 
           <!-- Docsify-pagination style Prev / Next Bar -->
           <nav class="lmx-pager" aria-label="章节翻页">
