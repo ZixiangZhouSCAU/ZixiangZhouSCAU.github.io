@@ -1,0 +1,32 @@
+{% assign contributors = site.data.longmenxia_contributors %}
+{% if contributors and contributors.size > 0 %}
+<div class="lmx-contrib-wall" aria-label="共创者荣誉墙">
+  {% for person in contributors %}
+  <div class="lmx-contrib-card">
+    <div class="lmx-contrib-card__head">
+      <div class="lmx-contrib-card__title">
+        {% if person.link and person.link != "" %}
+        <a href="{{ person.link }}" target="_blank" rel="noopener">{{ person.name }}</a>
+        {% else %}
+        <span>{{ person.name }}</span>
+        {% endif %}
+        {% if person.role and person.role != "" %}
+        <span class="lmx-contrib-role">{{ person.role }}</span>
+        {% endif %}
+      </div>
+    </div>
+    <div class="lmx-author-badges">
+      {% if person.show_school and person.school and person.school != "" %}
+      <span class="lmx-profile-badge lmx-profile-badge--school"><i class="fas fa-university" aria-hidden="true"></i> {{ person.school }}</span>
+      {% endif %}
+      {% if person.show_major and person.major and person.major != "" %}
+      <span class="lmx-profile-badge lmx-profile-badge--major"><i class="fas fa-compass" aria-hidden="true"></i> {{ person.major }}</span>
+      {% endif %}
+      {% if person.show_tag and person.tag and person.tag != "" %}
+      <span class="lmx-profile-badge lmx-profile-badge--tag"><i class="fas fa-tag" aria-hidden="true"></i> {{ person.tag }}</span>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}

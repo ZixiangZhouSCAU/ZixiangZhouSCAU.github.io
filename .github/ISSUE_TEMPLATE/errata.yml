@@ -1,0 +1,19 @@
+name: "🛠️ 勘误与政策更新反馈"
+description: "反馈《龙门下》中的错别字、链接失效、高校招生/推免政策变化"
+title: "[勘误] "
+labels: ["errata"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: "涉及章节"
+      placeholder: "例如：第七章 推免规则解读"
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: "具体问题或最新信息"
+      placeholder: "请说明哪里有误或最新政策变动，如有官方通知链接更好"
+    validations:
+      required: true

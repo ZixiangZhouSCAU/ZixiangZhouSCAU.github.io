@@ -1,0 +1,15 @@
+[
+  {
+    "id": "founder-zixiang",
+    "name": "周子翔",
+    "role": "发起人 · 主编",
+    "school": "华南农业大学 → 重庆大学",
+    "show_school": true,
+    "major": "地理信息科学 → 电子信息",
+    "show_major": true,
+    "tag": "2023 级 GIS · 三维重建",
+    "show_tag": true,
+    "link": "https://github.com/ZixiangZhouSCAU",
+    "chapters": ["all"]
+  }
+]

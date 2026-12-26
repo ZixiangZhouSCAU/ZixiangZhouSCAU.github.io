@@ -1,0 +1,84 @@
+name: Check Longmenxia Co-Creation PR
+
+on:
+  pull_request:
+    paths:
+      - "_longmenxia/**"
+      - "_data/longmenxia.yml"
+      - "_data/longmenxia_contributors.json"
+      - "_layouts/book.html"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Longmenxia TOC, BOM, links, and contributors JSON
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys
+
+          errors = 0
+          # 1. Validate contributors JSON
+          contrib_path = "_data/longmenxia_contributors.json"
+          if os.path.exists(contrib_path):
+              try:
+                  data = json.load(open(contrib_path, encoding="utf-8"))
+                  if not isinstance(data, list):
+                      print("[ERROR] longmenxia_contributors.json must be a JSON array")
+                      errors += 1
+              except Exception as e:
+                  print(f"[ERROR] Invalid JSON in {contrib_path}: {e}")
+                  errors += 1
+
+          # 2. Parse slugs and sections from _data/longmenxia.yml
+          chapters = []
+          cur = None
+          with open("_data/longmenxia.yml", encoding="utf-8") as f:
+              for line in f:
+                  m_slug = re.match(r'^\s*-\s*slug:\s*"([^"]+)"', line)
+                  if m_slug:
+                      if cur:
+                          chapters.append(cur)
+                      cur = {"slug": m_slug.group(1), "sections": []}
+                      continue
+                  if cur:
+                      m_sec = re.match(r'^\s*-\s*\{\s*title:\s*"([^"]+)"', line)
+                      if m_sec:
+                          cur["sections"].append(m_sec.group(1))
+          if cur:
+              chapters.append(cur)
+
+          slug_set = set()
+          for ch in chapters:
+              slug = ch["slug"]
+              slug_set.add(slug)
+              md_path = os.path.join("_longmenxia", f"{slug}.md")
+              if not os.path.exists(md_path):
+                  print(f"[ERROR] Missing file: {md_path}")
+                  errors += 1
+                  continue
+              raw_bytes = open(md_path, "rb").read()
+              if raw_bytes.startswith(b"\xef\xbb\xbf"):
+                  print(f"[ERROR] UTF-8 BOM detected in {md_path}")
+                  errors += 1
+              text = raw_bytes.decode("utf-8")
+              h2s = re.findall(r'^##\s+.+$', text, flags=re.MULTILINE)
+              if len(h2s) != len(ch["sections"]):
+                  print(f"[ERROR] {slug}: longmenxia.yml has {len(ch['sections'])} sections, but markdown has {len(h2s)} h2 headings")
+                  errors += 1
+              for target in re.findall(r'/longmenxia/([a-z0-9-]+)/', text):
+                  if not os.path.exists(os.path.join("_longmenxia", f"{target}.md")):
+                      print(f"[ERROR] Broken link in {slug}: /longmenxia/{target}/")
+                      errors += 1
+
+          for name in sorted(os.listdir("_longmenxia")):
+              if name.endswith(".md") and name[:-3] not in slug_set:
+                  print(f"[ERROR] Unlisted chapter file in _longmenxia/: {name}")
+                  errors += 1
+
+          print(f"Checked {len(chapters)} chapters with {errors} error(s).")
+          sys.exit(1 if errors else 0)
+          PY

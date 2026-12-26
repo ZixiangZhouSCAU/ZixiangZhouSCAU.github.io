@@ -1,0 +1,32 @@
+name: "💡 向《龙门下》提问（选题共创）"
+description: "读者也是创造的一部分：提出你在地信/测绘/遥感升学或职业规划中最困惑的问题"
+title: "[提问] "
+labels: ["reader-question"]
+body:
+  - type: dropdown
+    id: chapter
+    attributes:
+      label: "最相关的章节或方向"
+      options:
+        - "卷一 · 专业认知与行业全景"
+        - "卷二 · 本科筑基、技能树、竞赛与科研"
+        - "卷三 · 推免（保研）与跨学科突围"
+        - "卷四 · 考研、留学、企业求职与考公"
+        - "卷五 · 院校面经、真题与去向"
+        - "其他 / 不确定"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: "你的具体问题与背景"
+      description: "可以简单说一下你的年级、大致方向或卡壳的点，越具体越好解答"
+      placeholder: "例如：大二 GIS，目前在学 WebGIS 和三维重建之间纠结，想知道本科直接就业和读研分别看重什么？"
+    validations:
+      required: true
+  - type: input
+    id: asker
+    attributes:
+      label: "署名 / 昵称（选填）"
+      description: "如果该问题写入正文，是否希望在文中致谢你的昵称？留空则匿名。"
+      placeholder: "例如：24级地信小王 / 匿名"

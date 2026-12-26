@@ -1,0 +1,31 @@
+name: "🌱 申请《龙门下》共创 Key"
+description: "申请主编发放的专属共创 Key，免 GitHub/Git 配置直接在网页工作台参与共创"
+title: "[申请共创Key] "
+labels: ["co-create-apply"]
+body:
+  - type: input
+    id: nickname
+    attributes:
+      label: "希望使用的署名 / 昵称"
+      placeholder: "实名、昵称或匿名代号均可"
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: "想参与编写或补充的章节 / 主题"
+      placeholder: "例如：卷四 第十章 考研篇 / 卷五 补充2026届某校夏令营真题"
+    validations:
+      required: true
+  - type: textarea
+    id: background
+    attributes:
+      label: "简要介绍你的经历（用于核对一手经验，不会自动公开）"
+      placeholder: "例如：某校 23 级 GIS，考研/保研/求职/考公去向……（后续进入工作台后可自行开关是否公开学校、专业与自定义标签）"
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: "接收共创 Key 的方式（邮箱 / 微信 / 留言）"
+      placeholder: "例如：请通过邮箱 xxx@xxx.com 发给我（若不便公开邮箱，也可直接发邮件给主编）"

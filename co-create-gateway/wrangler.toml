@@ -1,0 +1,15 @@
+name = "longmenxia-cocreate-gateway"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+GITHUB_OWNER = "ZixiangZhouSCAU"
+GITHUB_REPO = "ZixiangZhouSCAU.github.io"
+GITHUB_BRANCH = "main"
+ALLOWED_ORIGINS = "https://zixiangzhouscau.github.io,http://127.0.0.1:4000,http://localhost:4000"
+
+# 部署前运行：npx wrangler kv namespace create LMX_KEYS
+# 然后把返回的 id 填到下方，取消注释即可：
+# [[kv_namespaces]]
+# binding = "LMX_KEYS"
+# id = "YOUR_KV_NAMESPACE_ID"
